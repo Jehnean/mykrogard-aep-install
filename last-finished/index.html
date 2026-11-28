@@ -1427,8 +1427,8 @@
         "title_es": "Paso 0 \u00b7 Marco Remetido Ventana Luxeview (W01 - Muro Oeste)",
         "en": "Shed Window (W01) sits at Y = 22\"..70\" (4'-0\" wide) and Z = 0\"..84\" (7'-0\" tall, down to floor) on the West Wall. Its 1-7/8\" black aluminum frame is recessed cleanly inside the 6\" concrete wall behind the 3.0\" Rockwool + horizontal girt reveal.",
         "es": "La Ventana W01 est\u00e1 en Y = 22\"..70\" (4'-0\" ancho) y Z = 0\"..84\" (7'-0\" alto hasta piso) en Muro Oeste, remetida detr\u00e1s del hueco de 3.0\" de Rockwool y rieles.",
-        "meas_en": "Exact opening coordinates: W01 South jamb = 22\" from SW corner; W01 North jamb = 70\" from SW corner (58\" to NW corner). Exact same jamb/head buildup applies to South French Doors (ED02, X = 36\"..108\").",
-        "meas_es": "Coordenadas exactas: Jamba Sur W01 = 22\" de SW; Jamba Norte W01 = 70\" de SW. Mismo detalle exacto aplica a las Puertas Francesas Sur (ED02, X = 36\"..108\").",
+        "meas_en": "Exact opening coordinates: W01 South jamb = 22\" from SW corner; W01 North jamb = 70\" from SW corner (58\" to NW corner). Verify field W01 rough opening width (CDs A7.0 Det. 5 calls 4'-6\" frame vs. 4'-0\" schedule) before ripping W1/W2/W4! Same detail applies to South French Doors (ED02, X = 36\"..108\").",
+        "meas_es": "Coordenadas exactas: Jamba Sur W01 = 22\" de SW; Jamba Norte W01 = 70\" de SW. Verificar ancho real de W01 en obra antes de cortar W1/W2/W4. Mismo detalle aplica a Puertas Francesas Sur (ED02, X = 36\"..108\").",
         "pdf": "cds_a7_0"
       },
       {
@@ -2589,83 +2589,91 @@
           // ===== PLAN A (RECOMMENDED <2-WEEK PLAN): TRUE PROPORTIONAL FLUSH EAVE (ZERO KNEECAPS!) =====
           if (st >= 1) {
             const s1 = slideOf(1, 5.0);
-            // Cut South & North Wall Panels (~7'-9") stopping cleanly below eave line (South cSide=+1, North cSide=-1!)
-            addSheetAlongX(faces, snaps, [[-3.45 - s1, WALL_DROP], [-3.45 - s1, -1.6]], x0, x1, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.22, C6, 1);
-            addSheetAlongX(faces, snaps, [[SPAN + 3.45 + s1, WALL_DROP], [SPAN + 3.45 + s1, -1.6]], x0, x1, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.22, C6, -1);
+            // Cut South & North Wall Panels (~7'-9") stopping cleanly below eave fascia (South cSide=+1, North cSide=-1!)
+            addSheetAlongX(faces, snaps, [[-3.45 - s1, WALL_DROP], [-3.45 - s1, -2.0]], x0, x1, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, [[SPAN + 3.45 + s1, WALL_DROP], [SPAN + 3.45 + s1, -2.0]], x0, x1, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.22, C6, -1);
             for (const rx of [-9.0, 9.0]) {
-              addBox(faces, snaps, rx - 0.3, -5.20 - s1, WALL_DROP, rx + 0.3, -3.45 - s1, -1.6, MAT.BLACK, 'aep_panel', 8);
-              addBox(faces, snaps, rx - 0.3, SPAN + 3.45 + s1, WALL_DROP, rx + 0.3, SPAN + 5.20 + s1, -1.6, MAT.BLACK, 'aep_panel', 8);
+              addBox(faces, snaps, rx - 0.3, -5.20 - s1, WALL_DROP, rx + 0.3, -3.45 - s1, -2.0, MAT.BLACK, 'aep_panel', 8);
+              addBox(faces, snaps, rx - 0.3, SPAN + 3.45 + s1, WALL_DROP, rx + 0.3, SPAN + 5.20 + s1, -2.0, MAT.BLACK, 'aep_panel', 8);
             }
-            // Spare NW Metal Line 7 (TC209) Concealed Trim Cleats on BOTH South & North Eave Fascias!
-            addSheetAlongX(faces, snaps, [[-3.65 - s1, -1.3], [-3.65 - s1, -3.5], [-4.3 - s1, -4.1]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, -1);
-            addSheetAlongX(faces, snaps, [[SPAN + 3.65 + s1, -1.3], [SPAN + 3.65 + s1, -3.5], [SPAN + 4.3 + s1, -4.1]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, 1);
+            // Spare NW Metal Line 7 (TC209) Concealed Eave Cleats sitting at Y=-5.42 / +133.42 (+0.22" CLEAR outside -5.20 wall ribs - ZERO rib collision!)
+            addSheetAlongX(faces, snaps, [[-5.42 - s1, -2.1], [-5.42 - s1, -4.2], [-5.66 - s1, -4.45]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, -1);
+            addSheetAlongX(faces, snaps, [[SPAN + 5.42 + s1, -2.1], [SPAN + 5.42 + s1, -4.2], [SPAN + 5.66 + s1, -4.45]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, 1);
             for (const fx of [-14, 0, 14]) {
-              addFastener(faces, fx, -3.8 - s1, -2.3, [0, 1, 0], 'screw', 1, 'line7_tc209', 2.2);
-              addFastener(faces, fx, SPAN + 3.8 + s1, -2.3, [0, -1, 0], 'screw', 1, 'line7_tc209', 2.2);
+              addFastener(faces, fx, -5.56 - s1, -3.0, [0, 1, 0], 'screw', 1, 'line7_tc209', 2.2);
+              addFastener(faces, fx, SPAN + 5.56 + s1, -3.0, [0, -1, 0], 'screw', 1, 'line7_tc209', 2.2);
             }
-            if (st === 1) labels.push({ p: pt(0, -7.5 - s1, -4.0), t: 'Spare L7: TC209 Eave Cleat (Concealed Fascia!)' });
+            if (st === 1) labels.push({ p: pt(0, -8.0 - s1, -4.2), t: 'Spare L7: TC209 Eave Cleat (Concealed Fascia!)' });
           }
 
           if (st >= 2) {
             const s2 = slideOf(2, 5.5);
-            // Exact 8.5/12 (54.7 deg acute) E41 Flush Eave Drip flush atop WIP 300HT (n = +0.25), projecting 1-1/2" past wall ribs & hooking TC209!
+            // Exact 8.5/12 VERTICAL-FASCIA E41 Flush Eave Drip (exact 54.69 deg acute / 125.31 deg interior bend per ASC p. 12!)
+            // Vertical fascia drops at Y = -5.76 / +133.76 (+0.56" CLEAR outside -5.20 wall ribs - ZERO rib collision!) hooking TC209 below!
             const dn = 0.25 + s2 * 0.45;
             const sEaveLip = rptS(-3.2, dn), sRoofEnd = rptS(9.0, dn);
             const nEaveLip = rptN(-3.2, dn), nRoofEnd = rptN(9.0, dn);
-            // South & North E41: exact crisp 54.7 deg acute ASC p. 12 profile (fascia face -> drip nose -> 8.5/12 roof flange, 100% EAVE_E41 outward!)
-            const e41S = [[-4.4 - s2*0.3, -4.5], sEaveLip, sRoofEnd];
-            const e41N = [nRoofEnd, nEaveLip, [SPAN + 4.4 + s2*0.3, -4.5]];
+            const sFy = sEaveLip[0], nFy = nEaveLip[0]; // strictly vertical drop from sEaveLip / nEaveLip -> exact 54.7 deg bend!
+            const sBotZ = sEaveLip[1] - 3.0, nBotZ = nEaveLip[1] - 3.0;
+            const e41S = [[sFy, sBotZ], sEaveLip, sRoofEnd];
+            const e41N = [nRoofEnd, nEaveLip, [nFy, nBotZ]];
             addSheetAlongX(faces, snaps, e41S, x0, x1, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.24, C6, 1);
             addSheetAlongX(faces, snaps, e41N, x0, x1, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.24, C6, 1);
             // Bottom open hem hook onto TC209 (finished exterior fold)
-            addSheetAlongX(faces, snaps, [[-4.4 - s2*0.3, -4.5], [-3.3, -3.9]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
-            addSheetAlongX(faces, snaps, [[SPAN + 3.3, -3.9], [SPAN + 4.4 + s2*0.3, -4.5]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
+            addSheetAlongX(faces, snaps, [[sFy, sBotZ], [sFy + 0.45, sBotZ + 0.40]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
+            addSheetAlongX(faces, snaps, [[nFy - 0.45, nBotZ + 0.40], [nFy, nBotZ]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
             const sScr = rptS(5.0, dn + 0.25), nScr = rptN(5.0, dn + 0.25);
             for (const fx of [-14, 0, 14]) {
               addFastener(faces, fx, sScr[0], sScr[1], [0, sinA, -cosA], 'screw', 2, 'eave_e41', 2.2);
               addFastener(faces, fx, nScr[0], nScr[1], [0, -sinA, -cosA], 'screw', 2, 'eave_e41', 2.2);
             }
-            if (st === 2) labels.push({ p: pt(0, sEaveLip[0] - 2.5, sEaveLip[1] - 2.5), t: 'ORDER: E41 (8.5/12 = 54.7°) Eave Drip' });
+            if (st === 2) labels.push({ p: pt(0, sFy - 2.5, sEaveLip[1] - 2.5), t: 'ORDER: E41 (8.5/12 = 54.7° Exact Vertical Fascia!)' });
           }
 
           if (st >= 3) {
             const s3 = slideOf(3, 6.0);
             // Full 6'-10.1" (82.1") Proportional Roof Panels + DS-05 1-1/8" Eave Hem hooked over E41 + Sloped DS-02 Bearing Plates & Clips!
-            const pn = 0.85 + s3 * 0.55; // pan clearly above n=0 underlayment & n=0.25 E41!
+            // On Step 3, lay panels up to the active clipped seam (x0..+9.0), leaving right bay (+9.0..x1) OPEN so all 4 sloped Bearing Plates
+            // & gold DS-02 Clips sit 100% FLUSH ATOP WIP 300HT (n=0.04) with ZERO occlusion by any roof pan! On Step 4, close right bay cleanly!
+            const pn = 0.85 + s3 * 0.55;
             const sHemUnder = rptS(-2.0, pn - 0.65), sHemTip = rptS(-3.5, pn), sPeak = rptS(SLOPE_LEN - 0.8, pn);
             const nPeak = rptN(SLOPE_LEN - 0.8, pn), nHemTip = rptN(-3.5, pn), nHemUnder = rptN(-2.0, pn - 0.65);
-            addSheetAlongX(faces, snaps, [sHemTip, sPeak], x0, x1, MAT.BLACK2, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
-            addSheetAlongX(faces, snaps, [nPeak, nHemTip], x0, x1, MAT.BLACK, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
+            const xOpenEnd = (st === 3) ? 9.0 : x1;
+            addSheetAlongX(faces, snaps, [sHemTip, sPeak], x0, xOpenEnd, MAT.BLACK2, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
+            addSheetAlongX(faces, snaps, [nPeak, nHemTip], x0, xOpenEnd, MAT.BLACK, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
             // 180-deg folded DS-05 eave hem return (exterior Matte Black folded under E41!)
-            addSheetAlongX(faces, snaps, [sHemUnder, sHemTip], x0, x1, MAT.BLACK2, MAT.BLACK2, 'eave_hem', 0.22, C6, 1);
-            addSheetAlongX(faces, snaps, [nHemTip, nHemUnder], x0, x1, MAT.BLACK, MAT.BLACK, 'eave_hem', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, [sHemUnder, sHemTip], x0, xOpenEnd, MAT.BLACK2, MAT.BLACK2, 'eave_hem', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, [nHemTip, nHemUnder], x0, xOpenEnd, MAT.BLACK, MAT.BLACK, 'eave_hem', 0.22, C6, 1);
             for (const rx of [-9.0, 9.0]) {
               // Crisp 1-3/4" standing seam ribs along exact 8.5/12 slope (cSide=+1 outward!)
               addSheetAlongX(faces, snaps, [rptS(-2.4, pn + 0.92), rptS(SLOPE_LEN - 0.8, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'eave_hem', 1.75, C6, 1);
               addSheetAlongX(faces, snaps, [rptN(SLOPE_LEN - 0.8, pn + 0.92), rptN(-2.4, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'eave_hem', 1.75, C6, 1);
-              // TRUE SLOPED DS-02 Bearing Plates + Clips + #14 Long Screws on BOTH South & North slopes (4 per seam @ 8", 30", 52", 70"!)
-              // Shown cleanly on Step 3 (attachment step) or Explode (> 0.08); hidden inside closed Step 4 roof so ZERO bleed-through!
-              if (st === 3 || ex > 0.08) {
-                const liftN = (st === 3 ? pn + 0.18 : 0.12); // on Step 3 lift cleanly beside rib; on Explode sit flush atop WIP 300HT!
+            }
+            // TRUE SLOPED DS-02 Bearing Plates + Clips + #14 Long Screws sitting FLUSH ATOP WIP 300HT (n = 0.04) on BOTH South & North slopes!
+            // Visible on Step 3 (in open right bay beside rx=+9 male rib: 0% occluded!) AND on Explode > 0.08 across both seams!
+            if (st === 3 || ex > 0.08) {
+              const clipSeams = (st === 3) ? [9.0] : [-9.0, 9.0];
+              const baseN = 0.04 + ex * 1.4; // sits flush atop WIP 300HT (n=0.04) on Step 3; separates cleanly on Explode!
+              for (const rx of clipSeams) {
                 for (const ds of [8, 30, 52, 70]) {
-                  // South slope bearing plate + clip + #14 screw
-                  addSlopedBox(faces, snaps, rx + 0.35, rx + 3.4, -3.0, 0.0, ds - 2.0, ds + 2.0, liftN, liftN + 0.18, 1, PITCH, MAT.PLATE, 'bearing_plate');
-                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.5, -3.0, 0.0, ds - 1.5, ds + 1.5, liftN + 0.18, liftN + 0.42, 1, PITCH, MAT.CLIP, 'aep_clip');
-                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.52, -3.0, 0.0, ds - 1.4, ds + 1.4, liftN + 0.18, liftN + 1.85, 1, PITCH, MAT.CLIP, 'aep_clip');
-                  const spS = rptS(ds, liftN + 0.55);
-                  addFastener(faces, rx + 1.6, spS[0], spS[1], [0, sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
+                  // South slope bearing plate + clip + #14 screw (flush on Securock/WIP 300HT, hooked onto male rib at rx=+9!)
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 4.2, -3.0, 0.0, ds - 2.2, ds + 2.2, baseN, baseN + 0.22, 1, PITCH, MAT.PLATE, 'bearing_plate');
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.9, -3.0, 0.0, ds - 1.6, ds + 1.6, baseN + 0.22, baseN + 0.50, 1, PITCH, MAT.CLIP, 'aep_clip');
+                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.58, -3.0, 0.0, ds - 1.5, ds + 1.5, baseN + 0.22, baseN + 2.10, 1, PITCH, MAT.CLIP, 'aep_clip');
+                  const spS = rptS(ds, baseN + 0.65);
+                  addFastener(faces, rx + 1.9, spS[0], spS[1], [0, sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
                   // North slope bearing plate + clip + #14 screw
-                  addSlopedBox(faces, snaps, rx + 0.35, rx + 3.4, 131.0, 0.0, ds - 2.0, ds + 2.0, liftN, liftN + 0.18, -1, PITCH, MAT.PLATE, 'bearing_plate');
-                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.5, 131.0, 0.0, ds - 1.5, ds + 1.5, liftN + 0.18, liftN + 0.42, -1, PITCH, MAT.CLIP, 'aep_clip');
-                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.52, 131.0, 0.0, ds - 1.4, ds + 1.4, liftN + 0.18, liftN + 1.85, -1, PITCH, MAT.CLIP, 'aep_clip');
-                  const spN = rptN(ds, liftN + 0.55);
-                  addFastener(faces, rx + 1.6, spN[0], spN[1], [0, -sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 4.2, 131.0, 0.0, ds - 2.2, ds + 2.2, baseN, baseN + 0.22, -1, PITCH, MAT.PLATE, 'bearing_plate');
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.9, 131.0, 0.0, ds - 1.6, ds + 1.6, baseN + 0.22, baseN + 0.50, -1, PITCH, MAT.CLIP, 'aep_clip');
+                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.58, 131.0, 0.0, ds - 1.5, ds + 1.5, baseN + 0.22, baseN + 2.10, -1, PITCH, MAT.CLIP, 'aep_clip');
+                  const spN = rptN(ds, baseN + 0.65);
+                  addFastener(faces, rx + 1.9, spN[0], spN[1], [0, -sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
                 }
               }
             }
             if (st === 3) {
-              const lbP = rptS(38, pn + 5.0);
-              labels.push({ p: pt(9.0, lbP[0], lbP[1]), t: '4x DS-02 Clips + Bearing Plates + #14x3-3/4"+ Screws/Seam' });
+              const lbP = rptS(38, pn + 5.2);
+              labels.push({ p: pt(12.0, lbP[0], lbP[1]), t: '4x DS-02 Clips + Bearing Plates Flush on Roof Deck (#14x3-3/4"+)' });
             }
           }
 
