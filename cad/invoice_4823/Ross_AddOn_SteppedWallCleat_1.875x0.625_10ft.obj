@@ -1,0 +1,37 @@
+# ross_stepped_cleat - Ross Option 2 Stepped Wall Cleat (Closes 1-3/4" Rib Gaps!) (1:1 inches, 24ga 0.024")
+# Stretch-out: 3.75" | Length: 120.0" | Color side: Outside of 1-7/8" step & underside of 5/8" kick
+mtllib MYKROGARD_COMPLETE_PARTS.mtl
+o ross_stepped_cleat
+v 1.8870 1.6920 0.0000
+v 1.8870 0.4300 0.0000
+v 0.0050 0.4300 0.0000
+v -0.4334 -0.0085 0.0000
+v 1.8630 1.6920 0.0000
+v 1.8630 0.4540 0.0000
+v -0.0050 0.4540 0.0000
+v -0.4504 0.0085 0.0000
+v 1.8870 1.6920 120.0000
+v 1.8870 0.4300 120.0000
+v 0.0050 0.4300 120.0000
+v -0.4334 -0.0085 120.0000
+v 1.8630 1.6920 120.0000
+v 1.8630 0.4540 120.0000
+v -0.0050 0.4540 120.0000
+v -0.4504 0.0085 120.0000
+usemtl aep_matte_black
+f 1 9 10 2
+f 2 10 11 3
+f 3 11 12 4
+usemtl white_backer
+f 5 6 14 13
+f 6 7 15 14
+f 7 8 16 15
+usemtl steel_edge
+f 1 2 6 5
+f 9 13 14 10
+f 2 3 7 6
+f 10 14 15 11
+f 3 4 8 7
+f 11 15 16 12
+f 1 5 13 9
+f 4 12 16 8

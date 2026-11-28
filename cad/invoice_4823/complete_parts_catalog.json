@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "line1_rh162",
+    "filename": "Line1_RH162_RidgeCap_Qty2_10ft_8.5_12",
+    "invoice_line": "Line 1",
+    "invoice_desc": "1/2\" x 6\" x 6\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 2,
+    "unit_price": 70.0,
+    "aep_code": "RH162",
+    "aep_name": "Ridge/Hip Cap (8.5/12 Pitch)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 134; DS-13 p. 17",
+    "stretch_out_in": 13.0,
+    "breaks": 5,
+    "hems": "Two 1/2\" Open Hems (O.H.) folded underneath",
+    "color_side": "Top / Outside",
+    "length_in": 120.0,
+    "bbox_in": [
+      9.8689,
+      3.6082,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs (12'-4\" ridge = 148\" -> 2x 10' pcs w/ 6\" lap). STATUS: EXACT MATCH.",
+    "centerline_2d": [
+      [
+        -4.4669,
+        0.2635
+      ],
+      [
+        -4.8239,
+        0.0106
+      ],
+      [
+        -4.8705,
+        0.0
+      ],
+      [
+        -4.911,
+        0.0255
+      ],
+      [
+        -4.9216,
+        0.0721
+      ],
+      [
+        -4.8961,
+        0.1126
+      ],
+      [
+        0.0,
+        3.5807
+      ],
+      [
+        4.8961,
+        0.1126
+      ],
+      [
+        4.9216,
+        0.0721
+      ],
+      [
+        4.911,
+        0.0255
+      ],
+      [
+        4.8705,
+        0.0
+      ],
+      [
+        4.8239,
+        0.0106
+      ],
+      [
+        4.4669,
+        0.2635
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Top / Sky side of both 6\" wings (1/2\" O.H. folded under). WHITE = Underside facing roof."
+  },
+  {
+    "id": "line2_df030",
+    "filename": "Line2_DF030_BaseDrip_Qty6_10ft",
+    "invoice_line": "Line 2",
+    "invoice_desc": "4\" x 1-3/4\" x 1/2\" x 3/8\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 36.0,
+    "aep_code": "DF030",
+    "aep_name": "Drip @ Soffit / Wall Base Flashing",
+    "aep_ref": "Email 2 p. 11; Arch_Trims_Flashings.pdf DF029 p. 30; DS-07 p. 11",
+    "stretch_out_in": 6.625,
+    "breaks": 4,
+    "hems": "3/8\" Open Hem (O.H.) under 1/2\" @ 45 deg drip kick (NW Metal Shop spec)",
+    "color_side": "Front / Top shelf",
+    "length_in": 120.0,
+    "bbox_in": [
+      2.1468,
+      4.4732,
+      120.0
+    ],
+    "qty_audit": "NEEDED: ~4 pcs wall base (N+S+W walls ~38 LF) + 2 pcs window/door heads = 6 pcs. NOTE: NOT pitched roof eave drip (DS-03 uses ET041/ET043). DS-07 prefers 2\" shelf (1/4\" past 1-3/4\" rib); 1-3/4\" sits flush.",
+    "centerline_2d": [
+      [
+        0.0,
+        4.4602
+      ],
+      [
+        0.0,
+        0.4602
+      ],
+      [
+        1.75,
+        0.4602
+      ],
+      [
+        2.1036,
+        0.1067
+      ],
+      [
+        2.1219,
+        0.0625
+      ],
+      [
+        2.1036,
+        0.0183
+      ],
+      [
+        2.0594,
+        0.0
+      ],
+      [
+        2.0152,
+        0.0183
+      ],
+      [
+        1.7942,
+        0.2393
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Front of 4\" back leg, TOP of 1-3/4\" shelf, OUTER face of 1/2\"@45 deg drip. WHITE = Back/underside."
+  },
+  {
+    "id": "line3_zc219",
+    "filename": "Line3_ZC219_ZeeClosure_Qty6_10ft",
+    "invoice_line": "Line 3",
+    "invoice_desc": "1-1/2\" x 1-5/8\" x 1-1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 30.0,
+    "aep_code": "ZC219",
+    "aep_name": "Zee Closure (DSHP)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 174; DS-13 p. 17; Email 2 p. 3",
+    "stretch_out_in": 4.625,
+    "breaks": 2,
+    "hems": "None (square edges)",
+    "color_side": "Outer web / top flange",
+    "length_in": 120.0,
+    "bbox_in": [
+      3.0,
+      1.649,
+      120.0
+    ],
+    "qty_audit": "TIGHT / POSSIBLE SHORTAGE: 6 pcs (60 LF) on hand. Roof ridge both sides = 25 LF (3-4 pcs) + 2 West corners (4 vertical runs x 8-9 ft = 32-36 LF = 4 pcs) = 60-65 LF! If using 2-pc eave transition (DS-18), short by 3-4 pcs.",
+    "centerline_2d": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.5,
+        0.0
+      ],
+      [
+        1.5,
+        1.625
+      ],
+      [
+        3.0,
+        1.625
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": -1,
+    "color_check_note": "BLACK = Right web face per Randi p.6 (180 deg REVERSIBLE: flip stick end-for-end to put black on either side!)."
+  },
+  {
+    "id": "line4_at004",
+    "filename": "Line4_AT004_AngleTrim_Qty6_10ft",
+    "invoice_line": "Line 4",
+    "invoice_desc": "1-1/2\" x 1-3/4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 30.0,
+    "aep_code": "AT004",
+    "aep_name": "Angle Trim (DSHP Gable Lock)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 8; DS-10 p. 14",
+    "stretch_out_in": 3.75,
+    "breaks": 3,
+    "hems": "1/2\" Closed Hem (C.H.) folded UP on outer/right side of 1-3/4\" leg",
+    "color_side": "Inside of 90 deg angle (concealed under RT175)",
+    "length_in": 120.0,
+    "bbox_in": [
+      1.556,
+      1.797,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West roof gable (or 4 pcs W+E roof gables). SURPLUS: 2-4 pcs (6 pcs on hand). Correctly built as AT004 1-3/4\", NOT Randi's pasted AT005 2\".",
+    "centerline_2d": [
+      [
+        0.0,
+        1.772
+      ],
+      [
+        1.5,
+        1.772
+      ],
+      [
+        1.5,
+        0.022
+      ],
+      [
+        1.5064,
+        0.0064
+      ],
+      [
+        1.522,
+        0.0
+      ],
+      [
+        1.5376,
+        0.0064
+      ],
+      [
+        1.544,
+        0.022
+      ],
+      [
+        1.544,
+        0.5
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": -1,
+    "color_check_note": "BLACK = INSIDE of 90 deg bend (under 1-1/2\" leg + inside 1-3/4\" leg). WHITE = Outside of 90 deg (hidden under RT175!)."
+  },
+  {
+    "id": "line5_oc111",
+    "filename": "Line5_OC111_OutsideCorner_Qty6_10ft",
+    "invoice_line": "Line 5",
+    "invoice_desc": "1/2\" x 4\" x 4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 50.0,
+    "aep_code": "OC111",
+    "aep_name": "Outside Corner Cap",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 109; Email 2 p. 3",
+    "stretch_out_in": 9.0,
+    "breaks": 5,
+    "hems": "Two 1/2\" Closed Hems (C.H.) folded inward",
+    "color_side": "Outside of 90 deg corner",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.047,
+      4.047,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs (West NW & SW building corners; East ties to greenhouse). SURPLUS: 4 pcs ($200 spare stock usable for custom trims or future repairs).",
+    "centerline_2d": [
+      [
+        0.5,
+        3.978
+      ],
+      [
+        0.022,
+        3.978
+      ],
+      [
+        0.0064,
+        3.9844
+      ],
+      [
+        0.0,
+        4.0
+      ],
+      [
+        0.0064,
+        4.0156
+      ],
+      [
+        0.022,
+        4.022
+      ],
+      [
+        4.022,
+        4.022
+      ],
+      [
+        4.022,
+        0.022
+      ],
+      [
+        4.0156,
+        0.0064
+      ],
+      [
+        4.0,
+        0.0
+      ],
+      [
+        3.9844,
+        0.0064
+      ],
+      [
+        3.978,
+        0.022
+      ],
+      [
+        3.978,
+        0.5
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = OUTSIDE of 90 deg corner (both 4\" visible faces). WHITE = Inside cavity + closed hems."
+  },
+  {
+    "id": "line6_rt175",
+    "filename": "Line6_RT175_ShortRakeTrim_Qty6_10ft",
+    "invoice_line": "Line 6",
+    "invoice_desc": "4\" x 4\" x 3/4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 55.0,
+    "aep_code": "RT175",
+    "aep_name": "Short Rake / Gable Trim (4\" Face)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 141; DS-10 p. 14",
+    "stretch_out_in": 9.75,
+    "breaks": 6,
+    "hems": "Top 1/2\" O.H. under 4\" roof leg (verify on bundle) + bottom 1/2\" O.H. hook behind 3/4\" @ 135 deg kick",
+    "color_side": "Outside (top 4\", fascia 4\", outer 3/4\" kick)",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.0875,
+      4.5736,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West gable slopes (~6'-2\" + overhang each) + 2 pcs East end = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Hooks 1-to-1 onto TC209.",
+    "centerline_2d": [
+      [
+        3.5625,
+        4.4236
+      ],
+      [
+        4.0,
+        4.4236
+      ],
+      [
+        4.0442,
+        4.4419
+      ],
+      [
+        4.0625,
+        4.4861
+      ],
+      [
+        4.0442,
+        4.5303
+      ],
+      [
+        4.0,
+        4.5486
+      ],
+      [
+        0.0,
+        4.5486
+      ],
+      [
+        0.0,
+        0.5486
+      ],
+      [
+        0.5303,
+        0.0183
+      ],
+      [
+        0.5745,
+        0.0
+      ],
+      [
+        0.6187,
+        0.0183
+      ],
+      [
+        0.637,
+        0.0625
+      ],
+      [
+        0.6187,
+        0.1067
+      ],
+      [
+        0.3094,
+        0.4161
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": -1,
+    "color_check_note": "BLACK = OUTSIDE (top 4\" roof leg + outer 4\" fascia + outer 3/4\"@135 deg kick). WHITE = Underside/inside."
+  },
+  {
+    "id": "line7_tc209",
+    "filename": "Line7_TC209_TrimCleat_Qty6_10ft",
+    "invoice_line": "Line 7",
+    "invoice_desc": "1-1/2\" x 5/8\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 20.0,
+    "aep_code": "TC209",
+    "aep_name": "Continuous Trim Cleat",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 166; DS-10 p. 14; DS-03 p. 7",
+    "stretch_out_in": 2.125,
+    "breaks": 1,
+    "hems": "None (135 deg outward kick engages RT175 bottom 1/2\" O.H.)",
+    "color_side": "Bottom/outer kick (concealed under RT175)",
+    "length_in": 120.0,
+    "bbox_in": [
+      0.4624,
+      1.9504,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 4 pcs matching RT175 1-to-1 (2 West + 2 East). SURPLUS: 2 pcs (can double as eave cleat if using pitched ET041/ET043 eave drip).",
+    "centerline_2d": [
+      [
+        0.4419,
+        1.9419
+      ],
+      [
+        0.4419,
+        0.4419
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Back of 1-1/2\" vertical leg + UNDERSIDE of 5/8\"@135 deg kick (the visible sliver under RT175!)."
+  },
+  {
+    "id": "line8_pr138",
+    "filename": "Line8_PR138_PanelReceiver_Qty6_10ft",
+    "invoice_line": "Line 8",
+    "invoice_desc": "3/4\" x 1-1/8\" x 1-3/4\" x 4\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 40.0,
+    "aep_code": "PR138",
+    "aep_name": "Panel Receiver Trim (DSHP Gable)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 121; DS-10 p. 14",
+    "stretch_out_in": 8.125,
+    "breaks": 5,
+    "hems": "1/2\" O.H. folded UP on left edge of 4\" base (verify on bundle); 3/4\" downturn lip leaves 1\" clear pocket",
+    "color_side": "Inside pocket (top of 4\" base)",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.0875,
+      1.774,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West roof gable + 2 pcs East = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Correctly built as PR138 1-3/4\", NOT Randi's pasted PR135 1\".",
+    "centerline_2d": [
+      [
+        0.5,
+        0.125
+      ],
+      [
+        0.0625,
+        0.125
+      ],
+      [
+        0.0183,
+        0.1067
+      ],
+      [
+        0.0,
+        0.0625
+      ],
+      [
+        0.0183,
+        0.0183
+      ],
+      [
+        0.0625,
+        0.0
+      ],
+      [
+        4.0625,
+        0.0
+      ],
+      [
+        4.0625,
+        1.75
+      ],
+      [
+        2.9375,
+        1.75
+      ],
+      [
+        2.9375,
+        1.0
+      ]
+    ],
+    "group": "inv4823",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = TOP of 4\" base + INSIDE of U-pocket (per Randi p.9). WHITE = Underside/outside (hidden under RT175)."
+  },
+  {
+    "id": "aep_panel_18",
+    "filename": "AEP_DSHP_18in_StandingSeamPanel_10ft",
+    "invoice_line": "AEP Siding/Roof Order",
+    "invoice_desc": "18\" Design Span hp Panel (24ga AEP Matte Black)",
+    "qty_invoiced": null,
+    "unit_price": null,
+    "aep_code": "DSHP-18",
+    "aep_name": "18\" Design Span hp Standing Seam Panel",
+    "aep_ref": "DShp_Panel_Dimensions.pdf; Design_Span_hp_Install_Guide.pdf DS-01 p. 5",
+    "stretch_out_in": 23.0,
+    "breaks": 10,
+    "hems": "1-3/4\" female snap-lock rib (11/32\" crown, 1\" drop + hook) & 1-11/16\" male rib (1/8\" return + catch); 17-15/16\" flat pan",
+    "color_side": "Exterior top/front face (PVDF Matte Black)",
+    "length_in": 120.0,
+    "bbox_in": [
+      18.3053,
+      1.774,
+      120.0
+    ],
+    "qty_audit": "Separate AEP Span panel delivery (not on NW Metal Shop Invoice #4823). 18\" net coverage module.",
+    "centerline_2d": [
+      [
+        0.06,
+        0.52
+      ],
+      [
+        0.16,
+        0.72
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        1.75
+      ],
+      [
+        0.3438,
+        1.75
+      ],
+      [
+        0.3438,
+        0.0
+      ],
+      [
+        18.2812,
+        0.0
+      ],
+      [
+        18.2812,
+        1.6875
+      ],
+      [
+        18.1562,
+        1.6875
+      ],
+      [
+        18.1562,
+        1.12
+      ],
+      [
+        17.9413,
+        0.86
+      ],
+      [
+        18.0312,
+        0.8
+      ],
+      [
+        18.1412,
+        0.96
+      ]
+    ],
+    "group": "aep_core",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Exterior flat pan + outer standing seam ribs (PVDF Matte Black). WHITE = Backer side facing girts."
+  },
+  {
+    "id": "ross_stepped_cleat",
+    "filename": "Ross_AddOn_SteppedWallCleat_1.875x0.625_10ft",
+    "group": "ross_addon",
+    "invoice_line": "Ross Nov 11 Audio (Replaces L7?)",
+    "invoice_desc": "1-1/4\" wall x 1-7/8\" rib step x 5/8\"@135\u00b0 kick (Black outside)",
+    "qty_invoiced": 2,
+    "unit_price": null,
+    "aep_code": "ROSS-CLEAT",
+    "aep_name": "Ross Option 2 Stepped Wall Cleat (Closes 1-3/4\" Rib Gaps!)",
+    "aep_ref": "Nov 11 Audio 8-09 AM [41:50-42:15] & 9-11 AM [06:46-10:25]",
+    "stretch_out_in": 3.75,
+    "breaks": 2,
+    "hems": "None (135 deg outward kick engages RT175 bottom 1/2\" O.H.)",
+    "color_side": "Outside of 1-7/8\" step & underside of 5/8\" kick",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Outer visible bottom step (1-7/8\") & 5/8\" kick (closes bug holes between 18\" wall ribs!). WHITE = Inside facing gable.",
+    "length_in": 120.0,
+    "qty_audit": "CHECK YOUR BUNDLE! Chris chose Ross's stepped wall cleat at 9-11 AM [07:03]; Ross sent '1-7/8\" x 5/8\" black cleat' to Anton at [10:23]. Measure cleat bundle: stepped 1-7/8\" vs flat 1-1/2\" TC209!",
+    "centerline_2d": [
+      [
+        1.875,
+        1.692
+      ],
+      [
+        1.875,
+        0.442
+      ],
+      [
+        0.0,
+        0.442
+      ],
+      [
+        -0.4419,
+        0.0
+      ]
+    ],
+    "bbox_in": [
+      2.3409,
+      1.716,
+      120.0
+    ],
+    "computed_poly_len_in": 3.75
+  },
+  {
+    "id": "ross_window_head",
+    "filename": "Ross_AddOnA_W01_WindowHead_1in_Qty1_10ft",
+    "group": "ross_addon",
+    "invoice_line": "Ross Nov 11 Audio Add-On A",
+    "invoice_desc": "2-1/2\" back x 1\" proj x 1/2\"@45\u00b0 drip x 3/8\" OH (Qty 1, 10')",
+    "qty_invoiced": 1,
+    "unit_price": null,
+    "aep_code": "HEAD-W01",
+    "aep_name": "Ross Custom W01 Window Head Flashing (1\" Concrete Outset)",
+    "aep_ref": "Nov 11 Audio 9-11 AM [15:33], [19:52-20:04], [29:57]",
+    "stretch_out_in": 4.375,
+    "breaks": 4,
+    "hems": "3/8\" Open Hem (O.H.) folded under 1/2\"@45 deg drip",
+    "color_side": "Front of back leg & top of 1\" shelf + outer drip",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Front of vertical leg, TOP of 1\" projection shelf, OUTER face of 1/2\" drip. Installs on concrete UNDER Rockwool.",
+    "length_in": 120.0,
+    "qty_audit": "CHECK YARD PILE! Fabricated Nov 11 (Qty 1 x 10') for W01 window (5/8\" concrete outset -> 1\" drip). Note Photo 3 shows a black head flashing is ALREADY installed over W01.",
+    "centerline_2d": [
+      [
+        0.0,
+        2.96
+      ],
+      [
+        0.0,
+        0.46
+      ],
+      [
+        1.0,
+        0.46
+      ],
+      [
+        1.3536,
+        0.1064
+      ],
+      [
+        1.32,
+        0.04
+      ],
+      [
+        1.05,
+        0.31
+      ]
+    ],
+    "bbox_in": [
+      1.3776,
+      2.944,
+      120.0
+    ],
+    "computed_poly_len_in": 4.456
+  },
+  {
+    "id": "ross_door_head",
+    "filename": "Ross_AddOnB_ED02_DoorHead_2.125in_Qty1_10ft",
+    "group": "ross_addon",
+    "invoice_line": "Ross Nov 11 Audio Add-On B",
+    "invoice_desc": "2-1/2\" back x 2-1/8\" proj x 1/2\"@45\u00b0 drip x 3/8\" OH (Qty 1, 10')",
+    "qty_invoiced": 1,
+    "unit_price": null,
+    "aep_code": "HEAD-ED02",
+    "aep_name": "Ross Custom ED02 French Door Head Flashing (2-1/8\" Proj)",
+    "aep_ref": "Nov 11 Audio 9-11 AM [19:55-20:29], [29:57]",
+    "stretch_out_in": 5.5,
+    "breaks": 4,
+    "hems": "3/8\" Open Hem (O.H.) folded under 1/2\"@45 deg drip",
+    "color_side": "Front of back leg & top of 2-1/8\" shelf + outer drip",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = Front of vertical leg, TOP of 2-1/8\" projection shelf, OUTER face of 1/2\" drip. Check pile BEFORE ordering a new ED02 head from Alvin!",
+    "length_in": 120.0,
+    "qty_audit": "CHECK YARD PILE! Fabricated Nov 11 (Qty 1 x 10') for ED02 French Doors (2\" concrete outset -> 2-1/8\" drip). Not listed on pre-update Invoice #4823!",
+    "centerline_2d": [
+      [
+        0.0,
+        2.96
+      ],
+      [
+        0.0,
+        0.46
+      ],
+      [
+        2.125,
+        0.46
+      ],
+      [
+        2.4786,
+        0.1064
+      ],
+      [
+        2.445,
+        0.04
+      ],
+      [
+        2.175,
+        0.31
+      ]
+    ],
+    "bbox_in": [
+      2.5026,
+      2.944,
+      120.0
+    ],
+    "computed_poly_len_in": 5.581
+  },
+  {
+    "id": "ross_ltrim",
+    "filename": "Ross_AddOnC_PictureFrame_LTrim_4.875x3.125_Qty7_10ft",
+    "group": "ross_addon",
+    "invoice_line": "Ross Nov 11 Audio Add-On C",
+    "invoice_desc": "4-7/8\" return x 3-1/8\" face x 1/2\" CH (Qty 7, 10' - L's not J's!)",
+    "qty_invoiced": 7,
+    "unit_price": null,
+    "aep_code": "ROSS-LTRIM",
+    "aep_name": "Ross Picture-Frame Window/Door L-Trim (4-7/8\" x 3-1/8\")",
+    "aep_ref": "Nov 11 Audio 9-11 AM [22:49-28:06], [45:40] 'We got L's instead of J's'",
+    "stretch_out_in": 8.5,
+    "breaks": 3,
+    "hems": "1/2\" Closed Hem (C.H.) on outer visible edge of 3-1/8\" wall face; raw back edge on 4-7/8\" return for easy field trimming",
+    "color_side": "Outside of 90 deg L (3-1/8\" wall face + 4-7/8\" reveal return)",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = OUTSIDE of 90 deg L (both the 3-1/8\" front picture-frame face AND the 4-7/8\" reveal leg entering the window/door!). WHITE = Inside facing cut panels & Thermabuck.",
+    "length_in": 120.0,
+    "qty_audit": "CHECK YARD PILE IMMEDIATELY! Ross & Anton bent 7 pcs x 10' on Nov 11 (4 sides W01 + 3 sides ED02) and loaded them on Chris's truck! If on site, you ALREADY have door/window picture-frame trim!",
+    "centerline_2d": [
+      [
+        4.83,
+        2.625
+      ],
+      [
+        4.83,
+        3.105
+      ],
+      [
+        4.852,
+        3.125
+      ],
+      [
+        4.875,
+        3.105
+      ],
+      [
+        4.875,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "bbox_in": [
+      4.899,
+      3.149,
+      120.0
+    ],
+    "computed_poly_len_in": 8.52
+  },
+  {
+    "id": "fab1_doublej_corner",
+    "filename": "Alvin_FAB1_DoubleJ_OutsideCorner_2.5x2.5_8ft_Qty2",
+    "group": "alvin_fab",
+    "invoice_line": "Alvin FAB-1 (8'-0\" Brake)",
+    "invoice_desc": "12\" stretch-out: 1-1/2\" flg x 3/4\" stop x 1-1/4\" pkt x 2-1/2\"x2-1/2\" face (8'-0\", Qty 2)",
+    "qty_invoiced": 0,
+    "unit_price": null,
+    "aep_code": "FAB-1",
+    "aep_name": "1-Piece Double-J Concealed-Flange Outside Corner (SW & NW)",
+    "aep_ref": "Replaces L5 OC111 + L3 ZC219 (Elseo call) \u00b7 Fits Alvin 8'-0\" brake (7'-9\" wall)",
+    "stretch_out_in": 12.0,
+    "breaks": 9,
+    "hems": "Two 180 deg Closed Hems forming crisp 1-1/4\" J-pockets (1-1/4\" clear brake throat each side of 90 deg apex!)",
+    "color_side": "OUTSIDE of both 2-1/2\" faces AND inside shadow line of both J-pockets!",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = OUTSIDE of both 2-1/2\" corner faces AND inside both J-pockets (zero white primer ever visible!). WHITE = Back of hidden nail flanges + trapped inside closed hem.",
+    "length_in": 96.0,
+    "qty_audit": "ORDER FROM ALVIN (8'-0\" brake, Qty 2 -> cuts 4 pcs/sheet w/ ZERO waste from your rolled 4'x10' Matte Black flat sheet!). Frees ALL 6 pcs L5 OC111 + 3 pcs L3 ZC219 as salvage!",
+    "centerline_2d": [
+      [
+        1.95,
+        0.0
+      ],
+      [
+        0.45,
+        0.0
+      ],
+      [
+        0.45,
+        -0.75
+      ],
+      [
+        1.7,
+        -0.75
+      ],
+      [
+        1.72,
+        -0.775
+      ],
+      [
+        1.7,
+        -0.8
+      ],
+      [
+        -0.8,
+        -0.8
+      ],
+      [
+        -0.8,
+        1.7
+      ],
+      [
+        -0.775,
+        1.72
+      ],
+      [
+        -0.75,
+        1.7
+      ],
+      [
+        -0.75,
+        0.45
+      ],
+      [
+        0.0,
+        0.45
+      ],
+      [
+        0.0,
+        1.95
+      ]
+    ],
+    "bbox_in": [
+      2.774,
+      2.774,
+      96.0
+    ],
+    "computed_poly_len_in": 12.128
+  },
+  {
+    "id": "fab2_ed02_door_jamb",
+    "filename": "Alvin_FAB2_ED02_DoorJamb_HingeClear_8ft_Qty2",
+    "group": "alvin_fab",
+    "invoice_line": "Alvin FAB-2 (8'-0\" Brake)",
+    "invoice_desc": "Hidden-flange J-return wrapping Thermabuck, stopping 1/4\" shy of outswing hinge pins (8'-0\", Qty 2)",
+    "qty_invoiced": 0,
+    "unit_price": null,
+    "aep_code": "FAB-2",
+    "aep_name": "ED02 South French Door Jamb J-Return (Clears Outswing Hinges!)",
+    "aep_ref": "Photo 1 (ED02 South Wall) \u00b7 Verify depth [D] & hinge clearance [W] on wall before bending!",
+    "stretch_out_in": 10.0,
+    "breaks": 8,
+    "hems": "180 deg J-pocket hem + 3/8\" Closed Hem (C.H.) stopping 1/4\" shy of exterior hinge barrels",
+    "color_side": "OUTSIDE face + reveal wrap + J-pocket interior",
+    "color_side_sign": -1,
+    "color_check_note": "BLACK = Visible front face, inside J-pocket, inward Thermabuck reveal [D], and door-frame lip [W]. WHITE = Hidden back side.",
+    "length_in": 96.0,
+    "qty_audit": "CHECK FIRST if Ross's 7x L-trims are already on site! If ordering custom hidden-flange jambs from Alvin: Qty 2 x 8'-0\" (88\" tall door fits 8' brake in 1 piece!). MEASURE [D] & [W] ON SITE!",
+    "centerline_2d": [
+      [
+        -1.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.75
+      ],
+      [
+        -1.25,
+        -0.75
+      ],
+      [
+        -1.27,
+        -0.775
+      ],
+      [
+        -1.25,
+        -0.8
+      ],
+      [
+        1.0,
+        -0.8
+      ],
+      [
+        1.0,
+        2.5
+      ],
+      [
+        1.5,
+        2.5
+      ],
+      [
+        1.52,
+        2.52
+      ],
+      [
+        1.5,
+        2.54
+      ],
+      [
+        1.125,
+        2.54
+      ]
+    ],
+    "bbox_in": [
+      3.044,
+      3.364,
+      96.0
+    ],
+    "computed_poly_len_in": 10.046
+  },
+  {
+    "id": "fab3_w01_window_jamb",
+    "filename": "Alvin_FAB3_W01_WindowJamb_DeepReveal_8ft_Qty2",
+    "group": "alvin_fab",
+    "invoice_line": "Alvin FAB-3 (8'-0\" Brake)",
+    "invoice_desc": "Deep Thermabuck + foam wrap J-return lapping 3/8\" onto Luxeview (clears screen track! 8'-0\", Qty 2)",
+    "qty_invoiced": 0,
+    "unit_price": null,
+    "aep_code": "FAB-3",
+    "aep_name": "W01 West Window Deep Jamb J-Return (+ Optional Head L-Closure)",
+    "aep_ref": "CDs A7.0 Det. 3 & Photos 2-3 \u00b7 Verify depth [D] from steel girt to Luxeview frame!",
+    "stretch_out_in": 11.25,
+    "breaks": 8,
+    "hems": "180 deg J-pocket hem + 3/8\" Closed Hem (C.H.) on 3/8\" Luxeview frame lap (keeps screen track clear!)",
+    "color_side": "OUTSIDE face + deep reveal + frame lap + J-pocket interior",
+    "color_side_sign": -1,
+    "color_check_note": "BLACK = Visible front face, inside J-pocket, deep Thermabuck/foam reveal [D ~3-1/2\"], and 3/8\" Luxeview lap lip. WHITE = Hidden back side.",
+    "length_in": 96.0,
+    "qty_audit": "CHECK FIRST if Ross's 7x L-trims are already on site! If ordering from Alvin: Qty 2 x 8'-0\" (84-3/4\" window fits 8' brake in 1 piece!) + 1x 5'-0\" Head L-Closure (or trim spare L4 AT004!).",
+    "centerline_2d": [
+      [
+        -1.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.75
+      ],
+      [
+        -1.25,
+        -0.75
+      ],
+      [
+        -1.27,
+        -0.775
+      ],
+      [
+        -1.25,
+        -0.8
+      ],
+      [
+        1.0,
+        -0.8
+      ],
+      [
+        1.0,
+        3.5
+      ],
+      [
+        1.375,
+        3.5
+      ],
+      [
+        1.395,
+        3.52
+      ],
+      [
+        1.375,
+        3.54
+      ],
+      [
+        1.0,
+        3.54
+      ]
+    ],
+    "bbox_in": [
+      2.919,
+      4.364,
+      96.0
+    ],
+    "computed_poly_len_in": 10.921
+  },
+  {
+    "id": "fab4_e41_eave_drip",
+    "filename": "Alvin_FAB4_E41_RoofSideEaveDrip_54.7deg_8ft_Qty4",
+    "group": "alvin_fab",
+    "invoice_line": "Alvin FAB-4 (8'-0\" Brake)",
+    "invoice_desc": "ASC p.12 E41 @ 8.5/12 (54.7\u00b0): 4-3/8\" roof x 1-1/2\" lip x 4-7/8\" fascia x 3/4\"@135\u00b0 x 1/2\" OH (8'-0\", Qty 4)",
+    "qty_invoiced": 0,
+    "unit_price": null,
+    "aep_code": "E41-8.5/12",
+    "aep_name": "E41 Flush Roof Side Eave Drip (Exact 8.5/12 = 54.7\u00b0 Pitch!)",
+    "aep_ref": "ASC/AEP Guide p. 12 Table (8:12=56\u00b0, 9:12=53\u00b0 -> 8.5/12=54.7\u00b0) & CDs A6.1 Det. 3",
+    "stretch_out_in": 13.5,
+    "breaks": 6,
+    "hems": "1-1/2\" extended roof hook lip (receives DS-05 panel hem!) + bottom 1/2\" O.H. hooking kept L7 TC209 cleats",
+    "color_side": "TOP roof flange + outer 1-1/2\" hook lip + outer 4-7/8\" fascia + outer 3/4\" drip kick",
+    "color_side_sign": 1,
+    "color_check_note": "BLACK = TOP of 4-3/8\" roof flange, outer 1-1/2\" eave hook lip, OUTER vertical 4-7/8\" fascia, and OUTER 3/4\" drip kick! WHITE = Underside facing roof deck/fascia.",
+    "length_in": 96.0,
+    "qty_audit": "ORDER FROM ALVIN: 4 pcs x 8'-0\" (32 LF - fits Alvin's 8' brake! Covers both 12'-4\" N & S roof eaves w/ one 3\" caulked lap per side). Hooks onto 3 KEPT L7 TC209 cleats below!",
+    "centerline_2d": [
+      [
+        -0.1768,
+        -5.19
+      ],
+      [
+        -0.48,
+        -5.4932
+      ],
+      [
+        -0.5303,
+        -5.4653
+      ],
+      [
+        0.0,
+        -4.935
+      ],
+      [
+        0.0,
+        -0.065
+      ],
+      [
+        -1.224,
+        -0.932
+      ],
+      [
+        -1.244,
+        -0.899
+      ],
+      [
+        -1.224,
+        -0.867
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        3.5701,
+        2.5288
+      ]
+    ],
+    "bbox_in": [
+      4.8381,
+      8.046,
+      96.0
+    ],
+    "computed_poly_len_in": 13.557
+  }
+]
