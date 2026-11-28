@@ -44,32 +44,32 @@
 
     .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
 
-    /* Single Calm Top Bar (48px) */
+    /* Single Calm Top Bar (52px) */
     .topbar {
-      height: 48px; flex-shrink: 0;
+      height: 52px; flex-shrink: 0;
       background: var(--surface); border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 10px; gap: 8px; z-index: 30; user-select: none;
+      padding: 0 12px; gap: 8px; z-index: 30; user-select: none;
     }
     .tb-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .brand { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .brand-dot {
-      width: 24px; height: 24px; border-radius: 6px;
+      width: 26px; height: 26px; border-radius: 6px;
       background: var(--surface-3); border: 1px solid var(--border-hi);
-      color: var(--accent); font-size: 9.5px; font-weight: 800;
+      color: var(--accent); font-size: 10.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
     }
-    .brand-txt { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .brand-txt { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 
     .tabs {
-      display: flex; align-items: center; gap: 2px;
+      display: flex; align-items: center; gap: 3px;
       overflow-x: auto; scrollbar-width: none; padding: 2px 0;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      height: 28px; padding: 0 8.5px; border-radius: 999px;
+      height: 32px; padding: 0 10px; border-radius: 999px;
       border: 1px solid transparent; background: transparent; color: var(--ink-2);
-      font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
       transition: background 0.14s, color 0.14s;
     }
     .tab:hover { background: var(--surface-2); color: var(--ink); }
@@ -78,24 +78,24 @@
       border-color: rgba(56, 189, 248, 0.35); font-weight: 600;
     }
 
-    .tb-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .tb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .seg {
       display: inline-flex; align-items: center; background: var(--bg);
-      border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 1px;
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px;
     }
     .seg button {
-      height: 24px; padding: 0 7px; border-radius: 999px; border: none;
+      height: 28px; padding: 0 9px; border-radius: 999px; border: none;
       background: transparent; color: var(--ink-2);
-      font-size: 10.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .seg button:hover { color: var(--ink); }
     .seg button.active { background: var(--surface-3); color: var(--ink); }
 
     .btn {
-      height: 28px; padding: 0 9px; border-radius: 999px;
+      height: 32px; padding: 0 11px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .btn:hover { background: var(--surface-3); border-color: var(--border-hi); }
     .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
@@ -112,158 +112,159 @@
 
     .stage-hint {
       position: absolute; bottom: 10px; left: 14px; z-index: 10; pointer-events: none;
-      font-size: 11px; color: var(--ink-3); user-select: none;
-      background: rgba(12, 16, 23, 0.72); padding: 3px 8px; border-radius: 999px;
+      font-size: 12.5px; color: var(--ink-2); user-select: none;
+      background: rgba(12, 16, 23, 0.82); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(38, 48, 68, 0.7);
     }
-    .stage-hint strong { color: var(--ink-2); font-weight: 600; }
+    .stage-hint strong { color: var(--ink); font-weight: 600; }
 
     /* Clean Floating Mode Switcher (Corner 3-way selector / Roof Plan A vs Blocked Waterfall) */
     .mode-float {
       position: absolute; top: 10px; right: 12px; z-index: 12; display: none;
       background: rgba(19, 24, 34, 0.94); backdrop-filter: blur(8px);
-      border: 1px solid var(--border-hi); border-radius: 999px; padding: 3px;
-      box-shadow: var(--elev); gap: 2px;
+      border: 1px solid var(--border-hi); border-radius: 999px; padding: 4px;
+      box-shadow: var(--elev); gap: 3px;
     }
     .mode-float.show { display: inline-flex; align-items: center; }
     .mode-float button {
-      height: 24px; padding: 0 9px; border-radius: 999px; border: none;
-      background: transparent; color: var(--ink-2); font-size: 10.5px; font-weight: 600; cursor: pointer;
+      height: 28px; padding: 0 11px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
     .mode-float button:hover { color: var(--ink); }
     .mode-float button.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
     .hover-tip {
       position: absolute; pointer-events: none; z-index: 20; display: none;
-      background: rgba(19, 24, 34, 0.94); backdrop-filter: blur(8px);
-      border: 1px solid var(--border-hi); border-radius: 8px;
-      padding: 5px 10px; box-shadow: var(--elev);
-      font-size: 11.5px; color: var(--ink); white-space: nowrap;
+      background: rgba(19, 24, 34, 0.96); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hi); border-radius: 10px;
+      padding: 7px 12px; box-shadow: var(--elev);
+      font-size: 13.5px; color: var(--ink); white-space: nowrap;
     }
-    .hover-tip .ht-sub { color: var(--accent); font-size: 10.5px; margin-left: 6px; font-weight: 600; }
+    .hover-tip .ht-sub { color: var(--accent); font-size: 12px; margin-left: 8px; font-weight: 600; }
 
     .meas-pill {
       position: absolute; bottom: 14px; left: 14px; z-index: 15;
       display: none; align-items: center; gap: 10px;
       background: var(--surface); border: 1px solid var(--accent);
-      border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
       box-shadow: var(--elev);
     }
     .meas-pill.show { display: inline-flex; }
     .meas-pill button {
       border: none; background: var(--surface-3); color: var(--ink);
-      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; cursor: pointer;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
     }
 
-    /* UNIFIED GM3 Right Install Manual (450px, Dismissible - ZERO Decoupled Tabs!) */
+    /* UNIFIED GM3 Right Install Manual (490px, High-Legibility Jobsite Type) */
     .drawer {
-      width: 450px; flex-shrink: 0; height: 100%;
+      width: 490px; flex-shrink: 0; height: 100%;
       background: var(--surface); border-left: 1px solid var(--border);
       display: flex; flex-direction: column; overflow: hidden; z-index: 25;
       transition: margin-right 0.2s ease, opacity 0.2s ease;
     }
-    .drawer.closed { margin-right: -450px; opacity: 0; pointer-events: none; }
+    .drawer.closed { margin-right: -490px; opacity: 0; pointer-events: none; }
     .dr-head {
-      padding: 11px 14px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
       flex-shrink: 0;
     }
-    .dr-kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
-    .dr-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.28; }
+    .dr-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
+    .dr-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin-top: 3px; line-height: 1.3; }
     .dr-close {
-      width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink-2); font-size: 14px; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink-2); font-size: 16px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .dr-close:hover { background: var(--surface-3); color: var(--ink); }
 
-    .dr-body { flex: 1; overflow-y: auto; padding: 13px 14px; display: flex; flex-direction: column; gap: 14px; }
+    .dr-body { flex: 1; overflow-y: auto; padding: 15px 16px; display: flex; flex-direction: column; gap: 16px; }
 
     .sec-h {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px;
-      color: var(--ink-3); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--ink-2); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
     }
     .card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 11px; font-size: 11.5px; line-height: 1.45; color: var(--ink);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; line-height: 1.54; color: var(--ink);
     }
-    .es-sub { display: block; color: var(--ink-2); margin-top: 4px; font-size: 11px; line-height: 1.4; }
+    .es-sub { display: block; color: var(--ink-2); margin-top: 6px; font-size: 13.5px; line-height: 1.48; }
 
-    /* Gather Materials First (Compact Bill of Materials) */
-    .bom-list { display: flex; flex-direction: column; gap: 5px; }
+    /* Gather Materials First (High-Legibility Bill of Materials) */
+    .bom-list { display: flex; flex-direction: column; gap: 7px; }
     .bom-row {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 10px; display: flex; flex-direction: column; gap: 2px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
     }
-    .bom-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .bom-name { font-size: 11.5px; font-weight: 600; color: var(--ink); }
-    .tag { font-size: 9.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 999px; white-space: nowrap; }
+    .bom-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .bom-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .tag.ok    { background: var(--ok-soft); color: var(--ok-ink); }
     .tag.tight { background: var(--warn-soft); color: var(--warn-ink); }
     .tag.miss  { background: var(--miss-soft); color: var(--miss-ink); }
-    .bom-sub { font-size: 10.5px; color: var(--ink-2); font-family: ui-monospace, Menlo, monospace; }
+    .bom-sub { font-size: 12.5px; line-height: 1.44; color: var(--ink-2); font-family: ui-monospace, Menlo, monospace; }
 
     /* Unified Step Cards (With Inline Active AEP Manual Drawing + Spanish PDF Key!) */
-    .step-list { display: flex; flex-direction: column; gap: 7px; }
+    .step-list { display: flex; flex-direction: column; gap: 9px; }
     .step-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 11px; cursor: pointer; transition: border-color 0.14s, background 0.14s;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; cursor: pointer; transition: border-color 0.14s, background 0.14s;
     }
     .step-card:hover { border-color: var(--border-hi); background: var(--surface-2); }
     .step-card.active {
-      border-color: var(--accent); background: rgba(56, 189, 248, 0.06); cursor: default;
+      border-color: var(--accent); background: rgba(56, 189, 248, 0.08); cursor: default;
     }
-    .sc-title { font-size: 11.5px; font-weight: 700; color: var(--accent); line-height: 1.3; }
-    .sc-body { font-size: 11.5px; color: var(--ink); line-height: 1.44; margin-top: 4px; }
+    .sc-title { font-size: 14.5px; font-weight: 700; color: var(--accent); line-height: 1.34; }
+    .sc-body { font-size: 14px; color: var(--ink); line-height: 1.54; margin-top: 6px; }
     .sc-meas {
-      margin-top: 6px; padding: 6px 8px; border-radius: 7px;
-      background: var(--surface-2); border-left: 2px solid var(--accent);
-      font-size: 11px; line-height: 1.4; color: var(--ink);
+      margin-top: 9px; padding: 9px 11px; border-radius: 8px;
+      background: var(--surface-2); border-left: 3px solid var(--accent);
+      font-size: 13.5px; line-height: 1.48; color: var(--ink);
     }
 
     /* Inline Official PDF Detail + Full Spanish Callout Translation Key */
     .pdf-box {
-      margin-top: 9px; border-radius: 9px; overflow: hidden;
+      margin-top: 11px; border-radius: 10px; overflow: hidden;
       border: 1px solid var(--border-hi); background: var(--surface);
     }
-    .pdf-img-wrap { background: #ffffff; cursor: zoom-in; max-height: 290px; overflow: hidden; }
+    .pdf-img-wrap { background: #ffffff; cursor: zoom-in; max-height: 310px; overflow: hidden; }
     .pdf-img-wrap img { width: 100%; height: auto; display: block; }
     .pdf-meta {
-      padding: 6px 9px; border-top: 1px solid var(--border);
+      padding: 8px 11px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 10.5px; color: var(--ink-2);
+      font-size: 12.5px; color: var(--ink-2);
     }
     .pdf-es-key {
-      padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg);
-      display: flex; flex-direction: column; gap: 5px;
+      padding: 10px 12px; border-top: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .pdf-es-h { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; color: var(--accent); }
-    .pdf-es-row { font-size: 10.5px; line-height: 1.38; color: var(--ink-2); }
+    .pdf-es-h { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; color: var(--accent); }
+    .pdf-es-row { font-size: 13px; line-height: 1.46; color: var(--ink-2); }
     .pdf-es-row b { color: var(--ink); font-weight: 600; }
 
-    /* Calm Bottom Action Strip (54px) */
+    /* Calm Bottom Action Strip (62px) */
     .bottombar {
-      min-height: 54px; flex-shrink: 0;
+      min-height: 62px; flex-shrink: 0;
       background: var(--surface); border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 12px; gap: 12px; z-index: 30;
+      padding: 8px 14px; gap: 12px; z-index: 30;
     }
-    .bb-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .step-nav { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .bb-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .step-nav { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .step-count {
-      font-size: 11px; font-weight: 700; color: var(--ink-2);
-      min-width: 48px; text-align: center; font-family: ui-monospace, Menlo, monospace;
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      min-width: 52px; text-align: center; font-family: ui-monospace, Menlo, monospace;
     }
     .bb-copy { min-width: 0; flex: 1; }
-    .bb-en { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bb-es { font-size: 11px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .bb-en { font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bb-es { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
     .bb-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; user-select: none; }
     .exp-wrap {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10.5px; color: var(--ink-2); padding: 0 8px; height: 28px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--ink-2); padding: 0 10px; height: 32px;
       background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
     }
-    .exp-wrap input { width: 58px; accent-color: var(--accent); }
+    .exp-wrap input { width: 62px; accent-color: var(--accent); }
 
     /* Full-Screen PDF + Spanish Key Lightbox */
     .lightbox {
@@ -271,12 +272,12 @@
       display: none; align-items: center; justify-content: center; padding: 20px; gap: 18px;
     }
     .lightbox.open { display: flex; }
-    .lb-img-col { max-height: 92vh; max-width: 66vw; overflow: auto; border-radius: 10px; background: #fff; box-shadow: var(--elev); }
+    .lb-img-col { max-height: 92vh; max-width: 64vw; overflow: auto; border-radius: 10px; background: #fff; box-shadow: var(--elev); }
     .lb-img-col img { display: block; width: 100%; height: auto; }
     .lb-side {
-      width: 340px; max-height: 90vh; overflow-y: auto;
+      width: 390px; max-height: 90vh; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border-hi); border-radius: 12px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
     }
 
     /* Master Inv #4823 & Crew Rules Modals */
@@ -286,17 +287,17 @@
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: min(860px, 95vw); max-height: 88vh; background: var(--surface);
+      width: min(920px, 95vw); max-height: 88vh; background: var(--surface);
       border: 1px solid var(--border-hi); border-radius: 14px; overflow: hidden;
       box-shadow: var(--elev); display: flex; flex-direction: column;
     }
     .modal-head {
-      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 11.5px; }
-    .inv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .inv-table th, .inv-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+    .inv-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .inv-table th, .inv-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
     .inv-table th { background: var(--surface-2); color: var(--ink); font-weight: 700; }
     .inv-table tr { cursor: pointer; }
     .inv-table tbody tr:hover td { background: var(--surface-2); }
@@ -305,18 +306,18 @@
     .part-card {
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), var(--surface-2) 65%);
       border: 1px solid rgba(56, 189, 248, 0.55);
-      border-radius: 10px;
-      padding: 10px 11px;
+      border-radius: 12px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .pc-kicker { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
-    .pc-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
-    .pc-row { font-size: 11px; line-height: 1.4; color: var(--ink-2); }
+    .pc-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
+    .pc-title { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.3; }
+    .pc-row { font-size: 13.5px; line-height: 1.48; color: var(--ink-2); }
     .pc-row strong { color: var(--ink); font-weight: 600; }
-    .pc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -411,8 +412,8 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <strong style="font-size:13.5px;">NW Metal Shop Invoice #4823 ($1,883.42 · 44 pcs) &amp; Fast-Track 2-Week Order</strong>
-          <div style="font-size:11px;color:var(--ink-2);">Click any row to jump directly to its 3D station and step-by-step install manual.</div>
+          <strong style="font-size:16px;">NW Metal Shop Invoice #4823 ($1,883.42 · 44 pcs) &amp; Fast-Track 2-Week Order</strong>
+          <div style="font-size:13px;color:var(--ink-2);">Click any row to jump directly to its 3D station and step-by-step install manual.</div>
         </div>
         <button class="btn" id="btnCloseInv">Close</button>
       </div>
@@ -430,8 +431,8 @@
     <div class="modal" style="max-width:680px;">
       <div class="modal-head">
         <div>
-          <strong style="font-size:13.5px;">AEP Span Coastal Rules / Reglas Críticas de Obra (Orcas Island)</strong>
-          <div style="font-size:11px;color:var(--ink-2);">AEP TB #17 (Dissimilar Metals), TB #20 (Cutting), TB #37 (Swarf) &amp; ASC Fastener Table p. 10</div>
+          <strong style="font-size:16px;">AEP Span Coastal Rules / Reglas Críticas de Obra (Orcas Island)</strong>
+          <div style="font-size:13px;color:var(--ink-2);">AEP TB #17 (Dissimilar Metals), TB #20 (Cutting), TB #37 (Swarf) &amp; ASC Fastener Table p. 10</div>
         </div>
         <button class="btn" id="btnCloseRules">Close</button>
       </div>
@@ -2931,26 +2932,26 @@
         ctx.beginPath(); ctx.arc(pA[0], pA[1], 3, 0, Math.PI*2); ctx.fill();
         ctx.beginPath(); ctx.arc(pB[0], pB[1], 3, 0, Math.PI*2); ctx.fill();
         const mx = (pA[0]+pB[0])/2, my = (pA[1]+pB[1])/2;
-        ctx.font = '600 10.5px ui-monospace, Menlo, monospace';
+        ctx.font = '600 12.5px ui-monospace, Menlo, monospace';
         const tw = ctx.measureText(dm.txt).width;
-        ctx.fillStyle = 'rgba(12, 16, 23, 0.92)';
-        ctx.beginPath(); ctx.roundRect(mx - tw/2 - 6, my - 10, tw + 12, 18, 6); ctx.fill();
-        ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = '#bae6fd'; ctx.textBaseline = 'middle'; ctx.fillText(dm.txt, mx - tw/2, my - 1);
+        ctx.fillStyle = 'rgba(12, 16, 23, 0.94)';
+        ctx.beginPath(); ctx.roundRect(mx - tw/2 - 8, my - 12, tw + 16, 23, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#bae6fd'; ctx.textBaseline = 'middle'; ctx.fillText(dm.txt, mx - tw/2, my - 0.5);
       }
       ctx.restore();
 
       // Clean monochrome callout pills
       for (const lb of labels) {
         const p = xform(lb.p);
-        ctx.font = '600 10.5px "Google Sans", system-ui, sans-serif';
+        ctx.font = '600 12.5px "Google Sans", system-ui, sans-serif';
         const tw = ctx.measureText(lb.t).width;
-        const bx = Math.max(10, Math.min(W - tw - 22, p[0] - tw/2 - 7));
-        const by = Math.max(44, Math.min(H - 34, p[1] - 10));
-        ctx.fillStyle = 'rgba(19, 24, 34, 0.92)';
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.roundRect(bx, by, tw + 14, 21, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f1f5f9'; ctx.textBaseline = 'middle'; ctx.fillText(lb.t, bx + 7, by + 10.5);
+        const bx = Math.max(10, Math.min(W - tw - 24, p[0] - tw/2 - 9));
+        const by = Math.max(48, Math.min(H - 42, p[1] - 12));
+        ctx.fillStyle = 'rgba(19, 24, 34, 0.94)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(bx, by, tw + 18, 26, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f1f5f9'; ctx.textBaseline = 'middle'; ctx.fillText(lb.t, bx + 9, by + 13);
       }
 
       if (state.measureOn) {
@@ -2971,10 +2972,10 @@
             const dist = Math.hypot(b[0]-a[0], b[1]-a[1], b[2]-a[2]);
             const mTxt = `${dist.toFixed(2)}" (${fmtFrac16(dist)})`;
             const mx = (pA[0]+pB[0])/2, my = (pA[1]+pB[1])/2;
-            ctx.font = '700 11px ui-monospace, Menlo, monospace';
+            ctx.font = '700 13px ui-monospace, Menlo, monospace';
             const tw = ctx.measureText(mTxt).width;
-            ctx.fillStyle = 'rgba(7, 25, 38, 0.94)';
-            ctx.beginPath(); ctx.roundRect(mx - tw/2 - 8, my - 11, tw + 16, 22, 7); ctx.fill();
+            ctx.fillStyle = 'rgba(7, 25, 38, 0.96)';
+            ctx.beginPath(); ctx.roundRect(mx - tw/2 - 10, my - 13, tw + 20, 26, 8); ctx.fill();
             ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.stroke();
             ctx.fillStyle = '#e0f2fe'; ctx.textBaseline = 'middle'; ctx.fillText(mTxt, mx - tw/2, my);
           }
@@ -3022,23 +3023,23 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div>
             <div class="dr-kicker">${state.lang === 'es' ? 'Plano Oficial AEP / CDs' : 'Official Manual / Plano Oficial'}</div>
-            <div style="font-size:13px;font-weight:700;margin-top:2px;">${state.lang === 'es' ? pdf.title_es : pdf.title_en}</div>
+            <div style="font-size:15.5px;font-weight:700;margin-top:3px;">${state.lang === 'es' ? pdf.title_es : pdf.title_en}</div>
           </div>
           <button class="dr-close" id="btnCloseLb">&times;</button>
         </div>
         ${esShow ? `
           <div class="pdf-es-h" style="margin-top:4px;">Traducción al Español de Todas las Notas del Plano</div>
           ${pdf.es_key.map(([enK, esV]) => `
-            <div class="card" style="padding:8px 10px;">
-              <div style="font-size:10px;color:var(--accent);font-weight:700;">${enK}</div>
-              <div style="font-size:11.5px;color:var(--ink);margin-top:2px;">${esV}</div>
+            <div class="card" style="padding:10px 12px;">
+              <div style="font-size:12px;color:var(--accent);font-weight:700;">${enK}</div>
+              <div style="font-size:13.5px;color:var(--ink);margin-top:3px;">${esV}</div>
             </div>
           `).join('')}
         ` : `
           <div class="pdf-es-h" style="margin-top:4px;">Key Manufacturer Callouts</div>
           ${pdf.es_key.map(([enK, esV]) => `
-            <div class="card" style="padding:8px 10px;">
-              <div style="font-size:11px;color:var(--ink);font-weight:600;">${enK}</div>
+            <div class="card" style="padding:10px 12px;">
+              <div style="font-size:13.5px;color:var(--ink);font-weight:600;">${enK}</div>
             </div>
           `).join('')}
         `}
@@ -3145,7 +3146,7 @@
           <div class="step-card ${isAct ? 'active' : ''}" data-sidx="${idx}">
             <div class="sc-title">${esOnly ? s.title_es : s.title_en}</div>
             ${showEN ? `<div class="sc-body">${s.en}</div>` : ''}
-            ${showES ? `<div class="sc-body" style="${showEN ? 'color:var(--ink-2);font-size:11px;' : ''}">${s.es}</div>` : ''}
+            ${showES ? `<div class="sc-body" style="${showEN ? 'color:var(--ink-2);font-size:13.5px;' : ''}">${s.es}</div>` : ''}
             ${isAct ? `
               <div class="sc-meas">
                 ${showEN ? `<div><strong>Measurements &amp; Fasteners:</strong> ${s.meas_en}</div>` : ''}
@@ -3158,7 +3159,7 @@
                   </div>
                   <div class="pdf-meta">
                     <span>${esOnly ? pdf.title_es : pdf.title_en}</span>
-                    <button class="btn" style="height:22px;font-size:10px;padding:0 8px;" data-pdf="${pdfKey}">${esOnly ? 'Ampliar' : 'Zoom'} &nearr;</button>
+                    <button class="btn" style="height:28px;font-size:12px;padding:0 10px;" data-pdf="${pdfKey}">${esOnly ? 'Ampliar' : 'Zoom'} &nearr;</button>
                   </div>
                   ${showES ? `
                     <div class="pdf-es-key">
@@ -3189,8 +3190,8 @@
           <div class="pc-row"><strong>${esOnly ? 'Instalación:' : 'How it installs:'}</strong> ${esOnly ? selSpec.how_es : selSpec.how_en}</div>
           ${(!esOnly && showES) ? `<div class="pc-row" style="color:var(--ink-3);">${selSpec.how_es}</div>` : ''}
           <div class="pc-actions">
-            ${selSpec.pdf && PDFS[selSpec.pdf] ? `<button class="btn primary" style="height:24px;font-size:10.5px;padding:0 10px;" data-pdf="${selSpec.pdf}">${esOnly ? 'Ver Plano Oficial AEP' : 'Open Official AEP Drawing'} &nearr;</button>` : ''}
-            <button class="btn" id="btnClearPart" style="height:24px;font-size:10.5px;padding:0 9px;">${esOnly ? 'Cerrar' : 'Clear'}</button>
+            ${selSpec.pdf && PDFS[selSpec.pdf] ? `<button class="btn primary" style="height:30px;font-size:12.5px;padding:0 12px;" data-pdf="${selSpec.pdf}">${esOnly ? 'Ver Plano Oficial AEP' : 'Open Official AEP Drawing'} &nearr;</button>` : ''}
+            <button class="btn" id="btnClearPart" style="height:30px;font-size:12.5px;padding:0 11px;">${esOnly ? 'Cerrar' : 'Clear'}</button>
           </div>
         </div>
       ` : '';
@@ -3205,14 +3206,14 @@
           </div>
         </div>
         <div>
-          <div class="sec-h"><span>${esOnly ? '2 · Reunir Materiales Primero (Factura #4823)' : '2 · Gather Materials First (Inv #4823 &amp; Fastener Counts)'}</span><button class="btn" id="btnOpenInvInline" style="height:20px;font-size:9.5px;padding:0 7px;">${esOnly ? 'Ver Factura #4823' : 'Full Inv #4823'}</button></div>
+          <div class="sec-h"><span>${esOnly ? '2 · Reunir Materiales Primero (Factura #4823)' : '2 · Gather Materials First (Inv #4823 &amp; Fastener Counts)'}</span><button class="btn" id="btnOpenInvInline" style="height:26px;font-size:11.5px;padding:0 9px;">${esOnly ? 'Ver Factura #4823' : 'Full Inv #4823'}</button></div>
           <div class="bom-list">${bomHtml}</div>
         </div>
         <div>
           <div class="sec-h"><span>${esOnly ? '3 · Procedimiento Paso a Paso + Manual Oficial AEP' : '3 · Step-by-Step Procedure + Official AEP Manual'}</span><span>${esOnly ? 'Clic en paso' : 'Click any step'}</span></div>
           <div class="step-list">${stepsHtml}</div>
         </div>
-        <div class="card" style="font-size:10.5px;color:var(--ink-2);">
+        <div class="card" style="font-size:12.5px;color:var(--ink-2);">
           <strong style="color:var(--ink);display:block;margin-bottom:3px;">${esOnly ? 'Documentación Oficial AEP Span Design Span hp' : 'Official AEP Span Design Span hp Resources'}</strong>
           Design Span hp Install Guide (DS-01..DS-13) · ASC Design Span hp Fastener Table (p. 10) · AEP Tech Bulletins TB #17, #20, #36, #37 · Mykrogard CDs A2.0, A3.0, A3.1, A6.0, A6.1, A7.0.
         </div>
@@ -3242,7 +3243,7 @@
     const stTag = { ok: '<span class="tag ok">HAVE</span>', tight: '<span class="tag tight">WATCH / OPT</span>', miss: '<span class="tag miss">ORDER</span>' };
     for (const r of MASTER_INV) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td><strong>${r.line}</strong></td><td><strong>${r.code}</strong><br><span style="font-family:monospace;font-size:10px;color:var(--ink-2);">${r.dims}</span></td><td>${r.have}<br><span style="color:var(--ink-2);">Need: ${r.need}</span></td><td>${r.loc}</td><td>${stTag[r.status]}</td>`;
+      tr.innerHTML = `<td><strong>${r.line}</strong></td><td><strong>${r.code}</strong><br><span style="font-family:monospace;font-size:12px;color:var(--ink-2);">${r.dims}</span></td><td>${r.have}<br><span style="color:var(--ink-2);">Need: ${r.need}</span></td><td>${r.loc}</td><td>${stTag[r.status]}</td>`;
       tr.onclick = () => {
         document.getElementById('invModal').classList.remove('open');
         selectStation(r.station);
