@@ -4353,8 +4353,8 @@
         }
 
         // Clear plain-English location labels (hide East Greenhouse pill in West Side view so it never overlaps W01!)
-        labels.push({ p: pt(-6, -4, z0-4), t: 'SW Corner (Start 0")' });
-        labels.push({ p: pt(-6, W+4, z0-4), t: 'NW Corner (128")' });
+        labels.push({ p: pt(-6, -4, z0+8), t: 'SW Corner (Start 0")' });
+        labels.push({ p: pt(-6, W+4, z0+4), t: 'NW Corner (128")' });
         labels.push({ p: pt(-6, 46, z0+42), t: 'Shed Window (W01 · 4\'x7\')' });
         if (!(state.cam.ortho && state.viewMode === 'side')) {
           labels.push({ p: pt(72, -10, z0+42), t: 'Shed French Doors (ED02 · 6\')' });
@@ -4631,13 +4631,13 @@
         addBox(faces, snaps, -2.0, -1.0, 0.0, 0.0, 10.0, 8.0, MAT.INSUL, 'concrete_wall');
         addBox(faces, snaps, -3.0, -8.5, -5.85, -2.02, -1.0, -4.15, MAT.GIRT, 'hitch_girt');
         addBox(faces, snaps, -3.0, -8.5, 2.65, -2.02, 10.0, 4.35, MAT.GIRT, 'hitch_girt');
-        // Tan Thermabuck framing the rough opening (Y = -1.0..0.0)
-        addBox(faces, snaps, -2.95, -1.0, -10.0, 0.0, -0.02, 0.0, MAT.BUCK, 'concrete_wall');
+        // Tan Thermabuck framing the rough opening (Y = -1.0..-0.14; green tape flush on buck at Y = -0.14..-0.02!)
+        addBox(faces, snaps, -2.95, -1.0, -10.0, 0.0, isED02 ? -0.02 : -0.14, 0.0, MAT.BUCK, 'concrete_wall');
         if (!isED02) {
-          // Green flashing tape strip on W01 (Photos 2 & 3!)
-          addBox(faces, snaps, -2.95, -0.02, -10.0, 0.0, 0.14, 0.0, MAT.TAPE, 'concrete_wall');
+          // Green flashing tape strip on W01 (Photos 2 & 3 - sits cleanly behind FAB-3 reveal at Y = 0.0!)
+          addBox(faces, snaps, -2.95, -0.14, -10.0, 0.0, -0.02, 0.0, MAT.TAPE, 'concrete_wall');
         }
-        // Opening Frame + Glass (ED02 sits shallower [-0.65..+1.8] w/ gold outswing hinge barrels; W01 Luxeview deeper [+0.40..+2.4] w/ cyan screen track!)
+        // Opening Frame + Glass (ED02 sits shallower [-0.58..+2.0] w/ gold outswing hinge barrels; W01 Luxeview deeper [+0.50..+2.6] w/ cyan screen track!)
         if (isED02) {
           addBox(faces, snaps, -0.58, 0.02, -10.0, 2.0, 2.20, -0.05, MAT.FRAME, 'w01_frame');
           addBox(faces, snaps, -0.58, 2.20, -2.0, 2.0, 10.0, -0.05, MAT.FRAME, 'w01_frame');
@@ -4646,21 +4646,21 @@
           addBox(faces, snaps, -1.05, 0.78, -3.6, -0.58, 1.18, -1.2, MAT.HINGE, 'w01_frame', 1.5);
           addBox(faces, snaps, -1.05, 0.78, -8.6, -0.58, 1.18, -6.2, MAT.HINGE, 'w01_frame', 1.5);
         } else {
-          addBox(faces, snaps, 0.42, 0.14, -10.0, 2.6, 2.10, -0.05, MAT.FRAME, 'w01_frame');
-          addBox(faces, snaps, 0.42, 2.10, -1.92, 2.6, 10.0, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, 0.52, 0.02, -10.0, 2.6, 2.10, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, 0.52, 2.10, -1.92, 2.6, 10.0, -0.05, MAT.FRAME, 'w01_frame');
           addBox(faces, snaps, 1.3, 2.12, -9.9, 1.7, 10.0, -1.95, MAT.GLASS, 'w01_frame');
-          // Cyan Luxeview roll-up screen track at Y = 0.65..1.15 (FAB-3 3/8" max lap stops cleanly at Y = +0.375!)
-          addBox(faces, snaps, 0.18, 0.75, -10.0, 0.42, 1.25, -0.08, MAT.TRACK, 'w01_frame', 2.0);
+          // Cyan Luxeview roll-up screen track at Y = 0.75..1.25 (FAB-3 3/8" max lap stops cleanly at Y = +0.375!)
+          addBox(faces, snaps, 0.26, 0.75, -10.0, 0.52, 1.25, -0.08, MAT.TRACK, 'w01_frame', 2.0);
         }
 
         if (st >= 1) {
           const s1 = slideOf(1, 2.8);
           if (state.windowMode === 'ross_l') {
-            // Exact 1:1 Ross Nov 11 Audio Add-On C: 4-7/8" return x 3-1/8" picture-frame L-Trim (7 pcs loaded!)
+            // Exact 1:1 Ross Nov 11 Audio Add-On C: 4-7/8" return x 3-1/8" picture-frame L-Trim (wraps OVER 1-3/4" ribs!)
             const lt = PARTS_3D_BY_ID['ross_ltrim'];
-            const lPts = lt.centerline_2d.map(([px, py]) => [-0.24 - px - s1, -py]);
-            addVertSheet(faces, snaps, lPts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'ross_ltrim', 0.10, lt.color_side_sign, 1.6);
-            if (st === 1) labels.push({ p: pt(-5.2 - s1, -1.5, -5.0), t: 'Ross Nov 11 L-Trim (4-7/8"x3-1/8" · 7 pcs Loaded - Check Pile!)' });
+            const lPts = lt.centerline_2d.map(([px, py]) => [-0.36 - px - s1, 0.04 - py]);
+            addVertSheet(faces, snaps, lPts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'ross_ltrim', 0.11, lt.color_side_sign, 1.6);
+            if (st === 1) labels.push({ p: pt(-5.4 - s1, -1.5, -5.0), t: 'Ross Nov 11 L-Trim (4-7/8"x3-1/8" · 7 pcs Loaded - Check Pile!)' });
           } else if (isED02) {
             // Exact 1:1 Alvin FAB-2 ED02 Door Jamb J-Return from PARTS_3D_BY_ID['fab2_ed02_door_jamb']!
             const f2 = PARTS_3D_BY_ID['fab2_ed02_door_jamb'];
@@ -4669,9 +4669,9 @@
             addFastener(faces, -3.15 - s1, -1.8, -5.0, [1, 0, 0], 'screw', 1, 'fab2_ed02_door_jamb');
             if (st === 1) labels.push({ p: pt(-3.9 - s1, 0.8, -2.2), t: 'Alvin FAB-2 ED02 Jamb: Clears Gold Outswing Hinge Barrel 1/4"!' });
           } else {
-            // Exact 1:1 Alvin FAB-3 W01 Deep Window Jamb from PARTS_3D_BY_ID['fab3_w01_window_jamb']!
+            // Exact 1:1 Alvin FAB-3 W01 Deep Window Jamb from PARTS_3D_BY_ID['fab3_w01_window_jamb'] (0.07" clear in front of Luxeview +0.52!)
             const f3 = PARTS_3D_BY_ID['fab3_w01_window_jamb'];
-            const f3Pts = f3.centerline_2d.map(([px, py]) => [-3.05 + py - s1, -1.0 + px]);
+            const f3Pts = f3.centerline_2d.map(([px, py]) => [-3.05 + py - s1, -0.96 + px]);
             addVertSheet(faces, snaps, f3Pts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'fab3_w01_window_jamb', 0.08, -f3.color_side_sign, 1.5);
             addFastener(faces, -3.15 - s1, -1.8, -5.0, [1, 0, 0], 'screw', 1, 'fab3_w01_window_jamb');
             if (st === 1) labels.push({ p: pt(-3.9 - s1, 0.8, -5.0), t: 'Alvin FAB-3 W01 Jamb: 3/8" Lap Clears Cyan Screen Track!' });
@@ -4694,7 +4694,12 @@
           addVertSheet(faces, snaps, [[wx, -8.5], [wx, -5.0], [wx - 1.75, -5.0], [wx - 1.75, -4.75], [wx, -4.75], [wx, -1.05]], -10.0, 8.0, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
           addVertSheet(faces, snaps, [[wx, -1.05], [wx, 6.0], [wx - 1.75, 6.0], [wx - 1.75, 6.25], [wx, 6.25], [wx, 10.0]], 0.35, 8.0, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
           if (ex > 0.08) addDS02ClipWest(faces, snaps, wx, 6.1, 3.5, 3, 0);
-          labels.push({ p: pt(wx - 2.0, -0.5, -2.5), t: isED02 ? 'ED02 Complete: Panel Tucks Into FAB-2 Pocket (0 Face Screws!)' : 'W01 Complete: 0" Overlap · Screen Track Clear!' });
+          labels.push({
+            p: pt(wx - 2.0, -0.5, -2.5),
+            t: state.windowMode === 'ross_l'
+              ? 'Ross Nov 11 L-Trim (4-7/8"x3-1/8"): Wraps Cut Panel Ends!'
+              : (isED02 ? 'ED02 Complete: Panel Tucks Into FAB-2 Pocket (0 Face Screws!)' : 'W01 Complete: FAB-3 3/8" Lap · Cyan Screen Track Clear!')
+          });
         }
       }
 
@@ -4716,12 +4721,12 @@
           const s1 = slideOf(1, 2.8);
           const tx = -3.38 - s1;
           if (state.gableMode === 'ross_step') {
-            // Exact 1:1 Ross Nov 11 Audio Option 2 Stepped Wall Cleat from PARTS_3D_BY_ID['ross_stepped_cleat']!
+            // Exact 1:1 Ross Nov 11 Audio Option 2 Stepped Wall Cleat seated cleanly UNDER RT175 fascia (-4.95) w/ 0 white protrusion!
             const rc = PARTS_3D_BY_ID['ross_stepped_cleat'];
-            const rcPts = rc.centerline_2d.map(([px, py]) => [tx - 1.75 + px, -2.02 + py]);
+            const rcPts = rc.centerline_2d.map(([px, py]) => [-4.88 + px, -1.92 + py]);
             addSheetAlongY(faces, snaps, rcPts, y0, y1, MAT.SLIM, MAT.PRIMER, 'ross_stepped_cleat', 0.11, PITCH, 2.2, rc.color_side_sign);
-            for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, tx + 0.06, gy, zRoof(gy) - 0.90, [1, 0, 0], 'screw', 1, 'ross_stepped_cleat');
-            if (st === 1) labels.push({ p: pt(tx - 1.8, 0, zRoof(0) - 2.6), t: 'Ross Nov 11 Stepped Wall Cleat (1-7/8" x 5/8" · Closes Rib Gaps!)' });
+            for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, -3.05, gy, zRoof(gy) - 0.88, [1, 0, 0], 'screw', 1, 'ross_stepped_cleat');
+            if (st === 1) labels.push({ p: pt(-5.0, 0, zRoof(0) - 2.6), t: 'Ross Nov 11 Stepped Wall Cleat (1-7/8" x 5/8" · Closes Rib Gaps!)' });
           } else {
             // Standard Inv #4823 Line 7 TC209 flat cleat (1-1/2" x 5/8"@135 deg)
             addSheetAlongY(faces, snaps, [[tx, -0.35], [tx, -1.45], [tx - 0.22, -1.68]], y0, y1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.11, PITCH, 2.2, -1);
@@ -4753,13 +4758,13 @@
         }
         if (st >= 4) {
           const s4 = slideOf(4, 3.8);
-          // Exact 4.0" top x 4.0" vertical fascia RT175 (Inv #4823 Line 6!), hooking bottom open hem cleanly onto TC209 (-3.55, -1.68)!
-          const gx = -3.72 - s4*0.5, gz = 2.42 + s4;
-          const rtProf = [[0.28, gz], [gx, gz], [gx, gz - 4.0], [gx + 0.36, gz - 4.22], [gx + 0.14, gz - 3.92]];
+          // Exact 4.0" top x 4.0" vertical fascia RT175: aligns outside Ross Stepped Cleat (-4.95) OR flat TC209 (-3.72) so bottom hem locks cleanly & top rivets into AT004 (-1.96..-0.46)!
+          const gx = (state.gableMode === 'ross_step' ? -4.95 : -3.72) - s4*0.5, gz = 2.42 + s4;
+          const rtProf = [[gx + 4.0, gz], [gx, gz], [gx, gz - 4.0], [gx - 0.42, gz - 4.42], [gx - 0.10, gz - 4.10]];
           // cSide = -1 faces UP (+Z) on top leg and WEST (-X) on vertical 4" fascia!
           addSheetAlongY(faces, snaps, rtProf, y0, y1, MAT.BLACK, MAT.PRIMER, 'line6_rt175', 0.12, PITCH, 2.2, -1);
-          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, -1.30, gy, zRoof(gy) + gz + 0.1, [0, 0, -1], 'rivet', 4, 'line6_rt175');
-          labels.push({ p: pt(gx - 0.5, 0, zRoof(0) + gz + 1.2), t: 'L6: RT175 4"x4" (Hooks TC209 · 0 Fascia Screws!)' });
+          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, Math.max(-1.60, gx + 3.45), gy, zRoof(gy) + gz + 0.1, [0, 0, -1], 'rivet', 4, 'line6_rt175');
+          labels.push({ p: pt(gx - 0.5, 0, zRoof(0) + gz + 1.2), t: state.gableMode === 'ross_step' ? 'L6: RT175 4"x4" Locked Over Ross 1-7/8" Stepped Cleat!' : 'L6: RT175 4"x4" (Hooks TC209 · 0 Fascia Screws!)' });
         }
       }
 
@@ -5507,7 +5512,15 @@
         </div>
       `).join('');
 
-      const stParts = (station.station_parts || []).filter(id => PARTS_3D_BY_ID[id]);
+      let stParts = (station.station_parts || []).filter(id => PARTS_3D_BY_ID[id]);
+      // Prioritize active mode's exact pieces at the top of the Right Panel on Station 4 & Station 5!
+      if (station.id === 'window') {
+        if (state.windowMode === 'fab3') stParts = ['fab3_w01_window_jamb', 'ross_window_head', 'ross_ltrim', 'fab2_ed02_door_jamb', 'ross_door_head'];
+        else if (state.windowMode === 'ross_l') stParts = ['ross_ltrim', 'ross_door_head', 'ross_window_head', 'fab2_ed02_door_jamb', 'fab3_w01_window_jamb'];
+        else stParts = ['fab2_ed02_door_jamb', 'ross_door_head', 'ross_ltrim', 'fab3_w01_window_jamb', 'ross_window_head'];
+      } else if (station.id === 'gable' && state.gableMode === 'tc209') {
+        stParts = ['line7_tc209', 'line8_pr138', 'line4_at004', 'line6_rt175', 'ross_stepped_cleat'];
+      }
       const stationPartsHtml = stParts.length ? `
         <div>
           <div class="sec-h">

@@ -1,10 +1,10 @@
 {
-  "published_at_utc": "2026-11-28T19:45:35Z",
-  "published_at_local": "Nov 28, 2026 11:45:35 AM PST",
+  "published_at_utc": "2026-11-28T19:50:40Z",
+  "published_at_local": "Nov 28, 2026 11:50:40 AM PST",
   "conversation": {
     "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
-    "run_state": "RUN_STATE_IDLE",
-    "conversation_updated_at": "2026-11-28T19:45:30.249638Z",
+    "run_state": "RUN_STATE_RUNNING",
+    "conversation_updated_at": "2026-11-28T19:50:38.449156Z",
     "gauntlet_state": "terminal",
     "gauntlet_round": "3",
     "gauntlet_verdict": "still_loses",
@@ -14,11 +14,11 @@
     "latest_round_file": "round-3.yaml"
   },
   "latest": {
-    "sha256": "a6c204970469ef0fe5fd2886e593f1a8caa7958accae29b41396516ec5946944",
-    "short_sha": "a6c2049704",
-    "size_bytes": 337947,
-    "source_mtime_iso": "2026-11-28T19:45:00Z",
-    "source_mtime_local": "Nov 28, 2026 11:45 AM PST",
+    "sha256": "ae168da9bc75b80883321177b580b30a41b89d8851f9c77f66126af3ba1ad246",
+    "short_sha": "ae168da9bc",
+    "size_bytes": 339267,
+    "source_mtime_iso": "2026-11-28T19:50:37Z",
+    "source_mtime_local": "Nov 28, 2026 11:50 AM PST",
     "manual_pages_count": 30
   },
   "last_finished": {
