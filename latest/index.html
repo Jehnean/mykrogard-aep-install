@@ -318,6 +318,39 @@
     .pc-row { font-size: 13.5px; line-height: 1.48; color: var(--ink-2); }
     .pc-row strong { color: var(--ink); font-weight: 600; }
     .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    /* Organized Station Parts Strip (Inline True-Scale BLACK vs WHITE Cross-Sections!) */
+    .pchip-list { display: flex; flex-direction: column; gap: 8px; }
+    .pchip {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 11px; display: flex; gap: 11px; align-items: flex-start;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .pchip:hover { border-color: var(--border-hi); background: var(--surface-2); }
+    .pchip.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .pchip-svg { width: 96px; flex-shrink: 0; }
+    .pchip-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .pchip-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .pchip-code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 800; color: var(--accent); }
+    .pchip-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .pchip-meta { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+    .pchip-paint { font-size: 11.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 6px; padding: 4px 7px; line-height: 1.35; }
+    .pchip-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+    .pchip-btns .btn { height: 25px; padding: 0 9px; font-size: 11.5px; }
+    .vbadge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.25px; white-space: nowrap; }
+    .vbadge.confirmed { background: var(--ok-soft); color: var(--ok-ink); }
+    .vbadge.check, .vbadge.ross_audio { background: var(--warn-soft); color: var(--warn-ink); }
+    .vbadge.alvin_8ft { background: var(--accent-soft); color: var(--accent); }
+    .vbadge.salvage { background: var(--miss-soft); color: var(--miss-ink); }
+    .paint-key {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      font-size: 11.5px; color: var(--ink-2); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px; margin-bottom: 8px;
+    }
+    .pk-sw { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .pk-box-b { width: 16px; height: 8px; border-radius: 2px; background: #020617; border: 1.5px solid #38bdf8; }
+    .pk-box-w { width: 16px; height: 8px; border-radius: 2px; background: #f8fafc; border: 1px dashed #64748b; }
+    .bench-grp-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; color: var(--ink-3); margin: 8px 0 5px; }
   </style>
 </head>
 <body>
@@ -337,7 +370,7 @@
           <button id="langES">ES</button>
         </div>
         <button class="btn" id="btnRules">Rules</button>
-        <button class="btn" id="btnInv">Inv #4823</button>
+        <button class="btn" id="btnInv">All 17 Parts</button>
         <a class="btn" href="trim_matcher.html" target="_blank" rel="noopener" style="text-decoration:none;border-color:rgba(251,191,36,0.45);color:var(--warn-ink);">Trim Matcher &amp; Alvin 8' &nearr;</a>
         <button class="btn active" id="btnDrawer">Manual</button>
         <button class="btn primary" id="btnFull">Full Screen</button>
@@ -408,19 +441,19 @@
     <div class="lb-side" id="lbSide"></div>
   </div>
 
-  <!-- Master NW Metal Invoice #4823 & 2-Week Order Modal -->
+  <!-- Master All 17 3D-Modeled Parts, Ross Audio & Alvin 8' Brake Modal -->
   <div class="modal-bg" id="invModal">
-    <div class="modal">
+    <div class="modal" style="width:min(1060px, 96vw);">
       <div class="modal-head">
         <div>
-          <strong style="font-size:16px;">NW Metal Shop Invoice #4823 ($1,883.42 · 44 pcs) &amp; Fast-Track 2-Week Order</strong>
-          <div style="font-size:13px;color:var(--ink-2);">Click any row to jump directly to its 3D station and step-by-step install manual.</div>
+          <strong style="font-size:16px;">All 17 3D-Modeled Pieces · Inv #4823 (44 pcs) + Ross Nov 11 Audio + Alvin 8'-0" Brake</strong>
+          <div style="font-size:13px;color:var(--ink-2);">Every unlabeled profile shown inline (BLACK = Color Side vs. WHITE = Backer). Jump to Installed 3D Shed view OR Solo 1:1 3D Bench.</div>
         </div>
         <button class="btn" id="btnCloseInv">Close</button>
       </div>
       <div class="modal-body">
         <table class="inv-table">
-          <thead><tr><th>Line / Order</th><th>Profile &amp; Exact Dimensions</th><th>Have / Need</th><th>Building Location</th><th>Status</th></tr></thead>
+          <thead><tr><th style="width:116px;">Inline Profile</th><th>Source &amp; Code</th><th>Have / Verification</th><th>Keep vs. Salvage &amp; Location</th><th>3D View</th></tr></thead>
           <tbody id="invTbody"></tbody>
         </table>
       </div>
@@ -739,148 +772,356 @@
         "NOTA DEL FABRICANTE: Este detalle NO debe usarse en zonas con nieve o hielo"
       ]
     ]
+  },
+  "ds01_panel": {
+    "img": "manual_pages/aep_ds01_panel.png",
+    "title_en": "AEP Design Span hp Guide p. 5 - Detail DS-01 (18\" Panel Male/Female Snap Interlock)",
+    "title_es": "Manual AEP Design Span hp p. 5 - Detalle DS-01 (Traslape Macho/Hembra de L\u00e1mina 18\")",
+    "es_key": [
+      [
+        "18\" NET COVERAGE / 1-3/4\" SEAM HEIGHT",
+        "Cobertura neta de 18\" con costilla engargolada de 1-3/4\" de alto"
+      ],
+      [
+        "MALE LEG (1-11/16\") + FEMALE LEG (1-3/4\")",
+        "Ceja macho recibe el clip DS-02; ceja hembra traba encima ocultando clip y tornillos"
+      ]
+    ]
+  },
+  "randi_oc111": {
+    "img": "manual_pages/randi_p2_oc111_corner.png",
+    "title_en": "Randi Nov 2 Email p. 2 - Line 5 OC111 4\"x4\" Outside Corner (COLOR = Outside)",
+    "title_es": "Correo Randi p. 2 - L\u00ednea 5 OC111 Esquinero Exterior 4\"x4\" (COLOR = Afuera)",
+    "es_key": [
+      [
+        "COLOR SIDE = OUTSIDE OF 90\u00b0 CORNER",
+        "LADO PINTADO NEGRO = Afuera de ambas caras de 4\"x4\" (100% reciclable bajo Alvin FAB-1)"
+      ],
+      [
+        "1/2\" CLOSED HEMS (C.H.) BOTH LEGS",
+        "Dobleces cerrados de 1/2\" en ambos extremos, sin patita de 135\u00b0 (no confundir con RT175)"
+      ]
+    ]
+  },
+  "randi_rh162": {
+    "img": "manual_pages/randi_p5_rh162.png",
+    "title_en": "Randi Nov 2 Email p. 5 - Line 1 RH162 Ridge Cap (8.5/12 = 109.4\u00b0, COLOR = Top)",
+    "title_es": "Correo Randi p. 5 - L\u00ednea 1 RH162 Caballete de Cumbrera (COLOR = Arriba)",
+    "es_key": [
+      [
+        "6\" x 6\" + 1/2\" O.H. BOTH WINGS (13\" WIDE)",
+        "Alas de 6\"x6\" con doblez abierto de 1/2\" abajo; doblado a 109.4\u00b0 para pendiente 8.5/12"
+      ],
+      [
+        "QTY 2 = 0 SPARES",
+        "Solo hay 2 piezas para 12'-4\" de cumbrera (con traslape de 6\"): NO CORTAR"
+      ]
+    ]
+  },
+  "randi_zc219": {
+    "img": "manual_pages/randi_p6_zc219.png",
+    "title_en": "Randi Nov 2 Email p. 6 - Line 3 ZC219 Zee Closure (180\u00b0 Reversible)",
+    "title_es": "Correo Randi p. 6 - L\u00ednea 3 ZC219 Cierre en Z (180\u00b0 Reversible)",
+    "es_key": [
+      [
+        "1-1/2\" x 1-5/8\" x 1-1/2\" (ZERO HEMS)",
+        "Patas sim\u00e9tricas de 1-1/2\" sin dobleces: al voltear punta-con-punta el negro queda en cualquier cara"
+      ],
+      [
+        "KEEP 3 FOR RIDGE / 3 FREE TO CHOP",
+        "Con esquinas Alvin FAB-1 solo se usan 3 piezas en cumbrera (3 piezas libres para cortar)"
+      ]
+    ]
+  },
+  "randi_rt175": {
+    "img": "manual_pages/randi_p7_rt175.png",
+    "title_en": "Randi Nov 2 Email p. 7 - Line 6 RT175 Short Rake Trim (COLOR = Outside)",
+    "title_es": "Correo Randi p. 7 - L\u00ednea 6 RT175 Moldura Exterior Hastial 4\" (COLOR = Afuera)",
+    "es_key": [
+      [
+        "4\" TOP x 4\" FASCIA x 3/4\"@135\u00b0 KICK + 1/2\" O.H.",
+        "Tiene patita a 135\u00b0 de 3/4\" abajo que engancha en cleat TC209/Ross (as\u00ed se distingue de OC111)"
+      ],
+      [
+        "ROSS AUDIO: QTY 4 (2 WEST + 2 EAST)",
+        "Ross indic\u00f3 4 piezas (2 Oeste + 2 vuelo Este de 4\"); contar pila f\u00edsica (Factura #4823 dice 6)"
+      ]
+    ]
+  },
+  "randi_tc209": {
+    "img": "manual_pages/randi_p8_tc209.png",
+    "title_en": "Randi Nov 2 Email p. 8 - Line 7 TC209 Trim Cleat (Compare vs. Ross 1-7/8\" Stepped Cleat!)",
+    "title_es": "Correo Randi p. 8 - L\u00ednea 7 TC209 Cleat Continuo (\u00a1Comparar vs. Cleat Escalonado Ross!)",
+    "es_key": [
+      [
+        "1-1/2\" x 5/8\"@135\u00b0 (COLOR = UNDERSIDE OF KICK)",
+        "Lado negro va en la cara inferior del labio de 5/8\" (\u00fanica orilla visible bajo RT175/E41)"
+      ],
+      [
+        "MEASURE CLEAT BUNDLE",
+        "En audio 11 Nov Ross cambi\u00f3 el cleat del hastial a 1-7/8\" escalonado; medir si hay planos, escalonados o ambos"
+      ]
+    ]
+  },
+  "randi_pr135": {
+    "img": "manual_pages/randi_p9_pr135.png",
+    "title_en": "Randi Nov 2 Email p. 9 - Line 8 PR138 Panel Receiver (Ross Fixed Randi's PR135 1\" Typo -> 1-3/4\")",
+    "title_es": "Correo Randi p. 9 - L\u00ednea 8 PR138 Receptor (Ross corrigi\u00f3 error PR135 de 1\" a 1-3/4\")",
+    "es_key": [
+      [
+        "BUILT AS EXACT 1-3/4\" PR138",
+        "NW Metal corrigi\u00f3 la copia PR135 (1\") de Randi y fabric\u00f3 PR138 exacto de 1-3/4\" para Design Span hp"
+      ],
+      [
+        "COLOR = TOP OF 4\" BASE + INSIDE POCKET",
+        "El negro va adentro del bolsillo; el blanco queda oculto bajo RT175 y el techo"
+      ]
+    ]
+  },
+  "randi_at005": {
+    "img": "manual_pages/randi_p10_at005.png",
+    "title_en": "Randi Nov 2 Email p. 10 - Line 4 AT004 Gable Angle (Ross Fixed AT005 2\" Typo -> 1-3/4\", COLOR INSIDE!)",
+    "title_es": "Correo Randi p. 10 - L\u00ednea 4 AT004 \u00c1ngulo Hastial (Corregido a 1-3/4\", \u00a1COLOR ADENTRO!)",
+    "es_key": [
+      [
+        "COLOR SIDE = INSIDE OF 90\u00b0 BEND",
+        "NEGRO est\u00e1 por DENTRO y BLANCO por fuera (oculto bajo RT175; NO sirve como esquinero exterior)"
+      ],
+      [
+        "BUILT AS EXACT 1-3/4\" AT004",
+        "Ross corrigi\u00f3 el error AT005 (2\") de Randi para igualar la costilla de 1-3/4\""
+      ]
+    ]
   }
 };
     const MASTER_INV = [
   {
-    "line": "Line 1",
+    "partId": "line1_rh162",
+    "line": "Inv #4823 \u00b7 L1",
     "code": "RH162",
-    "dims": "1/2\" OH x 6\" x 6\" x 1/2\" OH (109.38 deg)",
+    "dims": "1/2\" OH x 6\" x 6\" x 1/2\" OH (109.4\u00b0 \u00b7 13\" wide)",
     "have": "2 pcs (20 LF)",
-    "need": "13 LF (Ridge)",
+    "need": "KEEP ALL 2 (0 spares)",
     "status": "ok",
-    "loc": "Roof Ridge (12'-4\" w/ 6\" lap)",
-    "station": 6
+    "loc": "Roof Ridge Peak (12'-4\" w/ 6\" lap)",
+    "station": 6,
+    "bench": 0
   },
   {
-    "line": "Line 2",
+    "partId": "line2_df030",
+    "line": "Inv #4823 \u00b7 L2",
     "code": "DF030",
-    "dims": "4\" x 1-3/4\" x 1/2\"@45\u00b0 x 3/8\" OH",
-    "have": "6 pcs (60 LF)",
-    "need": "45 LF (Bases + Heads)",
-    "status": "ok",
-    "loc": "West/S/N Wall Bases + Shed Window (W01) & Doors (ED02) Heads",
-    "station": 3
+    "dims": "4\" x 1-3/4\" x 1/2\"@45\u00b0 x 3/8\" OH (6-5/8\" wide)",
+    "have": "6 on #4823 \u00b7 CHECK!",
+    "need": "Skipped 2x in audio (Keep 1-2)",
+    "status": "tight",
+    "loc": "90\u00b0 Wall Base / Heads ONLY (NOT roof side eaves!)",
+    "station": 3,
+    "bench": 1
   },
   {
-    "line": "Line 3",
+    "partId": "line3_zc219",
+    "line": "Inv #4823 \u00b7 L3",
     "code": "ZC219",
-    "dims": "1-1/2\" x 1-5/8\" x 1-1/2\"",
+    "dims": "1-1/2\" x 1-5/8\" x 1-1/2\" (0 hems \u00b7 180\u00b0 reversible)",
     "have": "6 pcs (60 LF)",
-    "need": "25 LF (Ridge) or 57 LF (+OC111)",
-    "status": "tight",
-    "loc": "Roof Ridge (25 LF) + SW/NW Corners ONLY if using OC111 (+32 LF = 57/60 LF TIGHT!)",
-    "station": 1
+    "need": "KEEP 3 Ridge \u00b7 3 FREE TO CHOP!",
+    "status": "ok",
+    "loc": "Roof Ridge ONLY (dropped on corners w/ Alvin FAB-1!)",
+    "station": 6,
+    "bench": 2
   },
   {
-    "line": "Line 4",
+    "partId": "line4_at004",
+    "line": "Inv #4823 \u00b7 L4",
     "code": "AT004",
-    "dims": "1-1/2\" x 1-3/4\" x 1/2\" CH (Ross fixed AT005!)",
+    "dims": "1-1/2\" x 1-3/4\" x 1/2\" CH (BLACK INSIDE!)",
     "have": "6 pcs (60 LF)",
-    "need": "13 LF (West Gable)",
+    "need": "KEEP 2-4 \u00b7 2-4 FREE TO CHOP",
     "status": "ok",
-    "loc": "West Roof Gable Rake (DS-10, 4 spare sticks)",
-    "station": 5
+    "loc": "West Roof Gable Inner Angle (DS-10; Ross fixed AT005!)",
+    "station": 5,
+    "bench": 3
   },
   {
-    "line": "Line 5",
+    "partId": "line5_oc111",
+    "line": "Inv #4823 \u00b7 L5",
     "code": "OC111",
-    "dims": "1/2\" CH x 4\" x 4\" x 1/2\" CH",
-    "have": "6 pcs (60 LF)",
-    "need": "0 pcs (if Zero-Rivet) or 2 pcs",
-    "status": "ok",
-    "loc": "SW & NW Corners ONLY if keeping chunky 4\"x4\" riveted corner",
-    "station": 1
+    "dims": "1/2\" CH x 4\" x 4\" x 1/2\" CH (9\" wide \u00b7 NO 135\u00b0 kick)",
+    "have": "6 pcs (60 LF \u00b7 $300)",
+    "need": "KEEP 0 \u00b7 ALL 6 = 100% SALVAGE!",
+    "status": "miss",
+    "loc": "ABANDONED SW/NW Corners (Replaced by Alvin FAB-1!)",
+    "station": 1,
+    "bench": 4
   },
   {
-    "line": "Line 6",
+    "partId": "line6_rt175",
+    "line": "Inv #4823 \u00b7 L6",
     "code": "RT175",
-    "dims": "1/2\" CH x 4\" x 4\" x 3/4\"@45\u00b0 x 1/2\" OH",
-    "have": "6 pcs (60 LF)",
-    "need": "13 LF (West Gable)",
-    "status": "ok",
-    "loc": "West Roof Gable Rake Outer Trim (DS-10, 4 spare sticks)",
-    "station": 5
+    "dims": "1/2\" OH x 4\" x 4\" x 3/4\"@135\u00b0 x 1/2\" OH (9-3/4\")",
+    "have": "6 #4823 / 4 Audio",
+    "need": "KEEP 4 (2 W + 2 E) \u00b7 Count!",
+    "status": "tight",
+    "loc": "West Roof Gable (2) + East 4\" Overhang (2 per Ross!)",
+    "station": 5,
+    "bench": 5
   },
   {
-    "line": "Line 7",
+    "partId": "line7_tc209",
+    "line": "Inv #4823 \u00b7 L7",
     "code": "TC209",
-    "dims": "1-1/2\" x 5/8\"@45\u00b0 Concealed Cleat",
-    "have": "6 pcs (60 LF)",
-    "need": "38 LF (West Gable + N/S Eaves)",
-    "status": "ok",
-    "loc": "West Gable (13 LF) + 4 SPARE sticks cover BOTH N/S Flush Eaves (25 LF)!",
-    "station": 6
+    "dims": "1-1/2\" x 5/8\"@135\u00b0 Flat Cleat (Measure vs Ross!)",
+    "have": "6 on #4823 \u00b7 MEASURE",
+    "need": "KEEP 5 (2 Gable + 3 N/S Eaves)",
+    "status": "tight",
+    "loc": "West Gable + 3 KEPT for N/S Roof Eaves under E41!",
+    "station": 6,
+    "bench": 6
   },
   {
-    "line": "Line 8",
+    "partId": "line8_pr138",
+    "line": "Inv #4823 \u00b7 L8",
     "code": "PR138",
-    "dims": "1/2\" OH x 4\" x 1-3/4\" x 1-1/8\" x 3/4\" (Ross fixed PR135!)",
+    "dims": "1/2\" OH x 4\" x 1-3/4\" x 1-1/8\" x 3/4\" (8-1/8\")",
     "have": "6 pcs (60 LF)",
-    "need": "13 LF (West Gable)",
+    "need": "KEEP 4 \u00b7 2 FREE TO CHOP",
     "status": "ok",
-    "loc": "West Roof Gable Panel Receiver (DS-10, 4 spare sticks)",
-    "station": 5
+    "loc": "West & East Roof Gable Receiver (Ross fixed PR135!)",
+    "station": 5,
+    "bench": 7
   },
   {
-    "line": "ORDER #1",
-    "code": "E41 / ET041",
-    "dims": "8.5/12 (54.7 deg) Flush Eave Drip",
-    "have": "0 pcs",
-    "need": "3 pcs x 10' (30 LF)",
-    "status": "miss",
-    "loc": "South & North Flush Eaves (Plan A - eliminates missing kneecaps!)",
-    "station": 6
+    "partId": "aep_panel_18",
+    "line": "AEP Core",
+    "code": "DSHP-18",
+    "dims": "18\" Net Coverage \u00b7 1-3/4\" Standing Seam (24ga)",
+    "have": "15'-18' Stock On Site",
+    "need": "Wall (~7'-9\") + Roof (~7'-1\")",
+    "status": "ok",
+    "loc": "All 3 Walls + Both 8.5/12 Roof Slopes (DS-01/DS-02)",
+    "station": 2,
+    "bench": 8
   },
   {
-    "line": "ORDER #2",
-    "code": "Deep Jamb Return",
-    "dims": "~4-1/2\" to 5\" deep matte black return",
-    "have": "0 pcs",
-    "need": "4 pcs x 10'",
-    "status": "miss",
-    "loc": "Shed Window (W01 - West) & French Doors (ED02 - South) 3\" reveal",
-    "station": 4
-  },
-  {
-    "line": "ORDER #3",
-    "code": "Flat 4'x10' Sheet",
-    "dims": "24ga AEP Matte Black flat stock",
-    "have": "0 sheets",
-    "need": "2 sheets",
-    "status": "miss",
-    "loc": "East Greenhouse 4\" Roof Closure (CDs A6.1 Det. 2 & 4)",
-    "station": 0
-  },
-  {
-    "line": "OPT. ORDER #4",
-    "code": "Slim 2\"x2\" Corner",
-    "dims": "1-1/2\" hidden flanges x 5/8\" flat-pan pocket x 2\"x2\" face (1-3/8\" lap)",
-    "have": "0 pcs",
-    "need": "2 pcs x 10'",
+    "partId": "ross_stepped_cleat",
+    "line": "Ross Audio \u00b7 L7*",
+    "code": "ROSS-CLEAT",
+    "dims": "1-1/4\" wall x 1-7/8\" step x 5/8\"@135\u00b0 (Black out)",
+    "have": "CHECK PILE! (Nov 11)",
+    "need": "Cut 17-1/2\" pcs between ribs",
     "status": "tight",
-    "loc": "SW & NW Corners ONLY if replacing chunky 4\"x4\" OC111 w/ Zero-Rivet slim corner",
-    "station": 1
+    "loc": "West Gable Wall (clears 1-3/4\" ribs & closes bug gaps!)",
+    "station": 5,
+    "bench": 9
   },
   {
-    "line": "SITE STOCK",
-    "code": "3\" Base Bug Vent",
-    "dims": "3\" perforated closure + Delta bug screen",
-    "have": "Site",
-    "need": "35 LF",
+    "partId": "ross_window_head",
+    "line": "Ross Audio \u00b7 A",
+    "code": "HEAD-W01",
+    "dims": "2-1/2\" x 1\" proj x 1/2\"@45\u00b0 x 3/8\" OH (10')",
+    "have": "1 pc LOADED NOV 11!",
+    "need": "Check pile (Photo 3 installed)",
     "status": "tight",
-    "loc": "Bottom of 2\" Rockwool + 1\" girt cavity (CDs A6.0 Det. 1)",
-    "station": 3
+    "loc": "Shed Window W01 Head (1\" outset; spare if done)",
+    "station": 4,
+    "bench": 10
   },
   {
+    "partId": "ross_door_head",
+    "line": "Ross Audio \u00b7 B",
+    "code": "HEAD-ED02",
+    "dims": "2-1/2\" x 2-1/8\" proj x 1/2\"@45\u00b0 x 3/8\" OH (10')",
+    "have": "1 pc LOADED NOV 11!",
+    "need": "KEEP 1 for South Doors ED02!",
+    "status": "tight",
+    "loc": "South French Doors ED02 Head (saves Alvin head order!)",
+    "station": 4,
+    "bench": 11
+  },
+  {
+    "partId": "ross_ltrim",
+    "line": "Ross Audio \u00b7 C",
+    "code": "ROSS-LTRIM",
+    "dims": "4-7/8\" return x 3-1/8\" face x 1/2\" CH (10')",
+    "have": "7 pcs LOADED NOV 11!",
+    "need": "CHECK PILE FIRST! (W01 + ED02)",
+    "status": "tight",
+    "loc": "4 sides W01 + 3 sides ED02 ('L's instead of J's'!)",
+    "station": 4,
+    "bench": 12
+  },
+  {
+    "partId": "fab1_doublej_corner",
+    "line": "Alvin 8' \u00b7 FAB-1",
+    "code": "FAB-1",
+    "dims": "2-1/2\"x2-1/2\" 1-Pc Double-J (12.00\" stretch \u00b7 8')",
+    "have": "0 (Alvin Monday)",
+    "need": "2 pcs x 8'-0\" (4 pcs/48\" sheet!)",
+    "status": "miss",
+    "loc": "SW & NW Corners (0 rivets! Frees 6 OC111 + 3 ZC219)",
+    "station": 1,
+    "bench": 13
+  },
+  {
+    "partId": "fab2_ed02_door_jamb",
+    "line": "Alvin 8' \u00b7 FAB-2",
+    "code": "FAB-2",
+    "dims": "Hidden-Flange ED02 Jamb (Verify [D] & [W] \u00b7 8')",
+    "have": "0 (Alvin Monday)",
+    "need": "2 pcs x 8'-0\" (OR use Ross L's)",
+    "status": "miss",
+    "loc": "ED02 South French Door Jambs (clears outswing hinges!)",
+    "station": 4,
+    "bench": 14
+  },
+  {
+    "partId": "fab3_w01_window_jamb",
+    "line": "Alvin 8' \u00b7 FAB-3",
+    "code": "FAB-3",
+    "dims": "Hidden-Flange W01 Deep Jamb + Head L (Verify [D])",
+    "have": "0 (Alvin Monday)",
+    "need": "2x 8'-0\" + 1x 5'-0\" Head L",
+    "status": "miss",
+    "loc": "W01 West Window Jambs (3/8\" max lap clears screen track)",
+    "station": 4,
+    "bench": 15
+  },
+  {
+    "partId": "fab4_e41_eave_drip",
+    "line": "Alvin 8' \u00b7 FAB-4",
+    "code": "E41-8.5/12",
+    "dims": "ASC p.12 E41 @ 54.7\u00b0 + 1-1/2\" hook lip (13.5\" \u00b7 8')",
+    "have": "0 (Alvin Monday)",
+    "need": "4 pcs x 8'-0\" (1 lap per eave)",
+    "status": "miss",
+    "loc": "N & S Roof Side Eaves (hooks 3 KEPT L7 TC209 cleats!)",
+    "station": 6,
+    "bench": 16
+  },
+  {
+    "partId": null,
+    "line": "Ross Audio \u00b7 Stock",
+    "code": "4'x10' SHEETS",
+    "dims": "24ga AEP Matte Black PVDF Rolled Flat Sheets",
+    "have": "2 sheets LOADED!",
+    "need": "Hand to Alvin for FAB-1..4!",
+    "status": "tight",
+    "loc": "Loaded on truck Nov 11 [42:18] specifically for Alvin's 8' brake!",
+    "station": 0,
+    "bench": null
+  },
+  {
+    "partId": null,
     "line": "CHECK ROOF!",
     "code": "Fastener #6 + Plates",
     "dims": "#14 x 3-3/4\"..4-1/2\" Dekfast + DS-02 Bearing Plates",
-    "have": "Verify!",
-    "need": "232 screws (order 250) + 64 plates (grab 70)",
+    "have": "Verify On Site!",
+    "need": "232 screws (grab 250) + 64 plates",
     "status": "tight",
-    "loc": "Roof Clips (128) + Fixed Ridge ZC219 (64) + E41 (26) + Gable PR138 (14) into 20ga B-deck!",
-    "station": 6
+    "loc": "Roof Clips (128) + Ridge ZC219 (64) + E41 (26) + PR138 (14)",
+    "station": 6,
+    "bench": null
   }
 ];
     const STATIONS = [
@@ -888,10 +1129,22 @@
     "id": "overview",
     "tab_en": "0 \u00b7 Full Shed",
     "tab_es": "0 \u00b7 Cobertizo",
-    "loc_en": "Whole Shed Orientation - West Gable (10'-8\"), South (12'-0\"), North (12'-0\") & 8.5/12 Roof",
-    "loc_es": "Vista General - Muro Oeste (10'-8\"), Sur (12'-0\"), Norte (12'-0\") y Techo 8.5/12",
-    "bsci_en": "Building Science Control Layers (Orcas Zone 4C): 6\" Concrete -> Henry STPE Air-Bloc WRB -> 2\" Rockwool Comfortboard 80 -> 1\" HITCH ventilated air gap -> Matte Black standing seam shedding skin. Keep base open w/ bug screen (intake) & eave/gable ventilated (exhaust) so cavity dries cleanly.",
-    "bsci_es": "Ciencia de Construcci\u00f3n (Zona 4C): Concreto 6\" -> Barrera Henry STPE -> Rockwool 2\" -> C\u00e1mara ventilada HITCH de 1\" -> L\u00e1mina exterior. Mantener entrada con malla en la base y ventilaci\u00f3n arriba para secado continuo.",
+    "loc_en": "Whole Shed 3D Assembly - All 17 Verified Pieces (Alvin 8' Brake + Ross Nov 11 Audio + Inv #4823)",
+    "loc_es": "Ensamble General 3D - Las 17 Piezas Verificadas (Alvin 8' + Audio Ross 11 Nov + Factura #4823)",
+    "bsci_en": "ROSS NOV 11 AUDIO RECONCILIATION: Before paying Alvin to bend door/window trim, check your unlabeled yard pile! Per verbatim Nov 11 audio (9-11 AM [15:33-46:30]), Ross & Anton loaded (1) 7x 10' Matte Black picture-frame L-trims (4-7/8\"x3-1/8\"), (2) 1x W01 1\" Head + 1x ED02 2-1/8\" Head, and (3) 2x rolled 4'x10' Matte Black flat sheets specifically for Alvin's 8'-0\" brake! Use the top-right toggle to compare the active Alvin 8' + Ross plan against Inv #4823 on-site OC111.",
+    "bsci_es": "CONCILIACI\u00d3N AUDIO ROSS 11 NOV: Antes de mandar hacer jambas a Alvin, revisar la pila en obra. Ross carg\u00f3 7 molduras L (4-7/8\"x3-1/8\"), 2 cabezales (W01 1\" y ED02 2-1/8\") y 2 hojas lisas 4'x10' negro mate para la dobladora de 8' de Alvin.",
+    "station_parts": [
+      "fab1_doublej_corner",
+      "fab2_ed02_door_jamb",
+      "fab3_w01_window_jamb",
+      "fab4_e41_eave_drip",
+      "ross_ltrim",
+      "ross_door_head",
+      "line1_rh162",
+      "line3_zc219",
+      "line6_rt175",
+      "line7_tc209"
+    ],
     "cams": {
       "iso": {
         "yaw": 38,
@@ -929,44 +1182,44 @@
     },
     "bom": [
       {
-        "item": "Wall Clips (DS-02 18ga G-90)",
-        "item_es": "Clips de Muro (DS-02 cal. 18)",
-        "ref": "AEP On Site",
-        "qty": "91 needed (33 W + 23 S + 35 N -> grab 100)",
-        "qty_es": "91 necesarios (33 O + 23 S + 35 N -> llevar 100)",
+        "item": "Alvin Monday 8'-0\" Brake Plan (Sheared From Your 2x 4'x10' Sheets!)",
+        "item_es": "Plan Alvin Dobladora 8'-0\" (De Sus 2 Hojas 4'x10')",
+        "ref": "FAB-1..FAB-4 (8'-0\" max!)",
+        "qty": "2x FAB-1 Corners + 4x FAB-4 E41 Eaves (54.7\u00b0) + optional 2x FAB-2 ED02 & 2x FAB-3 W01 Jambs",
+        "qty_es": "2x FAB-1 Esquinas + 4x FAB-4 Aleros E41 (54.7\u00b0) + opcional 2x FAB-2 y 2x FAB-3",
+        "st": "miss"
+      },
+      {
+        "item": "CHECK PILE: Ross Nov 11 Audio Add-Ons (Not on #4823!)",
+        "item_es": "REVISAR PILA: Agregados Audio Ross 11 Nov",
+        "ref": "Loaded Nov 11 [15:33-46:30]",
+        "qty": "7x L-Trims (4-7/8\"x3-1/8\") + 1x W01 Head + 1x ED02 Head + 2x Rolled 4'x10' Matte Black Sheets",
+        "qty_es": "7x Molduras L + Cabezal W01 + Cabezal ED02 + 2 Hojas Lisas 4'x10'",
+        "st": "tight"
+      },
+      {
+        "item": "CONFIRMED SALVAGE STOCK (Free to Chop w/ Snips!)",
+        "item_es": "MATERIAL LIBRE PARA CORTAR (Solo Tijeras)",
+        "ref": "Inv #4823 Freed By FAB-1",
+        "qty": "ALL 6x L5 OC111 ($300) + 3x L3 ZC219 + 2-4x L4 AT004 + 2x L8 PR138 = 13-15 spare sticks!",
+        "qty_es": "6x L5 OC111 + 3x L3 ZC219 + 2-4x L4 AT004 + 2x L8 PR138 libres",
         "st": "ok"
       },
       {
-        "item": "Wall Screws (Fastener #5)",
-        "item_es": "Tornillos de Muro (#5 Pancake)",
-        "ref": "#10-16 x 1\" ZAC Pancake",
-        "qty": "~320 screws (2/clip + pins + wall trims; NO SS/Tapcon!)",
-        "qty_es": "~320 tornillos ZAC #10-16 x 1\" (\u00a1NO inox ni Tapcon!)",
+        "item": "Wall Clips & ZAC Screws (DS-02 + Fastener #5)",
+        "item_es": "Clips de Muro y Tornillos ZAC (#5)",
+        "ref": "On Site (91 clips)",
+        "qty": "91x 18ga clips (grab 100) + ~320x #10-16x1\" ZAC pancake screws (NO SS/Tapcon!)",
+        "qty_es": "91 clips cal. 18 + ~320 tornillos pancake ZAC #10-16x1\"",
         "st": "ok"
       },
       {
-        "item": "Roof Clips + Plates + Long #14 Screws",
-        "item_es": "Clips Techo + Placas + Tornillo #14",
+        "item": "Roof Clips + Bearing Plates + Long #14 Dekfast",
+        "item_es": "Clips Techo + Placas + Tornillos #14",
         "ref": "DS-02 + Fastener #6",
         "qty": "64 clips + 64 plates + 232x #14x3-3/4\"+ screws (order 250!)",
         "qty_es": "64 clips + 64 placas + 232 tornillos largos #14 (pedir 250)",
         "st": "tight"
-      },
-      {
-        "item": "Trim Fasteners (Fastener #2 / #4)",
-        "item_es": "Remaches o Tornillo Lap #4",
-        "ref": "1/8\" Alum Rivets OR #4 Lap",
-        "qty": "~90-100 black alum rivets (or 1/4\"-14x7/8\" black lap screws)",
-        "qty_es": "~90-100 remaches alum. negro 1/8\" (o tornillo lap #4)",
-        "st": "ok"
-      },
-      {
-        "item": "Fast-Track 2-Week Order (3 items)",
-        "item_es": "Pedido R\u00e1pido 2 Semanas (3 piezas)",
-        "ref": "NW Metal / Fast Flash",
-        "qty": "3x E41 (8.5/12) + 4x Jamb Returns + 2x 4'x10' Flat Sheets",
-        "qty_es": "3x E41 (54.7\u00b0) + 4x Retornos Ventana + 2 Hojas Lisas 4'x10'",
-        "st": "miss"
       }
     ],
     "steps": [
@@ -1005,8 +1258,14 @@
     "tab_es": "1 \u00b7 Esquinas SW/NW",
     "loc_en": "Southwest Corner (West meets South) & Northwest Corner (West meets North) - 7'-9\" Tall Each",
     "loc_es": "Esquina Suroeste (Oeste + Sur) y Noroeste (Oeste + Norte) - 7'-9\" Alto c/u",
-    "bsci_en": "ON-SITE TODAY REALITY CHECK: You have Line 5 OC111 (4\"x4\", 6 pcs) + Line 3 ZC219 (6 pcs) ON SITE today. You have ZERO (0 pcs) of the custom Slim 2\"x2\" corner on site and no 10-ft shop brake for Folded Origami. For a smooth install today with zero confusion, use On-Site OC111 + ZC219 (default view). Keep WRB + 2\" Rockwool + wrapped horizontal girts continuous around the 90\u00b0 corner.",
-    "bsci_es": "MATERIALES EN SITIO HOY: Ya tienen en obra L\u00ednea 5 OC111 (4\"x4\", 6 pzas) y L\u00ednea 3 ZC219 (6 pzas). NO tienen en sitio la esquina Slim 2\"x2\" (0 pzas) ni dobladora de 10 pies para esquina doblada. Para instalar HOY sin confusi\u00f3n, usar OC111 + ZC219 (vista principal). Mantener WRB + Rockwool 2\" + rieles continuos en la esquina.",
+    "bsci_en": "ACTIVE PLAN (ELSEO DECISION): Elseo rejected the chunky 4\"x4\" OC111 + ZC219 Z-corner as too complex. Default view now shows Alvin's 1-Piece Double-J Corner (FAB-1, 12.00\" exact stretch-out, 2 pcs x 8'-0\" on Alvin's 8' brake, sheared from your rolled 4'x10' flat sheet): 0 exposed rivets, 0 ZC219, and frees ALL 6x L5 OC111 + 3x L3 ZC219 as salvage stock! Use the top-right toggle to inspect the fixed Randi p. 3 OC111 + outward-pointing ZC219 assembly.",
+    "bsci_es": "PLAN ACTIVO (DECISI\u00d3N ELSEO): Elseo descart\u00f3 el esquinero 4\"x4\" OC111 + ZC219. La vista principal muestra el esquinero de 1 pieza Doble-J de Alvin (FAB-1, 2 pzas x 8'-0\" en dobladora de 8', cero remaches, cero ZC219) que libera las 6 pzas OC111 y 3 pzas ZC219.",
+    "station_parts": [
+      "fab1_doublej_corner",
+      "line5_oc111",
+      "line3_zc219",
+      "aep_panel_18"
+    ],
     "hasModeSwitch": true,
     "cams": {
       "iso": {
@@ -1045,11 +1304,19 @@
     },
     "bom": [
       {
-        "item": "USE TODAY (On Site): Inv #4823 L5 OC111 + L3 ZC219",
-        "item_es": "USAR HOY (En Sitio): L5 OC111 4\"x4\" + L3 ZC219",
-        "ref": "Line 5 (2/6) + Line 3 (31/60 LF)",
-        "qty": "2x OC111 + 4x 7'-9\" ZC219 + 32 LF butyl + 32x 1/8\" alum rivets (cut ZC219 carefully: 56/60 LF total w/ ridge!)",
-        "qty_es": "2x OC111 + 4 tramos ZC219 + 32 pies butilo + 32 remaches 1/8\" alum. (\u00a1cortar ZC219 sin desperdicio: 56/60 pies con cumbrera!)",
+        "item": "ACTIVE PLAN: Alvin FAB-1 1-Piece Double-J Corner (8'-0\" Brake)",
+        "item_es": "PLAN ACTIVO: Esquinero 1 Pieza Doble-J Alvin FAB-1 (8')",
+        "ref": "2 pcs x 8'-0\" \u00b7 12.00\" stretch",
+        "qty": "Shears 4 pcs per 48\" sheet (0 waste!) \u00b7 Installs FIRST on girts BEFORE corner panels -> 0 rivets, 0 ZC219!",
+        "qty_es": "2 pzas x 8'-0\" de hoja 4'x10' \u00b7 Se atornilla PRIMERO al riel antes de l\u00e1minas -> \u00a10 remaches, 0 ZC219!",
+        "st": "miss"
+      },
+      {
+        "item": "100% SALVAGE STOCK: Inv #4823 L5 OC111 (6 pcs) + 3x L3 ZC219",
+        "item_es": "100% MATERIAL LIBRE: L5 OC111 (6 pzas) + 3x L3 ZC219",
+        "ref": "Replaced by FAB-1!",
+        "qty": "ALL 6x OC111 ($300) + 3x ZC219 freed for salvage (KEEP 3x ZC219 for Roof Ridge!)",
+        "qty_es": "Las 6 pzas OC111 + 3 ZC219 libres para cortar (\u00a1GUARDAR 3 ZC219 para cumbrera!)",
         "st": "ok"
       },
       {
@@ -1061,28 +1328,12 @@
         "st": "ok"
       },
       {
-        "item": "No-Rivet Backup (for On-Site OC111)",
-        "item_es": "Respaldo Sin Remaches (para OC111 en Sitio)",
-        "ref": "ASC Fastener #4 (p. 10)",
-        "qty": "32x 1/4\"-14 x 7/8\" Matte Black ZAC lap screws w/ EPDM washer",
-        "qty_es": "32 tornillos lap negros 1/4\"-14 x 7/8\" con rondana EPDM",
-        "st": "ok"
-      },
-      {
-        "item": "NOT ON SITE (Future Order Only): Slim 2\"x2\" Corner",
-        "item_es": "NO EN SITIO (Solo Pedido Futuro): Slim 2\"x2\"",
-        "ref": "0 pcs on site - Custom Brake",
-        "qty": "0 on site (must order 2x 10' BEFORE hanging corner panels; cannot use AT004 because AT004 is painted inside only)",
-        "qty_es": "0 en sitio (requiere pedir 2 pzas 10' ANTES de colgar l\u00e1minas; NO sirve AT004 porque est\u00e1 pintado por dentro)",
-        "st": "miss"
-      },
-      {
-        "item": "NOT ON SITE (Shop Brake Only): Folded 90\u00b0 Panel",
-        "item_es": "NO EN SITIO (Solo Taller): L\u00e1mina Doblada 90\u00b0",
-        "ref": "Requires 10' Sheet Metal Brake",
-        "qty": "Not field-bendable in 24ga steel without a 10' brake",
-        "qty_es": "No se puede doblar a mano en obra en acero cal. 24",
-        "st": "miss"
+        "item": "COMPARE ONLY: Randi p. 3 Fixed (OC111 + Outward ZC219)",
+        "item_es": "SOLO COMPARACI\u00d3N: Randi p. 3 Corregido (OC111 + ZC219)",
+        "ref": "Abandoned by Elseo",
+        "qty": "2x OC111 + 4x 7'-9\" ZC219 + 32 LF butyl + 32x 1/8\" black alum rivets",
+        "qty_es": "2x OC111 + 4 tramos ZC219 + 32' butilo + 32 remaches 1/8\" alum. negro",
+        "st": "tight"
       }
     ],
     "steps": [
@@ -1166,8 +1417,12 @@
     "tab_es": "2 \u00b7 1ra L\u00e1mina y Clips",
     "loc_en": "West Gable Wall Start - Southwest Corner (0\") to Shed Window (W01 South Jamb at 22\")",
     "loc_es": "Inicio Muro Oeste - Esquina Suroeste (0\") hasta Ventana W01 (Jamba Sur en 22\")",
-    "bsci_en": "Thermal Movement & Alignment Rule (AEP DS-01 & ASC p. 11): Pin vertical wall panels at ONE end ONLY (top girt) so black steel expands freely downward over the 1/4\" base weep gap without oil-canning or tearing clips.",
-    "bsci_es": "Regla de Dilataci\u00f3n T\u00e9rmica (AEP DS-01): Fijar las l\u00e1minas verticales en UN SOLO extremo (riel superior) para que el acero negro dilate libremente hacia abajo sin pandearse (oil-canning).",
+    "bsci_en": "Thermal Movement & Alignment Rule (AEP DS-01 & ASC p. 11): Pin vertical wall panels at ONE end ONLY (top girt) so black steel expands freely downward over the 1/4\" base weep gap without oil-canning or tearing clips. Notice the exact 1:1 DS-01 male-female rib interlock and DS-02 18ga clip hook inside the standing seam.",
+    "bsci_es": "Regla de Dilataci\u00f3n T\u00e9rmica (AEP DS-01): Fijar las l\u00e1minas verticales en UN SOLO extremo (riel superior) para que el acero negro dilate libremente hacia abajo sin pandearse.",
+    "station_parts": [
+      "aep_panel_18",
+      "fab1_doublej_corner"
+    ],
     "cams": {
       "iso": {
         "yaw": 66,
@@ -1282,8 +1537,12 @@
     "tab_es": "3 \u00b7 Base Muro",
     "loc_en": "Bottom of West, South & North Walls (Z = 0\" Base Line - 35 LF Total)",
     "loc_es": "Base de Muros Oeste, Sur y Norte (L\u00ednea Base Z = 0\" - 35 Pies Totales)",
-    "bsci_en": "Building Science Drainage & Intake Rule (CDs A6.0 Det. 1): Never seal the bottom of a rainscreen cavity shut! The 3\" perforated bug closure keeps insects/rodents out while letting drainage water exit and convective drying air enter behind the panels. Keep 1/4\" capillary break above DF030 and >= 6\" above finished grade.",
-    "bsci_es": "Ciencia de Construcci\u00f3n (Plano A6.0): \u00a1Nunca sellar herm\u00e9ticamente la base de la c\u00e1mara ventilada! El cierre perforado de 3\" con malla bloquea insectos mientras deja drenar agua y entrar aire de secado. Dejar 1/4\" libre arriba de DF030.",
+    "bsci_en": "AUDIO COUNT ALERT + RAINSCREEN RULE (CDs A6.0): Per Nov 11 audio (8-09 AM [24:38], [54:19]), Chris skipped Line 2 DF030 twice because black base flashing was already on site (visible in Photo 2!). Check if the 6 invoiced DF030 sticks ($216) were physically delivered or owed a credit. Never seal the bottom of the 3\" rainscreen cavity shut: keep bug screen intake open and panels floating 1/4\" above the drip shelf.",
+    "bsci_es": "ALERTA AUDIO + BASE VENTILADA (A6.0): En audio 11 nov Chris omiti\u00f3 DF030 dos veces porque ya hab\u00eda base en obra (Foto 2). Verificar si est\u00e1n f\u00edsicamente en la pila o falta cr\u00e9dito. Dejar siempre malla anti-insectos abierta y l\u00e1minas 1/4\" arriba del gotero.",
+    "station_parts": [
+      "line2_df030",
+      "aep_panel_18"
+    ],
     "cams": {
       "iso": {
         "yaw": 36,
@@ -1394,12 +1653,19 @@
   },
   {
     "id": "window",
-    "tab_en": "4 \u00b7 Shed Window (W01)",
-    "tab_es": "4 \u00b7 Ventana W01",
-    "loc_en": "Shed Window (W01 - West Wall, 4'-0\" x 7'-0\") & Shed French Doors (ED02 - South Wall, 6'-0\" x 7'-2\")",
-    "loc_es": "Ventana Cobertizo (W01 - Muro Oeste 4'x7') y Puertas Francesas (ED02 - Muro Sur 6'x7'-2\")",
-    "bsci_en": "Building Science Opening Rule (CDs A7.0 Det. 2, 3, 5, 6): Gravity is boss! Membrane wraps rough opening pan -> Head Drip (DF030) diverts rainscreen cavity water OUT above the window -> Upper WRB membrane laps OVER DF030 back leg -> Deep black aluminum jamb return bridges the 3\" reveal onto the Luxeview frame w/ 3/8\" neutral-cure silicone + backer rod.",
-    "bsci_es": "Ciencia de Construcci\u00f3n (Plano A7.0): La gravedad manda. El botaguas superior (DF030) desv\u00eda el agua de la cavidad hacia afuera arriba de la ventana, sellado con membrana traslapada encima. El retorno de aluminio negro cubre los 3\" hasta el marco Luxeview con sellador de 3/8\".",
+    "tab_en": "4 \u00b7 Doors & W01",
+    "tab_es": "4 \u00b7 Puertas y W01",
+    "loc_en": "South French Doors (ED02 \u00b7 Photo 1) & West Shed Window (W01 \u00b7 Photos 2-3 & CDs A7.0)",
+    "loc_es": "Puertas Francesas Sur (ED02 \u00b7 Foto 1) y Ventana Oeste (W01 \u00b7 Fotos 2-3 y Plano A7.0)",
+    "bsci_en": "USE TOP-RIGHT 3-WAY SWITCHER TO COMPARE ALL 3 EXACT 3D TRIM OPTIONS: (1) ED02 South Doors w/ Alvin FAB-2 hidden-flange jamb (clears gold exterior outswing hinge barrels by 1/4\"!) + Ross 2-1/8\" Door Head; (2) W01 West Window w/ Alvin FAB-3 deep jamb (strict 3/8\" lap keeps cyan Luxeview screen track 100% clear!) + FAB-3B Head L + Ross 1\" Window Head; (3) Ross Nov 11 Audio 7x Picture-Frame L-Trims (4-7/8\"x3-1/8\") ALREADY LOADED on Nov 11 - check your yard pile BEFORE ordering jambs from Alvin!",
+    "bsci_es": "USAR EL SELECTOR ARRIBA PARA VER LOS 3 PERFILES EN 3D: (1) Puertas Sur ED02 con Alvin FAB-2 (libra 1/4\" las bisagras exteriores) + Cabezal Ross 2-1/8\"; (2) Ventana W01 con Alvin FAB-3 (libra riel mosquitero Luxeview); (3) 7 Molduras L de Ross (4-7/8\"x3-1/8\") cargadas el 11 nov - \u00a1revisar la pila antes de pedir a Alvin!",
+    "station_parts": [
+      "fab2_ed02_door_jamb",
+      "fab3_w01_window_jamb",
+      "ross_ltrim",
+      "ross_door_head",
+      "ross_window_head"
+    ],
     "cams": {
       "iso": {
         "yaw": 54,
@@ -1437,35 +1703,35 @@
     },
     "bom": [
       {
-        "item": "Deep Black Alum Jamb Returns (~4.5\"-5\" deep)",
-        "item_es": "Retornos Profundos Aluminio Negro (~4.5\"-5\")",
-        "ref": "MISSING on Inv #4823!",
-        "qty": "ORDER 4 pcs x 10' (2 for W01 West + 2 for ED02 South)",
-        "qty_es": "PEDIR 4 pzas x 10' (2 para W01 Oeste + 2 para ED02 Sur)",
+        "item": "CHECK PILE FIRST: Ross Nov 11 7x L-Trims (4-7/8\" x 3-1/8\") + 2 Heads!",
+        "item_es": "REVISAR PILA: 7 Molduras L de Ross (4-7/8\"x3-1/8\") + 2 Cabezales",
+        "ref": "Loaded Nov 11 [22:49-45:40]",
+        "qty": "7x L-trims (4 W01 + 3 ED02) + 1x ED02 Head (2-1/8\" proj) + 1x W01 Head (1\" proj) loaded on truck!",
+        "qty_es": "7 molduras L + 1 cabezal ED02 (2-1/8\") + 1 cabezal W01 (1\") cargados el 11 nov",
+        "st": "tight"
+      },
+      {
+        "item": "ALVIN 8' UPGRADE \u00b7 FAB-2: ED02 South Door Hidden-Flange Jamb",
+        "item_es": "ALVIN 8' \u00b7 FAB-2: Jamba Puertas Sur ED02 (Libra Bisagras)",
+        "ref": "2 pcs x 8'-0\" (88\" door)",
+        "qty": "ELSEO VERIFY [D] & [W] on Photo 1! Stops >= 1/4\" shy of exterior outswing hinge barrels!",
+        "qty_es": "MEDIR [D] y [W] en obra (Foto 1): parar >= 1/4\" antes de bisagras exteriores",
         "st": "miss"
       },
       {
-        "item": "Head Drip Flashing - Inv #4823 Line 2 (DF030)",
-        "item_es": "Botaguas Cabezal - L\u00ednea 2 (DF030)",
-        "ref": "Line 2 (2 pcs reserved)",
-        "qty": "4'-2\" for Shed Window (W01) + 6'-2\" for Doors (ED02)",
-        "qty_es": "4'-2\" para Ventana W01 + 6'-2\" para Puertas ED02",
-        "st": "ok"
-      },
-      {
-        "item": "Flashing Screws (Fastener #5)",
-        "item_es": "Tornillos Cabezal (#5 Pancake)",
-        "ref": "#10-16 x 1\" ZAC Pancake",
-        "qty": "5 screws across W01 head + 7 across ED02 head (@ 12\" OC)",
-        "qty_es": "5 tornillos en cabezal W01 + 7 en ED02 (cada 12\")",
-        "st": "ok"
+        "item": "ALVIN 8' UPGRADE \u00b7 FAB-3: W01 West Window Deep Jamb + Head L",
+        "item_es": "ALVIN 8' \u00b7 FAB-3: Jamba Profunda Ventana W01 + L Cabezal",
+        "ref": "2x 8'-0\" + 1x 5'-0\" Head L",
+        "qty": "ELSEO VERIFY [D] after trimming foam flush! Max 3/8\" lap clears Luxeview screen track (spare L4 AT004 works for Head L!).",
+        "qty_es": "MEDIR [D] tras recortar espuma; m\u00e1x. 3/8\" sobre marco Luxeview (AT004 sobrante sirve en cabezal)",
+        "st": "miss"
       },
       {
         "item": "Sealant & Membrane (CDs A7.0)",
         "item_es": "Sellador y Membrana (Plano A7.0)",
         "ref": "Neutral-Cure Silicone / STPE",
-        "qty": "3/8\" black silicone/STPE + backer rod + self-adhered head tape",
-        "qty_es": "Silic\u00f3n neutro/STPE negro 3/8\" + cord\u00f3n + cinta autoadherible",
+        "qty": "3/8\" black silicone/STPE + backer rod + Henry STPE flashing tape over head flange",
+        "qty_es": "Silic\u00f3n neutro/STPE negro 3/8\" + cord\u00f3n + cinta autoadherible arriba del cabezal",
         "st": "ok"
       }
     ],
@@ -1512,10 +1778,17 @@
     "id": "gable",
     "tab_en": "5 \u00b7 West Gable Rake",
     "tab_es": "5 \u00b7 Hastial Oeste",
-    "loc_en": "West Roof Gable Rake - Both 8.5/12 Slopes (6'-10\" South Slope + 6'-10\" North Slope = 13'-8\" Total)",
-    "loc_es": "Hastial de Techo Oeste - Ambas Pendientes 8.5/12 (6'-10\" Sur + 6'-10\" Norte = 13'-8\" Total)",
-    "bsci_en": "Building Science Gable Seal (AEP DS-10 p. 14): Wind-driven Orcas rain hits the 8.5/12 West gable hardest. DS-10 creates a double defense: (1) roof panel edge bent UP 1-1/2\" inside PR138 over 3/8\" non-skinning butyl, plus (2) RT175 outer cap hooked invisibly onto TC209 below (zero fascia screw holes!) and sealed over butyl on AT004 above.",
-    "bsci_es": "Sello de Hastial (AEP DS-10 p. 14): Doble barrera contra lluvia con viento: (1) borde de l\u00e1mina de techo doblado 1-1/2\" arriba dentro de PR138 con butilo 3/8\", y (2) RT175 enganchado sin tornillos abajo en TC209 y sellado con butilo arriba.",
+    "loc_en": "West Roof Gable Rake - Both 8.5/12 Slopes (DS-10 4-Piece + Ross Nov 11 Stepped Wall Cleat)",
+    "loc_es": "Hastial de Techo Oeste - Ambas Pendientes 8.5/12 (DS-10 4 Piezas + Cleat Escalonado Ross)",
+    "bsci_en": "DS-10 + ROSS NOV 11 AUDIO CHECK: Measure your cleat bundle! At 9-11 AM [06:46-10:25], Chris chose Ross's Option 2 stepped 1-7/8\"x5/8\" wall cleat (mounts in 17-1/2\" segments between 18\" gable ribs so bugs cannot enter!). Also count Line 6 RT175 (4 in audio = 2 West + 2 East 4\" overhang vs. 6 on #4823). Remember Line 4 AT004 has BLACK INSIDE (white outside, concealed under RT175!).",
+    "bsci_es": "REVISI\u00d3N DS-10 + AUDIO ROSS: Medir la pila de cleats (1-7/8\" escalonado vs 1-1/2\" plano) y contar RT175 (4 en audio = 2 Oeste + 2 vuelo Este). Recordar que AT004 est\u00e1 pintado NEGRO POR DENTRO (blanco afuera bajo RT175).",
+    "station_parts": [
+      "ross_stepped_cleat",
+      "line7_tc209",
+      "line8_pr138",
+      "line4_at004",
+      "line6_rt175"
+    ],
     "cams": {
       "iso": {
         "yaw": 42,
@@ -1645,10 +1918,17 @@
     "id": "roof_eave",
     "tab_en": "6 \u00b7 Full Roof & Eave",
     "tab_es": "6 \u00b7 Techo y Alero",
-    "loc_en": "Full Symmetrical 8.5/12 Roof (10'-8\" Span, 6'-10\" Slopes, 12'-4\" Ridge) & South/North Flush Eaves",
-    "loc_es": "Techo Sim\u00e9trico Completo 8.5/12 (Ancho 10'-8\", Pendientes 6'-10\", Cumbrera 12'-4\") y Aleros",
-    "bsci_en": "Building Science Roof & Eave Proof (CDs A6.1 Det. 1 & 3 + AEP DS-03/DS-05): Because Straight Fab's waterfall kneecaps NEVER arrived & AEP warns waterfall fails in snow/ice, Plan A builds YOUR OWN CDs A6.1 Detail 3 Flush Eave! Roof panels expand freely down over E41 (DS-05 hem), your 4 spare TC209 cleats hide all eave fascia screws, and DS-13 ridge locks the peak watertight.",
-    "bsci_es": "Prueba de Techo y Alero (Plano A6.1 Det. 1 y 3 + AEP DS-03/DS-05): Como nunca llegaron las rodilleras y AEP proh\u00edbe cascada con nieve, Plan A sigue su Plano A6.1 Detalle 3 (Alero Limpio). Las l\u00e1minas de 15-18' se cortan en Muro + Techo con fijaci\u00f3n oculta en TC209 + E41 + gancho DS-05.",
+    "loc_en": "Full Symmetrical 8.5/12 Roof (10'-8\" Span, 6'-10\" Slopes, 12'-4\" Ridge) & Alvin FAB-4 E41 Eaves",
+    "loc_es": "Techo Sim\u00e9trico 8.5/12 (Ancho 10'-8\", Pendientes 6'-10\", Cumbrera 12'-4\") y Aleros Alvin FAB-4 E41",
+    "bsci_en": "ALVIN 8'-0\" BRAKE PLAN A (CDs A6.1 Det. 1 & 3 + ASC p. 12 + DS-13 FIXED): Because Straight Fab's kneecaps never arrived and Alvin's Orcas brake bends 8'-0\" max, order 4 pcs x 8'-0\" Alvin FAB-4 E41 (exact 8.5/12 = 54.7\u00b0 + 1-1/2\" roof hook lip, 1 caulked 3\" lap per 12'-4\" eave). Hooks invisibly onto 3 KEPT Line 7 TC209 cleats below! Ridge ZC219 orientation verified exact to DS-13 (bottom screwed flange UPSLOPE, top riveted flange DOWNSLOPE under RH162).",
+    "bsci_es": "PLAN A ALVIN DOBLADORA 8' (A6.1 + ASC p.12 + DS-13): Pedir 4 piezas x 8'-0\" de Alvin FAB-4 E41 (54.7\u00b0 exacto + labio gancho 1-1/2\", 1 traslape sellado de 3\" por alero), enganchado abajo en 3 cleats TC209. Cumbrera ZC219 verificada seg\u00fan DS-13 (base arriba, remache abajo).",
+    "station_parts": [
+      "fab4_e41_eave_drip",
+      "line7_tc209",
+      "line3_zc219",
+      "line1_rh162",
+      "aep_panel_18"
+    ],
     "hasModeSwitch": true,
     "cams": {
       "iso": {
@@ -1687,27 +1967,27 @@
     },
     "bom": [
       {
-        "item": "ORDER: E41 Flush Eave Drip (8.5/12 = 54.7 deg)",
-        "item_es": "PEDIR: Botaguas Alero E41 (8.5/12 = 54.7\u00b0)",
-        "ref": "Fast Order (Replaces Kneecaps!)",
-        "qty": "3 pcs x 10' (30 LF covers BOTH 12'-4\" N/S eaves)",
-        "qty_es": "3 pzas x 10' (30 pies cubren ambos aleros Sur y Norte)",
+        "item": "ALVIN 8' BRAKE \u00b7 FAB-4: E41 Flush Eave Drip (8.5/12 = 54.7\u00b0)",
+        "item_es": "ALVIN 8' \u00b7 FAB-4: Botaguas Alero E41 (8.5/12 = 54.7\u00b0)",
+        "ref": "4 pcs x 8'-0\" (13.50\" stretch)",
+        "qty": "4 pcs x 8'-0\" (32 LF - fits Alvin 8' brake! 1 caulked 3\" lap per 12'-4\" eave; has 1-1/2\" hook lip!)",
+        "qty_es": "4 pzas x 8'-0\" (caben en dobladora de 8' de Alvin; 1 traslape 3\" por alero; con labio 1-1/2\")",
         "st": "miss"
       },
       {
-        "item": "Inv #4823 Line 7 (TC209 Cleat - 4 SPARE!)",
-        "item_es": "Factura #4823 L\u00ednea 7 (4 Cleats TC209 Sobrantes)",
-        "ref": "Already On Site!",
-        "qty": "3 pcs of your 4 spare sticks (25 LF N/S eaves)",
-        "qty_es": "3 de sus 4 piezas sobrantes (25 pies en aleros N/S)",
+        "item": "Inv #4823 Line 7 (TC209 Flat Cleats - KEPT 3 pcs)",
+        "item_es": "Factura #4823 L\u00ednea 7 (3 Cleats Planos TC209)",
+        "ref": "Already On Site (Measure!)",
+        "qty": "3 pcs cover BOTH 12'-4\" N & S eaves invisibly under FAB-4 E41 (0 fascia screws!)",
+        "qty_es": "3 pzas cubren ambos aleros N y S ocultos bajo E41 (\u00a10 tornillos en fascia!)",
         "st": "ok"
       },
       {
-        "item": "Inv #4823 Line 3 (ZC219) + Line 1 (RH162)",
-        "item_es": "L\u00ednea 3 (ZC219) + L\u00ednea 1 (Caballete RH162)",
-        "ref": "Ridge (12'-4\" w/ 6\" lap)",
-        "qty": "25 LF ZC219 + 2 pcs RH162 (109.38\u00b0 peak) + 50 LF butyl",
-        "qty_es": "25' ZC219 + 2 pzas RH162 (109.38\u00b0) + 50' cinta butilo",
+        "item": "Inv #4823 Line 3 (ZC219 \u00b7 KEEP 3) + Line 1 (RH162 \u00b7 KEEP ALL 2)",
+        "item_es": "L\u00ednea 3 (ZC219 \u00b7 GUARDAR 3) + L\u00ednea 1 (RH162 \u00b7 GUARDAR 2)",
+        "ref": "DS-13 Ridge (12'-4\" w/ 6\" lap)",
+        "qty": "3x ZC219 (3 FREE TO CHOP!) + 2x RH162 (0 spares!) + 50 LF butyl",
+        "qty_es": "3x ZC219 (\u00a13 libres para cortar!) + 2x RH162 (0 sobran) + 50' cinta butilo",
         "st": "ok"
       },
       {
@@ -3111,11 +3391,375 @@
     "computed_poly_len_in": 13.557
   }
 ];
+    const PARTS_META = {
+  "line1_rh162": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "confirmed",
+    "v_en": "CONFIRMED \u00b7 #4823 + AUDIO",
+    "v_es": "CONFIRMADO \u00b7 #4823 + AUDIO",
+    "qty_have": "2 pcs (20 LF \u00b7 $140)",
+    "keep_en": "KEEP ALL 2 (0 spares)",
+    "salvage_en": "0 pcs - DO NOT CUT",
+    "paint_en": "BLACK = Top/Outside V-wings. WHITE = Underside facing roof.",
+    "paint_es": "NEGRO = Arriba/Afuera. BLANCO = Abajo hacia el techo.",
+    "ross_en": "Audio confirmed Qty 2 at 8-09 AM [25:10-26:18], bent ~110 deg for 8.5/12 pitch.",
+    "ross_es": "Audio confirm\u00f3 2 piezas dobladas a ~110\u00b0 para pendiente 8.5/12.",
+    "alvin_bend": "",
+    "field_verify": "",
+    "station_idx": 6,
+    "station_step": 4,
+    "station_mode": "flush",
+    "randi_pdf": "randi_rh162",
+    "aep_pdf": "ds13_ridge"
+  },
+  "line2_df030": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "check",
+    "v_en": "COUNT PILE \u00b7 SKIPPED IN AUDIO",
+    "v_es": "CONTAR PILA \u00b7 OMITIDO EN AUDIO",
+    "qty_have": "6 on #4823 ($216) \u00b7 CHECK!",
+    "keep_en": "KEEP 1-2 (if present)",
+    "salvage_en": "4-5 pcs FREE (if on site)",
+    "paint_en": "BLACK = Front 4\" + TOP 1-3/4\" shelf + outer 45 deg drip. WHITE = Back.",
+    "paint_es": "NEGRO = Frente 4\" + arriba 1-3/4\" + gotero. BLANCO = Respaldo.",
+    "ross_en": "AUDIO DISCREPANCY (8-09 AM [24:38], [54:19]): Chris skipped DF030 twice and Ross told Anton not to make it yet ([25:34]). Verify if physically in your pile or owed a $216 credit! NOT for 8.5/12 roof eaves.",
+    "ross_es": "DISCREPANCIA AUDIO: Chris omiti\u00f3 DF030 dos veces. Verificar si estas 6 piezas est\u00e1n en la pila o si falta cr\u00e9dito de $216.",
+    "alvin_bend": "",
+    "field_verify": "Count physical sticks in yard pile (photos show base & W01 head already installed).",
+    "station_idx": 3,
+    "station_step": 2,
+    "station_mode": null,
+    "randi_pdf": "randi_df030",
+    "aep_pdf": "cds_a6_0"
+  },
+  "line3_zc219": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "confirmed",
+    "v_en": "CONFIRMED \u00b7 #4823 + AUDIO",
+    "v_es": "CONFIRMADO \u00b7 #4823 + AUDIO",
+    "qty_have": "6 pcs (60 LF \u00b7 $180)",
+    "keep_en": "KEEP 3 (Roof Ridge)",
+    "salvage_en": "3 pcs FREE TO CHOP (30 LF)",
+    "paint_en": "180 deg REVERSIBLE! Equal 1-1/2\" legs w/ 0 hems -> flip end-for-end to put BLACK on either side.",
+    "paint_es": "\u00a1180\u00b0 REVERSIBLE! Patas iguales de 1-1/2\" sin doblez: girar para poner NEGRO donde se ocupe.",
+    "ross_en": "Audio (8-09 AM [26:39-27:10]): Seals unvented ridge against wildlife/rain. Dropping OC111 corners for Alvin FAB-1 frees 3 full 10' sticks!",
+    "ross_es": "Audio confirm\u00f3 uso en cumbrera. Al usar esquinas Alvin FAB-1 quedan 3 piezas de 10' libres.",
+    "alvin_bend": "",
+    "field_verify": "DS-13 Ridge Orientation: Bottom screwed flange UPSLOPE (toward peak), top riveted flange DOWNSLOPE under RH162!",
+    "station_idx": 6,
+    "station_step": 4,
+    "station_mode": "flush",
+    "randi_pdf": "randi_zc219",
+    "aep_pdf": "ds13_ridge"
+  },
+  "line4_at004": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "confirmed",
+    "v_en": "CONFIRMED \u00b7 ROSS FIXED TYPO",
+    "v_es": "CONFIRMADO \u00b7 ROSS CORRIGI\u00d3",
+    "qty_have": "6 pcs (60 LF \u00b7 $180)",
+    "keep_en": "KEEP 2 (or 4 w/ East)",
+    "salvage_en": "2-4 pcs FREE TO CHOP",
+    "paint_en": "BLACK = INSIDE of 90 deg bend! WHITE = Outside (concealed under RT175; CANNOT be outside wall corner!).",
+    "paint_es": "NEGRO = POR DENTRO del \u00e1ngulo 90\u00b0. BLANCO = Afuera (oculto bajo RT175; NO sirve en esquina exterior).",
+    "ross_en": "Randi p.10 pasted AT005 (2\") by mistake; Ross built exact 1-3/4\" AT004 for Design Span hp! Bonus: a spare 4'-6\" cut can cover foam under W01 head.",
+    "ross_es": "Ross corrigi\u00f3 el error AT005 (2\") de Randi y fabric\u00f3 AT004 exacto de 1-3/4\".",
+    "alvin_bend": "",
+    "field_verify": "",
+    "station_idx": 5,
+    "station_step": 3,
+    "station_mode": "ross_step",
+    "randi_pdf": "randi_at005",
+    "aep_pdf": "ds10_gable"
+  },
+  "line5_oc111": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "salvage",
+    "v_en": "100% SALVAGE \u00b7 REPLACED BY FAB-1",
+    "v_es": "100% RECICLABLE \u00b7 REEMPLAZADO",
+    "qty_have": "6 pcs (60 LF \u00b7 $300)",
+    "keep_en": "KEEP 0 (0 NEEDED!)",
+    "salvage_en": "ALL 6 PCS FREE TO CHOP!",
+    "paint_en": "BLACK = OUTSIDE of 90 deg corner (both 4\" faces). WHITE = Inside cavity & closed hems. (NO 135 deg kickout!)",
+    "paint_es": "NEGRO = AFUERA de ambas caras 4\"x4\". BLANCO = Interior. (\u00a1SIN patita 135\u00b0 - no confundir con RT175!)",
+    "ross_en": "Built to Randi p.2-3 'USE OC111'. Now that Elseo switched to Alvin FAB-1 1-piece Double-J corner, ALL 6 sticks ($300 of clean 4\"x4\" black steel) are 100% salvage stock!",
+    "ross_es": "Al cambiar a esquinero Alvin FAB-1 de 1 pieza, las 6 piezas de OC111 ($300) son 100% material libre.",
+    "alvin_bend": "",
+    "field_verify": "Keep separated from Line 6 RT175 (RT175 has a 3/4\"@135 deg kickout; OC111 is symmetrical 4\"x4\" with closed hems).",
+    "station_idx": 1,
+    "station_step": 6,
+    "station_mode": "oc111",
+    "randi_pdf": "randi_oc111",
+    "aep_pdf": "randi_corner"
+  },
+  "line6_rt175": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "check",
+    "v_en": "COUNT BUNDLE \u00b7 4 AUDIO vs 6 #4823",
+    "v_es": "CONTAR PILA \u00b7 4 AUDIO vs 6 #4823",
+    "qty_have": "6 on #4823 / 4 Audio ($330)",
+    "keep_en": "KEEP 4 (2 West + 2 East)",
+    "salvage_en": "0-2 pcs spare (count!)",
+    "paint_en": "BLACK = OUTSIDE (4\" roof + 4\" fascia + 3/4\"@135 deg kick). WHITE = Inside.",
+    "paint_es": "NEGRO = AFUERA (4\" techo + 4\" fascia + patita 3/4\"). BLANCO = Adentro.",
+    "ross_en": "AUDIO COUNT CHECK (9-11 AM [10:33-10:40]): Ross confirmed RT175 covers BOTH West Gable (2) + East Greenhouse 4\" overhang (2) and told Anton Qty 4. Count your stack!",
+    "ross_es": "Ross confirm\u00f3 4 piezas (2 Oeste + 2 vuelo Este de 4\"). Si hay 4, guardar las 4; si hay 6, sobran 2.",
+    "alvin_bend": "",
+    "field_verify": "Count physical RT175 sticks (has 3/4\"@135 deg kickout bottom hem; do not mix with Line 5 OC111).",
+    "station_idx": 5,
+    "station_step": 4,
+    "station_mode": "ross_step",
+    "randi_pdf": "randi_rt175",
+    "aep_pdf": "ds10_gable"
+  },
+  "line7_tc209": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "check",
+    "v_en": "MEASURE BUNDLE \u00b7 FLAT vs STEPPED",
+    "v_es": "MEDIR PILA \u00b7 PLANO vs ESCALONADO",
+    "qty_have": "6 on #4823 ($120) \u00b7 MEASURE!",
+    "keep_en": "KEEP 5 (2 Gable + 3 Eaves)",
+    "salvage_en": "1 pc spare ONLY",
+    "paint_en": "BLACK = Back of 1-1/2\" leg + UNDERSIDE of 5/8\"@135 deg kick (visible sliver under RT175/E41).",
+    "paint_es": "NEGRO = Lado inferior del labio 5/8\" (\u00fanica orilla visible abajo). BLANCO = Oculto.",
+    "ross_en": "MEASURE CLEAT BUNDLE! At 9-11 AM [06:46-10:25], Chris chose Ross's stepped 1-7/8\" wall cleat for West Gable. Flat 1-1/2\" TC209 is ideal for BOTH N & S roof side eaves under Alvin FAB-4 E41!",
+    "ross_es": "Medir si la pila trae cleats planos (1-1/2\") o escalonados (1-7/8\"). Los planos son perfectos para los aleros N/S bajo E41.",
+    "alvin_bend": "",
+    "field_verify": "Measure leg depth on cleat bundle: 1-1/2\" flat (TC209) vs 1-7/8\" stepped (ROSS-CLEAT).",
+    "station_idx": 6,
+    "station_step": 1,
+    "station_mode": "flush",
+    "randi_pdf": "randi_tc209",
+    "aep_pdf": "asc_e41"
+  },
+  "line8_pr138": {
+    "group": "inv4823",
+    "group_label": "Inv #4823 (Lines 1-8)",
+    "v_tag": "confirmed",
+    "v_en": "CONFIRMED \u00b7 ROSS FIXED TYPO",
+    "v_es": "CONFIRMADO \u00b7 ROSS CORRIGI\u00d3",
+    "qty_have": "6 pcs (60 LF \u00b7 $240)",
+    "keep_en": "KEEP 4 (2 West + 2 East)",
+    "salvage_en": "2 pcs FREE TO CHOP",
+    "paint_en": "BLACK = TOP of 4\" base + INSIDE U-pocket. WHITE = Underside/outside (hidden under RT175).",
+    "paint_es": "NEGRO = Arriba de base 4\" y ADENTRO del bolsillo. BLANCO = Afuera/abajo.",
+    "ross_en": "Randi p.9 pasted PR135 (1\") by mistake; Ross built exact 1-3/4\" PR138 matching Design Span hp (verified 8-09 AM [49:34]).",
+    "ross_es": "Ross corrigi\u00f3 el error PR135 (1\") de Randi y fabric\u00f3 PR138 exacto de 1-3/4\".",
+    "alvin_bend": "",
+    "field_verify": "",
+    "station_idx": 5,
+    "station_step": 2,
+    "station_mode": "ross_step",
+    "randi_pdf": "randi_pr135",
+    "aep_pdf": "ds10_gable"
+  },
+  "aep_panel_18": {
+    "group": "aep_core",
+    "group_label": "AEP Core Panel (On Site)",
+    "v_tag": "confirmed",
+    "v_en": "CONFIRMED \u00b7 AEP DELIVERY",
+    "v_es": "CONFIRMADO \u00b7 ENTREGA AEP",
+    "qty_have": "15'-18' Panels + 18ga DS-02 Clips",
+    "keep_en": "18\" Net Module (1-3/4\" rib)",
+    "salvage_en": "Cut Wall (~7'-9\") + Roof (~7'-1\")",
+    "paint_en": "BLACK = Exterior flat pan + outer standing seam ribs (24ga Matte Black PVDF). WHITE = Backer facing girts.",
+    "paint_es": "NEGRO = Cara exterior + costillas. BLANCO = Reverso hacia rieles.",
+    "ross_en": "Separate AEP Span delivery on site. Exact DS-01 interlock: 1-11/16\" male rib + DS-02 clip + 1-3/4\" female leg snapping bottom-to-top.",
+    "ross_es": "Entrega directa de AEP Span en obra. Traslape exacto DS-01: macho 1-11/16\" + clip DS-02 + hembra 1-3/4\".",
+    "alvin_bend": "",
+    "field_verify": "Always cut with snips, shears, or cold-cut blade ONLY (TB #20). Brush all metal shavings off daily (TB #37).",
+    "station_idx": 2,
+    "station_step": 3,
+    "station_mode": null,
+    "randi_pdf": "ds01_panel",
+    "aep_pdf": "ds02_clip"
+  },
+  "ross_stepped_cleat": {
+    "group": "ross_addon",
+    "group_label": "Ross Nov 11 Audio Add-Ons (Check Pile!)",
+    "v_tag": "ross_audio",
+    "v_en": "CHECK PILE \u00b7 ROSS NOV 11 AUDIO",
+    "v_es": "REVISAR PILA \u00b7 AUDIO ROSS 11 NOV",
+    "qty_have": "Dictated Nov 11 (Replaces L7?)",
+    "keep_en": "KEEP ALL (West Gable)",
+    "salvage_en": "0 pcs - Closes 1-3/4\" Rib Gaps",
+    "paint_en": "BLACK = OUTSIDE visible 1-7/8\" bottom step & underside of 5/8\" kick (blocks insects between 18\" gable ribs!).",
+    "paint_es": "NEGRO = Escal\u00f3n visible de 1-7/8\" y labio 5/8\" (tapa insectos entre costillas del muro Oeste).",
+    "ross_en": "VERBATIM AUDIO (9-11 AM [06:46-10:25]): Chris chose wall-mounted stepped cleat ('Let's do the wall'); Ross dictated '1-7/8 inch, 5/8, black cleat' to Anton in Ukrainian so it clears 1-3/4\" ribs!",
+    "ross_es": "AUDIO 11 NOV: Chris eligi\u00f3 este cleat escalonado para fijar entre costillas de 18\" y cerrar huecos de insectos bajo RT175.",
+    "alvin_bend": "",
+    "field_verify": "Check cleat bundle: cut into ~17-1/2\" segments mounted flat on West gable pans between each 18\" standing seam rib.",
+    "station_idx": 5,
+    "station_step": 1,
+    "station_mode": "ross_step",
+    "randi_pdf": "randi_tc209",
+    "aep_pdf": "ds10_gable"
+  },
+  "ross_window_head": {
+    "group": "ross_addon",
+    "group_label": "Ross Nov 11 Audio Add-Ons (Check Pile!)",
+    "v_tag": "ross_audio",
+    "v_en": "CHECK PILE \u00b7 LOADED NOV 11",
+    "v_es": "REVISAR PILA \u00b7 CARGADO 11 NOV",
+    "qty_have": "1 pc x 10' (Not on #4823!)",
+    "keep_en": "CHECK PILE (Photo 3 shows installed)",
+    "salvage_en": "1 pc SPARE if W01 head done",
+    "paint_en": "BLACK = Front 2-1/2\" leg + TOP 1\" projection shelf + outer 45 deg drip. WHITE = Back.",
+    "paint_es": "NEGRO = Frente 2-1/2\" + arriba 1\" + gotero. BLANCO = Respaldo.",
+    "ross_en": "Audio (9-11 AM [15:33], [19:52-20:04]): Sized from Jehnean's 3D CAD (W01 frame outset 5/8\" -> 1\" drip, Qty 1 x 10'). Added AFTER Enrique emailed #4823!",
+    "ross_es": "Fabricado el 11 nov (1 pza 10') con proyecci\u00f3n de 1\" para ventana W01. Foto 3 muestra cabezal ya puesto.",
+    "alvin_bend": "",
+    "field_verify": "Check if this 1\" drip is in your yard pile (spare if W01 head from Photo 3 is staying).",
+    "station_idx": 4,
+    "station_step": 2,
+    "station_mode": "fab3",
+    "randi_pdf": "cds_a7_0",
+    "aep_pdf": "randi_df030"
+  },
+  "ross_door_head": {
+    "group": "ross_addon",
+    "group_label": "Ross Nov 11 Audio Add-Ons (Check Pile!)",
+    "v_tag": "ross_audio",
+    "v_en": "CHECK PILE \u00b7 LOADED NOV 11",
+    "v_es": "REVISAR PILA \u00b7 CARGADO 11 NOV",
+    "qty_have": "1 pc x 10' (Not on #4823!)",
+    "keep_en": "KEEP 1 (ED02 South Doors!)",
+    "salvage_en": "0 pcs - Saves Alvin Head Order!",
+    "paint_en": "BLACK = Front 2-1/2\" leg + TOP 2-1/8\" projection shelf + outer 45 deg drip. WHITE = Back.",
+    "paint_es": "NEGRO = Frente 2-1/2\" + arriba 2-1/8\" + gotero. BLANCO = Respaldo.",
+    "ross_en": "Audio (9-11 AM [19:55-20:29], [29:57]): Sized from 3D CAD (ED02 door frame outset 2\" -> 2-1/8\" drip, Qty 1 x 10'). ALSO check for your 2x ROLLED 4'x10' Matte Black flat sheets loaded at [42:18]!",
+    "ross_es": "Fabricado el 11 nov (1 pza 10') con proyecci\u00f3n 2-1/8\" para puertas ED02. \u00a1Buscar tambi\u00e9n las 2 hojas lisas 4'x10'!",
+    "alvin_bend": "",
+    "field_verify": "Check yard pile for this 2-1/8\" drip BEFORE paying Alvin to bend an ED02 door head!",
+    "station_idx": 4,
+    "station_step": 2,
+    "station_mode": "fab2_ed02",
+    "randi_pdf": "cds_a7_0",
+    "aep_pdf": "cds_a6_1"
+  },
+  "ross_ltrim": {
+    "group": "ross_addon",
+    "group_label": "Ross Nov 11 Audio Add-Ons (Check Pile!)",
+    "v_tag": "ross_audio",
+    "v_en": "CHECK PILE FIRST \u00b7 7 PCS LOADED!",
+    "v_es": "REVISAR PILA \u00b7 \u00a17 PZAS CARGADAS!",
+    "qty_have": "7 pcs x 10' (Not on #4823!)",
+    "keep_en": "4 sides W01 + 3 sides ED02",
+    "salvage_en": "May replace Alvin FAB-2/FAB-3!",
+    "paint_en": "BLACK = OUTSIDE of 90 deg L (both 3-1/8\" front picture frame AND 4-7/8\" deep jamb return). WHITE = Inside.",
+    "paint_es": "NEGRO = AFUERA de la L (cara 3-1/8\" + retorno 4-7/8\"). BLANCO = Adentro.",
+    "ross_en": "GAME-CHANGER AUDIO (9-11 AM [22:49-28:06], [45:40]): Chris confirmed 'We got L's instead of J's' - Anton bent & loaded 7x 10' sticks (4-7/8\" x 3-1/8\" w/ 1/2\" CH) onto Chris's truck! Enrique never added them to #4823!",
+    "ross_es": "GRAN HALLAZGO AUDIO: Anton dobl\u00f3 y carg\u00f3 7 piezas de moldura L (4-7/8\" x 3-1/8\") para W01 y ED02. \u00a1Buscarlas antes de pedir a Alvin!",
+    "alvin_bend": "",
+    "field_verify": "Verify if all 7 sticks are in your pile! Raw 4-7/8\" back leg snips to exact wall depth while 3-1/8\" hemmed face wraps cut panel ends.",
+    "station_idx": 4,
+    "station_step": 1,
+    "station_mode": "ross_l",
+    "randi_pdf": "cds_a7_0",
+    "aep_pdf": "ds01_panel"
+  },
+  "fab1_doublej_corner": {
+    "group": "alvin_fab",
+    "group_label": "Alvin Monday 8'-0\" Brake Remakes (Not Yet Built)",
+    "v_tag": "alvin_8ft",
+    "v_en": "ALVIN 8'-0\" BRAKE \u00b7 NOT YET BUILT",
+    "v_es": "ALVIN DOBLADORA 8' \u00b7 POR FABRICAR",
+    "qty_have": "Order 2 pcs x 8'-0\" (96\")",
+    "keep_en": "SW & NW Corners (7'-9\" tall)",
+    "salvage_en": "Frees ALL 6 OC111 + 3 ZC219!",
+    "paint_en": "BLACK = OUTSIDE of both 2-1/2\" visible faces + INSIDE both 1-1/4\" J-pockets (ZERO white primer visible!).",
+    "paint_es": "NEGRO = AFUERA de ambas caras 2-1/2\" + ADENTRO de ambos bolsillos J (\u00a1cero blanco visible!).",
+    "ross_en": "Sized for Alvin's 8'-0\" brake ([28:54]) & shears 4 pcs/sheet from your 2x rolled 4'x10' Matte Black flat sheets (12.00\" exact stretch-out = ZERO waste!).",
+    "ross_es": "Dise\u00f1ado para la dobladora de 8'-0\" de Alvin (12.00\" desarrollo exacto = 4 piezas por hoja 4'x10' sin desperdicio).",
+    "alvin_bend": "B1: Fold both 180 deg closed hems (1-1/4\" pockets) -> B2: Bend both 3/4\" stops 90 deg UP -> B3: Bend both 1-1/2\" back nail flanges 90 deg OUT -> B4: Final 90 deg center apex fold.",
+    "field_verify": "Confirm w/ Elseo: 3/4\" pocket fits ripped flat pans at SW/NW corners (1-1/4\" lap). Wall height = 7'-9\" (93\") -> single 8'-0\" stick!",
+    "station_idx": 1,
+    "station_step": 3,
+    "station_mode": "slim",
+    "randi_pdf": "randi_corner",
+    "aep_pdf": "ds02_clip"
+  },
+  "fab2_ed02_door_jamb": {
+    "group": "alvin_fab",
+    "group_label": "Alvin Monday 8'-0\" Brake Remakes (Not Yet Built)",
+    "v_tag": "alvin_8ft",
+    "v_en": "ALVIN 8'-0\" BRAKE \u00b7 FIELD VERIFY [D/W]",
+    "v_es": "ALVIN 8' \u00b7 MEDIR [D/W] EN OBRA",
+    "qty_have": "Order 2 pcs x 8'-0\" (88\" door)",
+    "keep_en": "ED02 South French Door Jambs",
+    "salvage_en": "Check Ross 7x L-trims FIRST!",
+    "paint_en": "BLACK = Visible 2-1/4\" front face, inside J-pocket, Thermabuck reveal [D], and door-frame lip [W]. WHITE = Hidden back.",
+    "paint_es": "NEGRO = Frente 2-1/4\", bolsillo J, retorno [D] y labio [W]. BLANCO = Respaldo oculto.",
+    "ross_en": "Hidden-flange J-return upgrade over Ross's L-trim: screws to steel girts BEFORE South wall panels go on (0 exposed face screws!) and stops 1/4\" clear of outswing hinge barrels (Photo 1).",
+    "ross_es": "Mejora con pesta\u00f1a oculta atornillada al riel ANTES de las l\u00e1minas Sur, librando 1/4\" las bisagras exteriores (Foto 1).",
+    "alvin_bend": "B1: 180 deg J-pocket hem (1-1/4\") -> B2: 3/8\" C.H. on door lip -> B3: 3/4\" pocket stop 90 deg -> B4: 1-1/2\" nail flange 90 deg -> B5: Inward reveal [D] 90 deg -> B6: Hinge-clear lip [W] 90 deg.",
+    "field_verify": "ELSEO TAPE-CHECK BEFORE BENDING (Photo 1): Measure [D] = girt outer face back to black door frame + [W] = max lip stopping >= 1/4\" shy of exterior outswing hinge barrels!",
+    "station_idx": 4,
+    "station_step": 1,
+    "station_mode": "fab2_ed02",
+    "randi_pdf": "cds_a7_0",
+    "aep_pdf": "cds_a6_1"
+  },
+  "fab3_w01_window_jamb": {
+    "group": "alvin_fab",
+    "group_label": "Alvin Monday 8'-0\" Brake Remakes (Not Yet Built)",
+    "v_tag": "alvin_8ft",
+    "v_en": "ALVIN 8'-0\" BRAKE \u00b7 FIELD VERIFY [D]",
+    "v_es": "ALVIN 8' \u00b7 MEDIR [D] EN OBRA",
+    "qty_have": "2 pcs x 8'-0\" + 1x 5'-0\" Head L",
+    "keep_en": "W01 West Window (84-3/4\" tall)",
+    "salvage_en": "Check Ross 7x L-trims FIRST!",
+    "paint_en": "BLACK = Visible 2-1/4\" face, inside J-pocket, deep Thermabuck/foam reveal [D], and strict 3/8\" Luxeview frame lap.",
+    "paint_es": "NEGRO = Frente 2-1/4\", bolsillo J, retorno profundo [D] y pesta\u00f1a m\u00e1x. 3/8\" al marco Luxeview.",
+    "ross_en": "Wraps Thermabuck + green tape + trimmed spray foam cleanly to Luxeview frame while keeping roll-up screen track 100% clear (CDs A7.0 Det. 3 & Photos 2-3). Spare L4 AT004 can make Head L-Closure!",
+    "ross_es": "Cubre Thermabuck, cinta verde y espuma recortada sin estorbar el riel del mosquitero Luxeview (Plano A7.0).",
+    "alvin_bend": "Same B1..B6 bend sequence as FAB-2 with deeper reveal leg [D ~3-1/2\" to 4-1/4\"] and strict 3/8\" max lap + 3/8\" C.H.",
+    "field_verify": "ELSEO TAPE-CHECK BEFORE BENDING (Photos 2-3): Trim bulging white foam flush FIRST, measure [D] from steel girt face to recessed Luxeview frame, confirm 3/8\" lap clears screen track!",
+    "station_idx": 4,
+    "station_step": 1,
+    "station_mode": "fab3",
+    "randi_pdf": "cds_a7_0",
+    "aep_pdf": "ds01_panel"
+  },
+  "fab4_e41_eave_drip": {
+    "group": "alvin_fab",
+    "group_label": "Alvin Monday 8'-0\" Brake Remakes (Not Yet Built)",
+    "v_tag": "alvin_8ft",
+    "v_en": "ALVIN 8'-0\" BRAKE \u00b7 EXACT 54.7\u00b0 SPEC",
+    "v_es": "ALVIN 8' \u00b7 \u00c1NGULO EXACTO 54.7\u00b0",
+    "qty_have": "Order 4 pcs x 8'-0\" (32 LF)",
+    "keep_en": "Both 12'-4\" N & S Roof Eaves",
+    "salvage_en": "Replaces missing kneecaps!",
+    "paint_en": "BLACK = TOP 4-3/8\" roof flange + outer 1-1/2\" hook lip + OUTER 4-7/8\" plumb fascia + outer 3/4\" drip.",
+    "paint_es": "NEGRO = Arriba 4-3/8\" + labio gancho 1-1/2\" + fascia 4-7/8\" + gotero 3/4\". BLANCO = Adentro.",
+    "ross_en": "4 pcs x 8'-0\" fits Alvin's 8' brake (13.50\" stretch-out = 3 pcs per 48\" sheet; one 3\" caulked lap per 12'-4\" eave). Hooks onto 3 KEPT Line 7 TC209 cleats below & receives DS-05 roof panel hem above!",
+    "ross_es": "4 piezas de 8'-0\" caben en dobladora de Alvin (1 traslape sellado de 3\" por alero). Engancha abajo en 3 cleats TC209 y arriba recibe doblez DS-05.",
+    "alvin_bend": "B1: Bottom 1/2\" Open Hem (leave 1/8\" open for TC209!) -> B2: 3/4\" drip kick 135 deg -> B3: 180 deg flat double-back on 1-1/2\" roof hook lip -> B4: Main eave bend to EXACT 54.7 deg acute (8.5/12 pitch!).",
+    "field_verify": "Exact ASC p.12 angle verified (8/12=56 deg, 9/12=53 deg -> 8.5/12=54.69 deg). Verify 4-7/8\" plumb fascia drop clears B-deck + 2\" roof insul + top of wall ribs cleanly.",
+    "station_idx": 6,
+    "station_step": 2,
+    "station_mode": "flush",
+    "randi_pdf": "asc_e41",
+    "aep_pdf": "ds05_hem"
+  }
+};
     const PARTS_3D_BY_ID = Object.fromEntries(PARTS_3D.map(p => [p.id, p]));
+    const PARTS_IDX_BY_ID = Object.fromEntries(PARTS_3D.map((p, i) => [p.id, i]));
 
     const MAT = {
       CONCRETE: [118, 128, 142],
       INSUL:    [154, 144, 108],
+      BUCK:     [196, 176, 136],
+      TAPE:     [132, 204, 22],
+      TRACK:    [56, 189, 248],
+      HINGE:    [234, 179, 8],
       ROOFINS:  [164, 150, 110],
       DECK:     [134, 144, 158],
       GIRT:     [188, 200, 214],
@@ -3146,61 +3790,80 @@
       concrete_wall: '6" Concrete + 2" Rockwool Wall',
       hitch_girt: 'Longboard HITCH + Horizontal/Sloped Metal Girts',
       aep_panel: 'AEP 18" Design Span hp Panel (24ga Matte Black)',
+      aep_panel_18: 'AEP 18" Design Span hp Panel (24ga Matte Black)',
       aep_clip: 'AEP 18ga Concealed Clip (DS-02) + 2x ZAC Screws',
       bearing_plate: 'DS-02 Bearing Plate + #14 x 3-3/4"+ Roof Screw',
-      slim_back: 'Alt A: Slim 2"x2" Hidden Back Nail Flange (NOT ON SITE - Custom Order)',
-      slim_corner: 'Alt A: Slim 2"x2" Zero-Rivet Outer Corner (NOT ON SITE - Custom 2 pcs)',
+      slim_back: 'Alvin FAB-1: Hidden 1-1/2" Back Nail Flanges (8\' Brake)',
+      slim_corner: 'Alvin FAB-1: 1-Piece Double-J Corner (2-1/2"x2-1/2" · 8\' Brake)',
+      fab1_doublej_corner: 'Alvin FAB-1: 1-Piece Double-J Corner (2-1/2"x2-1/2" · 8\' Brake)',
+      fab2_ed02_door_jamb: 'Alvin FAB-2: ED02 South Door Jamb (Clears Outswing Hinges · 8\')',
+      fab3_w01_window_jamb: 'Alvin FAB-3: W01 West Window Deep Jamb + Head L (8\')',
+      fab4_e41_eave_drip: 'Alvin FAB-4: E41 Flush Roof Eave Drip (54.7° + 1-1/2" Lip · 8\')',
+      ross_stepped_cleat: 'Ross Nov 11 Audio: 1-7/8" x 5/8" Stepped Wall Cleat',
+      ross_window_head: 'Ross Nov 11 Audio: W01 Window Head Flashing (1" Proj)',
+      ross_door_head: 'Ross Nov 11 Audio: ED02 South Door Head Flashing (2-1/8" Proj)',
+      ross_ltrim: 'Ross Nov 11 Audio: 7x Picture-Frame L-Trim (4-7/8" x 3-1/8")',
       origami_corner: 'Alt B: Shop-Bent 90° Folded Corner Panel (Needs 10\' Brake)',
       butyl_tape: '3/16" x 7/8" Continuous Butyl Mastic Tape',
       line3_zc219: 'NW Metal Inv #4823 Line 3 · ZC219 Zee Closure',
-      line5_oc111: 'NW Metal Inv #4823 Line 5 · OC111 (4"x4" Cap)',
+      line5_oc111: 'NW Metal Inv #4823 Line 5 · OC111 (4"x4" · 100% Salvage!)',
       vent_strip: '3" Perforated Rainscreen Bug/Vent Closure (CDs A6.0)',
-      line2_df030: 'NW Metal Inv #4823 Line 2 · DF030 Base/Head Drip',
-      w01_frame: 'Shed Window (W01 - West Wall, 4\'x7\' Luxeview)',
-      w01_jamb_miss: 'MISSING: Deep Black Alum Jamb Return (Order 4 pcs)',
+      line2_df030: 'NW Metal Inv #4823 Line 2 · DF030 Wall Base/Head Drip',
+      w01_frame: 'Installed Opening Frame (ED02 French Doors / W01 Luxeview)',
+      w01_jamb_miss: 'Alvin FAB-3 / Ross L-Trim Window & Door Jamb Return',
       line7_tc209: 'NW Metal Inv #4823 Line 7 · TC209 Concealed Cleat',
       line8_pr138: 'NW Metal Inv #4823 Line 8 · PR138 (1-3/4" Receiver)',
-      line4_at004: 'NW Metal Inv #4823 Line 4 · AT004 (1-3/4" Angle)',
+      line4_at004: 'NW Metal Inv #4823 Line 4 · AT004 (1-3/4" Angle · BLACK Inside)',
       line6_rt175: 'NW Metal Inv #4823 Line 6 · RT175 (4" Gable Trim)',
-      eave_e41: 'ORDER: E41 (8.5/12 = 54.7°) Flush Eave Drip (3 pcs)',
+      eave_e41: 'Alvin FAB-4: E41 (8.5/12 = 54.7° + 1-1/2" Lip · 4 pcs x 8\')',
       eave_hem: 'AEP DS-05 Field-Hemmed (1-1/8") Roof Eave Hook',
-      line1_rh162: 'NW Metal Inv #4823 Line 1 · RH162 (109.38° Ridge)',
+      line1_rh162: 'NW Metal Inv #4823 Line 1 · RH162 (109.4° Ridge Cap)',
       kneecap: 'BLOCKED: Waterfall Kneecap (Never Shipped!)'
     };
 
     const PART_SPECS = {
       concrete_wall: { line: 'Existing Wall', st: 'ok', dims: '6" Concrete + Henry STPE WRB + 2" Rockwool Comfortboard 80', how_en: 'Existing substrate. Keep metal trims/fasteners isolated from wet concrete (TB #17).', how_es: 'Muro existente de concreto 6" + barrera WRB + 2" Rockwool.', pdf: 'cds_a6_0' },
-      hitch_girt: { line: 'Existing Framing', st: 'ok', dims: '1" HITCH clips + 3/4" horizontal Longboard metal girts @ Z = 3.5", 25.5", 47.5", 69.5", 91.5"', how_en: 'All wall clips, base drip, and ZC219 corner closures screw directly into these steel girts with #10-16 x 1" ZAC pancake screws.', how_es: 'Todos los clips, DF030 y ZC219 se atornillan directo a estos rieles metálicos con tornillo pancake ZAC #10-16 x 1".', pdf: 'cds_a6_0' },
-      aep_panel: { line: 'AEP Site Delivery', st: 'ok', dims: '18" net coverage Design Span hp 24ga Matte Black (1-3/4" standing seam rib)', how_en: 'Pin TOP girt ONLY on vertical walls (2x ZAC pancake screws). Attach body solely via DS-02 concealed clips on the male rib, then snap next female leg bottom-to-top.', how_es: 'Fijar SOLO riel superior en muros verticales. Sujetar el cuerpo únicamente con clips ocultos DS-02 en la ceja macho y trabar siguiente lámina de abajo hacia arriba.', pdf: 'ds02_clip' },
-      aep_clip: { line: 'AEP Site Delivery', st: 'ok', dims: 'DS-02 18ga G-90 stamped concealed clip (5 clips/seam on walls)', how_en: 'Hook tightly onto male standing seam rib at EVERY horizontal girt row and drive 2x #10-16 x 1" ZAC pancake screws (NEVER hex heads, NEVER stainless).', how_es: 'Enganchar firme en la ceja macho en cada riel horizontal con 2 tornillos pancake ZAC #10-16 x 1" por clip (NUNCA cabeza hexagonal ni acero inox).', pdf: 'ds02_clip' },
-      butyl_tape: { line: 'Sealant / Tape', st: 'ok', dims: '3/16" x 7/8" continuous butyl mastic tape (~32 LF for SW + NW corners)', how_en: 'Press flat on panel pans at +1/4" to +1-1/8" back from corner BEFORE screwing ZC219 down so screws compress butyl waterproof.', how_es: 'Pegar cinta continua de butilo sobre la lámina (+1/4" a +1-1/8" desde esquina) ANTES de atornillar ZC219.', pdf: 'randi_corner' },
-      line3_zc219: { line: 'Inv #4823 Line 3 (6 pcs / 60 LF ON SITE)', st: 'tight', dims: '1-1/2" inner flange x 1-5/8" web x 1-1/2" outer leg (24ga Black, 180° reversible)', how_en: 'RANDI p. 3 & DS-13 VERIFIED: Inner screwed flange sits NEAR corner (or UPSLOPE on ridge) over butyl tape; outer riveted flange points AWAY from corner (or DOWNSLOPE on ridge) directly under OC111/RH162 outer edges!', how_es: 'VERIFICADO RANDI p. 3 y DS-13: Base atornillada va CERCA de esquina (o ARRIBA en cumbrera); pestaña remachada apunta HACIA AFUERA (o ABAJO en cumbrera).', pdf: 'randi_corner' },
-      line5_oc111: { line: 'Inv #4823 Line 5 (6 pcs / 60 LF · SALVAGE if using Alvin FAB-1!)', st: 'ok', dims: '1/2" CH x 4" x 4" x 1/2" CH Matte Black Outside Corner', how_en: 'Slides over BOTH outward-pointing ZC219 outer legs and rivets @ 12" O.C. near hemmed edge (3-5/8" from apex per Randi p. 3). If switching to Alvin FAB-1 Double-J corner, all 6 pcs become salvage stock!', how_es: 'Monta sobre ambas pestañas exteriores de ZC219 y se remacha cerca del borde cada 12" (Randi p. 3). Con Alvin FAB-1, las 6 pzas quedan libres.', pdf: 'randi_corner' },
-      slim_back: { line: 'Alvin FAB-1 (Order 2x 8\'-0" · 12" stretch-out)', st: 'miss', dims: 'Hidden 1-1/2" back nail flanges + 3/4" pocket stops (Alvin 8\' brake)', how_en: 'Screws directly to all 5 horizontal girts BEFORE hanging corner panels. Zero exposed rivets, zero ZC219!', how_es: 'Se atornilla oculto a los 5 rieles ANTES de colgar láminas. Cero remaches, cero ZC219.', pdf: 'randi_corner' },
-      slim_corner: { line: 'Alvin FAB-1 (Order 2x 8\'-0" · 12" stretch-out)', st: 'miss', dims: '2-1/2" x 2-1/2" 1-Piece Double-J Corner (1-1/4" pockets, 4 pcs/sheet)', how_en: 'Elseo\'s preferred 1-piece Double-J remake sized for Alvin\'s 8\'-0" brake (7\'-9" wall). Frees all 6x L5 OC111 + 3x L3 ZC219 as salvage!', how_es: 'Esquinero limpio de 1 pieza diseñado para dobladora de 8\' de Alvin. Libera 6x OC111 y 3x ZC219.', pdf: 'randi_corner' },
+      hitch_girt: { line: 'Existing Framing', st: 'ok', dims: '1" HITCH clips + 3/4" horizontal Longboard metal girts @ Z = 3.5", 25.5", 47.5", 69.5", 91.5"', how_en: 'All wall clips, FAB-1/2/3 hidden flanges, and base trims screw directly into these steel girts with #10-16 x 1" ZAC pancake screws.', how_es: 'Todos los clips y pestañas ocultas se atornillan directo a estos rieles metálicos con tornillo pancake ZAC #10-16 x 1".', pdf: 'cds_a6_0' },
+      aep_panel: { partId: 'aep_panel_18', line: 'AEP Site Delivery', st: 'ok', dims: '18" net coverage Design Span hp 24ga Matte Black (1-3/4" standing seam rib)', how_en: 'Pin TOP girt ONLY on vertical walls (2x ZAC pancake screws). Attach body solely via DS-02 concealed clips on the male rib, then snap next female leg bottom-to-top.', how_es: 'Fijar SOLO riel superior en muros verticales. Sujetar el cuerpo únicamente con clips ocultos DS-02 en la ceja macho.', pdf: 'ds02_clip' },
+      aep_panel_18: { partId: 'aep_panel_18', line: 'AEP Site Delivery', st: 'ok', dims: '18" net coverage Design Span hp 24ga Matte Black (1-3/4" standing seam rib)', how_en: 'Exact DS-01 interlock: 1-11/16" male rib + DS-02 clip + 1-3/4" female leg.', how_es: 'Traslape exacto DS-01: macho 1-11/16" + clip DS-02 + hembra 1-3/4".', pdf: 'ds01_panel' },
+      aep_clip: { line: 'AEP Site Delivery', st: 'ok', dims: 'DS-02 18ga G-90 stamped concealed clip (5 clips/seam on walls)', how_en: 'Hook tightly onto male standing seam rib at EVERY horizontal girt row and drive 2x #10-16 x 1" ZAC pancake screws (NEVER hex heads, NEVER stainless).', how_es: 'Enganchar firme en la ceja macho en cada riel horizontal con 2 tornillos pancake ZAC #10-16 x 1" por clip.', pdf: 'ds02_clip' },
+      butyl_tape: { line: 'Sealant / Tape', st: 'ok', dims: '3/16" x 7/8" continuous butyl mastic tape', how_en: 'Press flat under ZC219 (DS-13 ridge) and atop AT004 (DS-10 gable) before fastening.', how_es: 'Pegar cinta continua de butilo bajo ZC219 (cumbrera) y sobre AT004 (hastial).', pdf: 'ds13_ridge' },
+      line3_zc219: { partId: 'line3_zc219', line: 'Inv #4823 Line 3 (6 pcs · KEEP 3 Ridge, 3 FREE TO CHOP!)', st: 'ok', dims: '1-1/2" x 1-5/8" x 1-1/2" (24ga Black, 0 hems, 180° reversible)', how_en: 'DS-13 & RANDI p.3 VERIFIED: Bottom screwed flange sits UPSLOPE (ridge) or NEAR corner; top riveted flange points DOWNSLOPE (under RH162) or AWAY from corner! Alvin FAB-1 frees 3 full 10\' sticks!', how_es: 'VERIFICADO DS-13: Base atornillada va ARRIBA (cumbrera); pestaña remachada va ABAJO bajo RH162. ¡Alvin FAB-1 libera 3 piezas!', pdf: 'randi_zc219' },
+      line5_oc111: { partId: 'line5_oc111', line: 'Inv #4823 Line 5 (ALL 6 PCS = 100% SALVAGE STOCK!)', st: 'miss', dims: '1/2" CH x 4" x 4" x 1/2" CH Matte Black (9" wide, NO 135° kick)', how_en: 'Replaced by Alvin FAB-1 1-piece Double-J corner. All 6 sticks ($300) are free to chop w/ snips/shears! Keep separated from Line 6 RT175 (which has a 3/4"@135° kickout).', how_es: 'Reemplazado por Alvin FAB-1. Las 6 piezas ($300) son 100% material libre. ¡No confundir con RT175!', pdf: 'randi_oc111' },
+      slim_back: { partId: 'fab1_doublej_corner', line: 'Alvin FAB-1 (Order 2x 8\'-0" · 12.00" stretch-out)', st: 'miss', dims: 'Hidden 1-1/2" back nail flanges + 3/4" pocket stops (Alvin 8\' brake)', how_en: 'Screws directly to all 5 horizontal girts BEFORE hanging corner panels. Zero exposed rivets, zero ZC219!', how_es: 'Se atornilla oculto a los 5 rieles ANTES de colgar láminas. Cero remaches, cero ZC219.', pdf: 'randi_corner' },
+      slim_corner: { partId: 'fab1_doublej_corner', line: 'Alvin FAB-1 (Order 2x 8\'-0" · 12.00" stretch-out)', st: 'miss', dims: '2-1/2" x 2-1/2" 1-Piece Double-J Corner (4 pcs per 48" flat sheet!)', how_en: 'Elseo\'s active 1-piece Double-J remake sized for Alvin\'s 8\'-0" brake (7\'-9" wall). Frees ALL 6x L5 OC111 + 3x L3 ZC219 as salvage!', how_es: 'Esquinero limpio de 1 pieza diseñado para dobladora de 8\' de Alvin. Libera 6x OC111 y 3x ZC219.', pdf: 'randi_corner' },
+      fab1_doublej_corner: { partId: 'fab1_doublej_corner', line: 'Alvin FAB-1 (Order 2x 8\'-0" · 12.00" stretch-out)', st: 'miss', dims: '2-1/2" x 2-1/2" 1-Piece Double-J Corner (4 pcs per 48" sheet)', how_en: 'BLACK = outside faces + inside pockets. Zero exposed rivets, zero ZC219.', how_es: 'NEGRO = afuera + adentro de bolsillos. Cero remaches, cero ZC219.', pdf: 'randi_corner' },
+      fab2_ed02_door_jamb: { partId: 'fab2_ed02_door_jamb', line: 'Alvin FAB-2 (Order 2x 8\'-0" · Verify [D] & [W]!)', st: 'miss', dims: 'Hidden-flange J-return wrapping Thermabuck, stopping 1/4" shy of outswing hinges', how_en: 'Check Ross\'s 7x L-trims in pile FIRST! If ordering Alvin FAB-2: tape-measure [D] girt-to-door-frame & [W] hinge-clear lip on Photo 1 before bending.', how_es: 'Revisar primero las 7 molduras L de Ross. Para FAB-2, medir [D] y [W] en obra librando bisagras exteriores 1/4".', pdf: 'cds_a7_0' },
+      fab3_w01_window_jamb: { partId: 'fab3_w01_window_jamb', line: 'Alvin FAB-3 (Order 2x 8\'-0" + 1x 5\' Head L · Verify [D]!)', st: 'miss', dims: 'Deep Thermabuck + foam wrap J-return lapping 3/8" max onto Luxeview', how_en: 'Trim bulging white foam flush FIRST (Photos 2-3), measure [D] girt-to-Luxeview, keep 3/8" lap clear of cyan screen track! Spare L4 AT004 works for Head L.', how_es: 'Recortar espuma al ras, medir [D] al marco Luxeview y mantener máx. 3/8" libre del mosquitero.', pdf: 'cds_a7_0' },
+      fab4_e41_eave_drip: { partId: 'fab4_e41_eave_drip', line: 'Alvin FAB-4 (Order 4x 8\'-0" · Exact 54.7°)', st: 'miss', dims: 'ASC p.12 E41: 4-3/8" roof x 1-1/2" hook lip x 4-7/8" fascia x 3/4"@135° x 1/2" OH', how_en: 'Fits Alvin\'s 8\'-0" brake (1 caulked 3" lap per 12\'-4" eave). Hooks 3 KEPT L7 TC209 cleats below & receives DS-05 roof panel hem above!', how_es: '4 piezas de 8\'-0" para dobladora de Alvin (1 traslape 3" por alero). Engancha en TC209 abajo y recibe doblez DS-05 arriba.', pdf: 'asc_e41' },
+      ross_stepped_cleat: { partId: 'ross_stepped_cleat', line: 'Ross Nov 11 Audio (Check Cleat Bundle!)', st: 'tight', dims: '1-1/4" wall x 1-7/8" step x 5/8"@135° kick (Black outside)', how_en: 'Dictated by Ross at 9-11 AM [06:46-10:25]: cut into 17-1/2" segments between 18" West gable ribs to block insects & hook RT175 invisibly!', how_es: 'Dictado por Ross el 11 nov: cortar en tramos de 17-1/2" entre costillas de 18" del muro Oeste.', pdf: 'ds10_gable' },
+      ross_window_head: { partId: 'ross_window_head', line: 'Ross Nov 11 Audio Add-On A (Check Pile!)', st: 'tight', dims: '2-1/2" back x 1" proj x 1/2"@45° x 3/8" OH (1 pc x 10\')', how_en: 'Loaded Nov 11 [15:33] for W01 head (Photo 3 shows a head flashing already installed -> likely spare!).', how_es: 'Cargado el 11 nov para cabezal W01 (Foto 3 muestra cabezal ya puesto).', pdf: 'cds_a7_0' },
+      ross_door_head: { partId: 'ross_door_head', line: 'Ross Nov 11 Audio Add-On B (Check Pile!)', st: 'tight', dims: '2-1/2" back x 2-1/8" proj x 1/2"@45° x 3/8" OH (1 pc x 10\')', how_en: 'Loaded Nov 11 [19:55-20:29] specifically for ED02 South French Door head (2" concrete outset -> 2-1/8" drip). Check pile before ordering from Alvin!', how_es: 'Cargado el 11 nov específicamente para cabezal Puertas Sur ED02 (2-1/8"). ¡Buscar en la pila!', pdf: 'cds_a6_1' },
+      ross_ltrim: { partId: 'ross_ltrim', line: 'Ross Nov 11 Audio Add-On C (7 pcs Loaded!)', st: 'tight', dims: '4-7/8" return x 3-1/8" face x 1/2" CH (7 pcs x 10\')', how_en: 'Loaded Nov 11 [22:49-28:06], [45:40] ("We got L\'s instead of J\'s"). Snip raw 4-7/8" back leg to wall depth; 3-1/8" hemmed face wraps cut panel ends cleanly!', how_es: '7 piezas cargadas el 11 nov para W01 y ED02. Recortar pata de 4-7/8" en obra; cara de 3-1/8" tapa los cortes.', pdf: 'cds_a7_0' },
       origami_corner: { line: 'NOT ON SITE (10\' Shop Brake)', st: 'miss', dims: 'Shop-bent 90° standing seam corner panel', how_en: 'Requires a 10-ft sheet metal brake; not field-bendable in 24ga steel without oil-canning.', how_es: 'Requiere dobladora de taller de 10 pies; no se puede doblar a mano en obra.', pdf: 'randi_corner' },
-      line2_df030: { line: 'Inv #4823 Line 2 (6 pcs ON SITE)', st: 'ok', dims: '4" back x 1-3/4" shelf x 1/2"@45° drip x 3/8" OH', how_en: 'Screw laser-level to bottom girt @ 12" O.C. (save 2 pcs for W01 & ED02 heads). Keep panels 1/4" above shelf.', how_es: 'Atornillar a nivel láser en riel inferior cada 12" (guardar 2 pzas para cabezales W01 y ED02).', pdf: 'df030_base' },
+      line2_df030: { partId: 'line2_df030', line: 'Inv #4823 Line 2 (AUDIO ALERT: Skipped 2x - Check Pile!)', st: 'tight', dims: '4" back x 1-3/4" shelf x 1/2"@45° drip x 3/8" OH', how_en: 'Verify if 6 invoiced pcs ($216) were physically delivered (Chris skipped twice at 8-09 AM [24:38], [54:19]). 90° vertical wall base/heads ONLY - NOT roof side eaves!', how_es: 'Verificar si están en la pila o falta crédito (omitido 2x en audio). SOLO base/cabezal 90°, NO alero de techo.', pdf: 'randi_df030' },
       vent_strip: { line: 'Site Stock (CDs A6.0)', st: 'tight', dims: '3" perforated rainscreen bug/vent closure + Delta mesh', how_en: 'Installs FIRST under the 2" Rockwool + 1" girt cavity before DF030 so water drains and insects stay out.', how_es: 'Se instala PRIMERO bajo la cavidad de 3" antes de DF030 para ventilación y malla anti-insectos.', pdf: 'cds_a6_0' },
-      line4_at004: { line: 'Inv #4823 Line 4 (6 pcs ON SITE)', st: 'ok', dims: '1-1/2" x 1-3/4" x 1/2" CH (painted INSIDE only)', how_en: 'Gable lock angle for DS-10 roof rake (concealed under RT175). Do NOT use as outside wall corner (paint is inside only).', how_es: 'Ángulo interior para hastial DS-10 bajo RT175. NO usar en esquina exterior (pintado solo por dentro).', pdf: 'ds10_gable' },
-      line6_rt175: { line: 'Inv #4823 Line 6 (6 pcs ON SITE)', st: 'ok', dims: '4" roof x 4" fascia x 3/4"@45° x 1/2" OH', how_en: 'Hooks bottom hem onto TC209 cleat and rivets into AT004 along West gable roof rake.', how_es: 'Engancha abajo en cleat TC209 y se remacha en AT004 en el hastial Oeste.', pdf: 'ds10_gable' },
-      line7_tc209: { line: 'Inv #4823 Line 7 (6 pcs ON SITE)', st: 'ok', dims: '1-1/2" x 5/8"@45° continuous concealed cleat', how_en: '2 pcs for West gable + 4 spare pcs cover BOTH N & S flush eaves!', how_es: '2 pzas en hastial Oeste + 4 pzas sobrantes cubren ambos aleros N y S.', pdf: 'ds10_gable' },
-      line8_pr138: { line: 'Inv #4823 Line 8 (6 pcs ON SITE)', st: 'ok', dims: '3/4" x 1-1/8" x 1-3/4" x 4" gable panel receiver', how_en: 'Fasten to roof deck with long #14 screws along West gable per DS-10; panel turns up 1-1/2" inside pocket.', how_es: 'Fijar al deck con tornillo largo #14 en hastial Oeste según DS-10.', pdf: 'ds10_gable' },
-      line1_rh162: { line: 'Inv #4823 Line 1 (2 pcs ON SITE)', st: 'ok', dims: '1/2" OH x 6" x 6" x 1/2" OH (109.38° ridge cap)', how_en: 'Laps 6" at center over 12\'-4" ridge and rivets @ 12" O.C. into ZC219 closures per DS-13.', how_es: 'Traslapa 6" al centro de la cumbrera y se remacha cada 12" a ZC219 según DS-13.', pdf: 'ds13_ridge' },
-      eave_e41: { line: 'FAST-TRACK ORDER #1 (0 pcs)', st: 'miss', dims: '8.5/12 (54.7°) Flush Eave Drip (Order 3 pcs x 10\')', how_en: 'Hooks onto spare TC209 cleat at N & S eaves for Plan A clean flush eave (eliminates missing kneecaps).', how_es: 'Engancha en cleat TC209 en aleros N y S para Plan A Alero Limpio (sin rodilleras).', pdf: 'asc_eave' },
-      eave_hem: { line: 'Roof Panel Field Hem (DS-05)', st: 'ok', dims: '1-1/8" field hem hooked over E41 eave drip', how_en: 'Notch ribs back 1-1/8" and fold pan 180° under E41 drip edge per DS-05.', how_es: 'Recortar costillas 1-1/8" y doblar 180° para enganchar en botaguas E41 (DS-05).', pdf: 'ds05_hem' },
+      line4_at004: { partId: 'line4_at004', line: 'Inv #4823 Line 4 (6 pcs · KEEP 2-4, 2-4 FREE)', st: 'ok', dims: '1-1/2" x 1-3/4" x 1/2" CH (BLACK INSIDE ONLY!)', how_en: 'Gable lock angle for DS-10 roof rake (concealed under RT175). Ross fixed Randi\'s AT005 2" typo! Do NOT use as outside wall corner (paint is inside only).', how_es: 'Ángulo interior DS-10 bajo RT175 (NEGRO por dentro). NO usar en esquina exterior.', pdf: 'randi_at005' },
+      line6_rt175: { partId: 'line6_rt175', line: 'Inv #4823 Line 6 (6 #4823 vs 4 Audio · Count Bundle!)', st: 'tight', dims: '4" roof x 4" fascia x 3/4"@135° x 1/2" OH (9-3/4" wide)', how_en: 'Hooks bottom hem onto cleat (TC209 or Ross stepped cleat) and rivets into AT004. Ross confirmed Qty 4 covers West Gable (2) + East 4" Overhang (2)!', how_es: 'Engancha abajo en cleat y se remacha en AT004. Cubre Hastial Oeste (2) + Vuelo Este (2).', pdf: 'randi_rt175' },
+      line7_tc209: { partId: 'line7_tc209', line: 'Inv #4823 Line 7 (Measure Flat vs Ross Stepped!)', st: 'tight', dims: '1-1/2" x 5/8"@135° continuous concealed cleat', how_en: '2 pcs for West gable + 3 KEPT pcs hook Alvin FAB-4 E41 on BOTH N & S flush eaves with zero fascia screws!', how_es: '2 pzas en hastial Oeste + 3 pzas enganchan Alvin FAB-4 E41 en ambos aleros N y S.', pdf: 'randi_tc209' },
+      line8_pr138: { partId: 'line8_pr138', line: 'Inv #4823 Line 8 (6 pcs · KEEP 4, 2 FREE)', st: 'ok', dims: '3/4" x 1-1/8" x 1-3/4" x 4" + 1/2" OH gable panel receiver', how_en: 'Ross fixed Randi\'s PR135 1" typo! Fasten to roof deck with long #14 screws along West/East gable per DS-10; roof panel bends UP 1-1/2" inside pocket.', how_es: 'Ross corrigió el error PR135. Fijar al deck con tornillo largo #14 en hastial según DS-10.', pdf: 'randi_pr135' },
+      line1_rh162: { partId: 'line1_rh162', line: 'Inv #4823 Line 1 (KEEP ALL 2 · 0 SPARES!)', st: 'ok', dims: '1/2" OH x 6" x 6" x 1/2" OH (109.4° ridge cap · 13" wide)', how_en: 'Laps 6" at center over 12\'-4" ridge and rivets @ 12" O.C. into ZC219 closures per DS-13. Do NOT cut for salvage!', how_es: 'Traslapa 6" al centro de la cumbrera y se remacha cada 12" a ZC219 según DS-13. ¡NO cortar!', pdf: 'randi_rh162' },
+      eave_e41: { partId: 'fab4_e41_eave_drip', line: 'Alvin FAB-4 (Order 4x 8\'-0" · Exact 54.7°)', st: 'miss', dims: '8.5/12 (54.7°) Flush Eave Drip + 1-1/2" Hook Lip (ASC p. 12)', how_en: 'Hooks onto 3 KEPT L7 TC209 cleats at N & S eaves for Plan A clean flush eave (eliminates missing kneecaps; 1 caulked 3" lap per 12\'-4" eave).', how_es: 'Engancha en cleat TC209 en aleros N y S para Plan A Alero Limpio (4 piezas x 8\'-0" en dobladora de Alvin).', pdf: 'asc_e41' },
+      eave_hem: { partId: 'aep_panel_18', line: 'Roof Panel Field Hem (DS-05)', st: 'ok', dims: '1-1/8" field hem hooked over E41 1-1/2" hook lip', how_en: 'Notch ribs back 1-1/8" and fold pan 180° under E41 drip edge per DS-05 leaving 1/8" thermal gap.', how_es: 'Recortar costillas 1-1/8" y doblar 180° para enganchar en botaguas E41 (DS-05).', pdf: 'ds05_hem' },
       bearing_plate: { line: 'Roof Hardware (VERIFY SITE)', st: 'tight', dims: 'DS-02 Bearing Plate + #14 x 3-3/4"+ Dekfast screws', how_en: 'Required under every roof DS-02 clip over rigid Rockwool/Securock so screws anchor into 20ga B-deck.', how_es: 'Obligatoria bajo cada clip de techo sobre aislante rígido para fijar al deck cal. 20.', pdf: 'ds02_clip' },
-      w01_frame: { line: 'Installed Window / Door', st: 'ok', dims: 'W01 (4\'x7\' West) / ED02 (6\' South) recessed 3" inside cladding', how_en: 'Panels stop flush at opening edge per CDs A7.0.', how_es: 'Las láminas llegan al ras del vano según Plano A7.0.', pdf: 'cds_a7_0' },
-      w01_jamb_miss: { line: 'FAST-TRACK ORDER #2 (0 pcs)', st: 'miss', dims: '4-1/2" to 5" deep matte black jamb return (Order 4 pcs)', how_en: 'Closes the 3" deep rainscreen reveal around W01 & ED02 jambs.', how_es: 'Cierra el retorno profundo de 3" en jambas de W01 y ED02.', pdf: 'cds_a7_0' },
+      w01_frame: { line: 'Installed Window / Door', st: 'ok', dims: 'ED02 South French Doors (6\'x7\'-4") & W01 West Luxeview Window (4\'x7\')', how_en: 'Wrapped by Thermabuck + green flashing tape inside 3" rainscreen cavity; panels stop flush at opening edge.', how_es: 'Rodeados de Thermabuck y cinta verde; las láminas llegan al ras del vano.', pdf: 'cds_a7_0' },
+      w01_jamb_miss: { partId: 'fab3_w01_window_jamb', line: 'Alvin FAB-3 / Ross 7x L-Trims', st: 'miss', dims: 'Check Ross 7x L-trims (4-7/8"x3-1/8") FIRST, or order Alvin FAB-2/FAB-3 (8\')', how_en: 'Closes the deep Thermabuck/rainscreen reveal around ED02 South Doors & W01 West Window.', how_es: 'Cierra el retorno profundo en jambas de ED02 y W01.', pdf: 'cds_a7_0' },
       kneecap: { line: 'BLOCKED (Never Shipped)', st: 'miss', dims: 'DSPKNEE Waterfall Rib Covers (~18 needed, 0 on site)', how_en: 'Never arrived from Straight Fab and carries AEP snow/ice caution; use Plan A Flush Eave instead.', how_es: 'Nunca llegaron y tienen advertencia AEP para nieve/hielo; usar Plan A Alero Limpio.', pdf: 'asc_dspknee' }
     };
 
     const state = {
-      stIdx: 1,            // Start on Station 1 (SW/NW Corners) showing FIXED Randi p.3 ZC219 + OC111!
-      stepIdx: 6,          // Step 6: Shows OC111 + FIXED outward-pointing ZC219 interlock matching Randi p.3!
-      cornerMode: 'oc111', // 'oc111' (Randi p.3 FIXED!) | 'slim' (Alvin FAB-1 Double-J 8' Brake) | 'origami' (Shop Brake)
-      roofMode: 'flush',   // 'flush' (Plan A: No Kneecaps!) | 'waterfall' (Blocked)
-      windowMode: 'fab3',  // 'fab3' (Alvin Deep J-Return) | 'ross_l' (Ross Nov 11 4-7/8"x3-1/8" L-Trim)
-      gableMode: 'tc209',  // 'tc209' (DS-10 Flat Cleat) | 'ross_step' (Ross Nov 11 1-7/8" Stepped Wall Cleat)
+      stIdx: 0,              // Start on Station 0 (Full Shed) showing ALL backported exact 1:1 pieces installed!
+      stepIdx: 2,            // Step 2: Full walls + Alvin FAB-1/2/3/4 + West Gable + Ridge assembled!
+      shedMode: 'alvin',     // 'alvin' (Active Alvin 8' + Ross Plan) | 'inv4823' (On-Site OC111 Baseline)
+      cornerMode: 'slim',    // 'slim' (Active Alvin FAB-1 Double-J 8' Brake) | 'oc111' (Randi p.3 FIXED) | 'origami'
+      roofMode: 'flush',     // 'flush' (Plan A: Alvin FAB-4 E41 + 0 Kneecaps!) | 'waterfall' (Blocked)
+      windowMode: 'fab2_ed02', // 'fab2_ed02' (ED02 Doors + Hinges) | 'fab3' (W01 Window) | 'ross_l' (Ross 7x L-Trims)
+      gableMode: 'ross_step',// 'ross_step' (Ross Nov 11 Stepped 1-7/8" Cleat) | 'tc209' (DS-10 Flat TC209)
       lang: 'both',
       viewMode: 'iso',
       explode: 0.0,
@@ -3210,7 +3873,7 @@
       measureOn: false,
       measPts: [],
       hoverSnap: null,
-      cam: { yaw: 38, pitch: 18, zoom: 0.96, focus: [-0.3, 0.0, -0.4], panX: 0, panY: 0, ortho: false },
+      cam: { yaw: 38, pitch: 18, zoom: 0.68, focus: [5.18, 1.45, -4.61], panX: 0, panY: 0, ortho: false },
       targetCam: null,
       animT: 1.0,
       animPlaying: false
@@ -3637,12 +4300,18 @@
             if (yb !== 22 && yb < 128) pts.push([wx - 1.75, yb], [wx - 1.75, yb + 0.35]);
             addVertSheet(faces, snaps, pts, zb, 100, col, MAT.PRIMER, 'aep_panel', 0.25, 1, C0, (x,y)=>gZb(y)-0.2);
           }
-          // Missing W01 jamb return highlights
-          addBox(faces, snaps, -3.55, 22.05, z0+0.3, -0.3, 22.65, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
-          addBox(faces, snaps, -3.55, 69.35, z0+0.3, -0.3, 69.95, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
+          // W01 Window Jambs & Head (Alvin FAB-3 vs Inv #4823 Missing!)
+          if (state.shedMode === 'alvin') {
+            addBox(faces, snaps, -3.90, 21.85, z0+0.3, -0.25, 22.85, z0+84.1, MAT.SLIM, 'fab3_w01_window_jamb', 14);
+            addBox(faces, snaps, -3.90, 69.15, z0+0.3, -0.25, 70.15, z0+84.1, MAT.SLIM, 'fab3_w01_window_jamb', 14);
+            addBox(faces, snaps, -4.40, 21.6, z0+84.0, -2.95, 70.4, z0+84.7, MAT.SLIM, 'ross_window_head', 14);
+          } else {
+            addBox(faces, snaps, -3.55, 22.05, z0+0.3, -0.3, 22.65, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
+            addBox(faces, snaps, -3.55, 69.35, z0+0.3, -0.3, 69.95, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
+          }
         }
 
-        // Step 2+: South & North Walls + Plan A Flush Eave Symmetrical Roof + Gable + Ridge!
+        // Step 2+: South & North Walls + Plan A Flush Eave Symmetrical Roof + Gable + Ridge + ED02 & SW/NW Trims!
         if (st >= 2) {
           const s2 = slideOf(2, 12.0);
           const sy = -3.65 - s2;
@@ -3651,19 +4320,36 @@
           addVertSheet(faces, snaps, [[-2.8, sy], [18, sy], [18, sy-1.75], [18.3, sy-1.75], [18.3, sy], [36, sy]], z0+0.3, z0+EAVE-0.5, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
           addVertSheet(faces, snaps, [[36, sy], [108, sy]], z0+86.5, z0+EAVE-0.5, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
           addVertSheet(faces, snaps, [[108, sy], [126, sy], [126, sy-1.75], [126.3, sy-1.75], [126.3, sy], [144, sy]], z0+0.3, z0+EAVE-0.5, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
+          // ED02 South French Door Jambs (Alvin FAB-2) + Ross ED02 2-1/8" Head Flashing!
+          if (state.shedMode === 'alvin') {
+            addBox(faces, snaps, 35.4, sy - 0.35, z0+0.3, 36.6, -0.25, z0+86.1, MAT.SLIM, 'fab2_ed02_door_jamb', 14);
+            addBox(faces, snaps, 107.4, sy - 0.35, z0+0.3, 108.6, -0.25, z0+86.1, MAT.SLIM, 'fab2_ed02_door_jamb', 14);
+            addBox(faces, snaps, 35.2, sy - 1.15, z0+86.0, 108.8, -2.5, z0+86.8, MAT.SLIM, 'ross_door_head', 14);
+          } else {
+            addBox(faces, snaps, 35.6, sy - 0.2, z0+0.3, 36.4, -0.3, z0+86.0, MAT.MISS, 'fab2_ed02_door_jamb', 14);
+            addBox(faces, snaps, 107.6, sy - 0.2, z0+0.3, 108.4, -0.3, z0+86.0, MAT.MISS, 'fab2_ed02_door_jamb', 14);
+          }
           // North wall panels (dx > 0 -> cSide = +1 faces NORTH outward!)
           addVertSheet(faces, snaps, [[-2.8, ny], [36, ny], [72, ny], [108, ny], [144, ny]], z0+0.3, z0+EAVE-0.5, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.25, 1, C0);
-          // Full 8.5/12 Symmetrical Roof (exact girt-to-ridge slope) + Plan A E41 Flush Eave Drip + DS-13 Ridge Cap
+          // Full 8.5/12 Symmetrical Roof + Plan A Alvin FAB-4 E41 Flush Eave Drip + West Gable RT175 + DS-13 Ridge Cap
           const rz = s2 * 0.6;
           addSheetAlongX(faces, snaps, [[-5.0, z0+EAVE-1.4+rz], [PEAK, gZb(PEAK)+2.4+rz], [W+5.0, z0+EAVE-1.4+rz]], -3.8, SLEN+4, MAT.BLACK2, MAT.DECK, 'eave_hem', 0.55, 12, 1);
-          // E41 Flush Eave Drip highlight along BOTH eaves (cSide = -1 on South dz<0 faces SOUTH outward; cSide = +1 on North dz<0 faces NORTH outward!)
-          addSheetAlongX(faces, snaps, [[-5.0, z0+EAVE-1.4+rz], [-5.0, z0+EAVE-4.2+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.35, 12, -1);
-          addSheetAlongX(faces, snaps, [[W+5.0, z0+EAVE-1.4+rz], [W+5.0, z0+EAVE-4.2+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.35, 12, 1);
-          // Ridge Cap RH162
-          addSheetAlongX(faces, snaps, [[PEAK-5.5, gZb(PEAK)-1.2+rz], [PEAK, gZb(PEAK)+3.0+rz], [PEAK+5.5, gZb(PEAK)-1.2+rz]], -4.0, SLEN+4, MAT.BLACK, MAT.PRIMER, 'line1_rh162', 0.4, 12, 1);
-          // On-site Matte Black SW & NW OC111 corner caps
-          addBox(faces, snaps, -4.6, -4.6, z0+0.3, -2.2, -2.2, z0+EAVE-0.5, MAT.BLACK, 'line5_oc111', 12);
-          addBox(faces, snaps, -4.6, W+2.2, z0+0.3, -2.2, W+4.6, z0+EAVE-0.5, MAT.BLACK, 'line5_oc111', 12);
+          // Alvin FAB-4 E41 Flush Eave Drip (54.7 deg + 1-1/2" hook lip) along BOTH N & S eaves!
+          addSheetAlongX(faces, snaps, [[-5.0, z0+EAVE-1.4+rz], [-5.0, z0+EAVE-4.8+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'fab4_e41_eave_drip', 0.35, 12, -1);
+          addSheetAlongX(faces, snaps, [[W+5.0, z0+EAVE-1.4+rz], [W+5.0, z0+EAVE-4.8+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'fab4_e41_eave_drip', 0.35, 12, 1);
+          // West Roof Gable Outer Rake Trim (Line 6 RT175 4"x4") along BOTH 8.5/12 West slopes!
+          addSheetAlongX(faces, snaps, [[-5.2, z0+EAVE-1.4+rz], [PEAK, gZb(PEAK)+2.8+rz], [W+5.2, z0+EAVE-1.4+rz]], -4.5, -0.3, MAT.BLACK, MAT.PRIMER, 'line6_rt175', 0.45, 12, 1);
+          addSheetAlongX(faces, snaps, [[-5.2, z0+EAVE-1.4+rz], [PEAK, gZb(PEAK)+2.8+rz], [W+5.2, z0+EAVE-1.4+rz]], -4.5, -4.1, MAT.BLACK, MAT.PRIMER, 'line6_rt175', 3.8, 12, 1);
+          // Ridge Cap RH162 (Line 1, 109.4 deg)
+          addSheetAlongX(faces, snaps, [[PEAK-5.5, gZb(PEAK)-1.2+rz], [PEAK, gZb(PEAK)+3.0+rz], [PEAK+5.5, gZb(PEAK)-1.2+rz]], -4.5, SLEN+4, MAT.BLACK, MAT.PRIMER, 'line1_rh162', 0.4, 12, 1);
+          // SW & NW Outside Corners: Active Alvin FAB-1 (1-Piece Double-J 2-1/2"x2-1/2") vs Abandoned Inv #4823 OC111 (4"x4")!
+          if (state.shedMode === 'alvin') {
+            addBox(faces, snaps, -4.3, -4.3, z0+0.3, -1.6, -1.6, z0+EAVE-0.5, MAT.SLIM, 'fab1_doublej_corner', 12);
+            addBox(faces, snaps, -4.3, W+1.6, z0+0.3, -1.6, W+4.3, z0+EAVE-0.5, MAT.SLIM, 'fab1_doublej_corner', 12);
+          } else {
+            addBox(faces, snaps, -5.0, -5.0, z0+0.3, -1.2, -1.2, z0+EAVE-0.5, MAT.BLACK, 'line5_oc111', 12);
+            addBox(faces, snaps, -5.0, W+1.2, z0+0.3, -1.2, W+5.0, z0+EAVE-0.5, MAT.BLACK, 'line5_oc111', 12);
+          }
         }
 
         // Clear plain-English location labels (hide East Greenhouse pill in West Side view so it never overlaps W01!)
@@ -3913,11 +4599,12 @@
         if (st >= 2) {
           const s2 = slideOf(2, 3.2);
           const ox = -3.14 - s2;
-          // cSide = -1 faces WEST (-X) & UP (+Z) outward along top-to-bottom / east-to-west DF030 profile!
-          const dfProf = [[ox, 4.0], [ox, 0.0], [ox - 1.75, 0.0], [ox - 2.10, -0.35], [ox - 1.84, -0.10]];
-          addSheetAlongY(faces, snaps, dfProf, -W/2, W/2, MAT.BLACK, MAT.PRIMER, 'line2_df030', 0.11, 0, 2.6, -1);
+          // Extrude exact 1:1 Line 2 DF030 directly from PARTS_3D_BY_ID['line2_df030'] (x-flip mirrors cSide +1 -> -1!)
+          const dfCat = PARTS_3D_BY_ID['line2_df030'];
+          const dfProf = dfCat.centerline_2d.map(([px, py]) => [ox - px, py - 0.4602]);
+          addSheetAlongY(faces, snaps, dfProf, -W/2, W/2, MAT.BLACK, MAT.PRIMER, 'line2_df030', 0.11, 0, 2.6, -dfCat.color_side_sign);
           for (const gy of [-5.5, 0.0, 5.5]) addFastener(faces, ox - 0.08, gy, 3.5, [1, 0, 0], 'screw', 2, 'line2_df030');
-          if (st === 2) labels.push({ p: pt(ox - 2.3, 0, 0.2), t: 'Inv #4823 L2: DF030 (Pancake @ 12" OC)' });
+          if (st === 2) labels.push({ p: pt(ox - 2.3, 0, 0.2), t: 'Inv #4823 L2: DF030 (1:1 CAD · Check Audio Skip!)' });
         }
         if (st >= 3) {
           const s3 = slideOf(3, 3.5);
@@ -3930,49 +4617,84 @@
       }
 
       // -----------------------------------------------------------------------
-      // STATION 4: SHED WINDOW (W01 - WEST WALL) HEAD & JAMB CUTAWAY (CDs A7.0)
+      // STATION 4: DOORS (ED02) & WINDOW (W01) - ALL 3 EXACT 1:1 3D OPTIONS!
+      //   Mode 1 (fab2_ed02): ED02 South French Doors + Thermabuck + Gold Outswing Hinges + Alvin FAB-2 + Ross 2-1/8" Door Head!
+      //   Mode 2 (fab3):      W01 West Window + Thermabuck + Green Tape + Luxeview Screen Track + Alvin FAB-3 + Ross 1" Head!
+      //   Mode 3 (ross_l):    Ross Nov 11 Audio 7x Picture-Frame L-Trim (4-7/8" x 3-1/8") wrapping cut panels!
       // -----------------------------------------------------------------------
       else if (station.id === 'window') {
-        addBox(faces, snaps, 0, -8.0, -10.0, 5.5, 0.0, 8.0, MAT.CONCRETE, 'concrete_wall');
-        addBox(faces, snaps, 0, 0.0, 0.0, 5.5, 10.0, 8.0, MAT.CONCRETE, 'concrete_wall');
-        addBox(faces, snaps, -2.0, -8.0, -10.0, 0.0, 0.0, 8.0, MAT.INSUL, 'concrete_wall');
-        addBox(faces, snaps, -2.0, 0.0, 0.0, 0.0, 10.0, 8.0, MAT.INSUL, 'concrete_wall');
-        addBox(faces, snaps, -3.0, -8.0, -5.85, -2.02, 0.0, -4.15, MAT.GIRT, 'hitch_girt');
-        addBox(faces, snaps, -3.0, -8.0, 2.65, -2.02, 10.0, 4.35, MAT.GIRT, 'hitch_girt');
-        addBox(faces, snaps, -0.2, 0.05, -10.0, 2.2, 1.92, -0.05, MAT.FRAME, 'w01_frame');
-        addBox(faces, snaps, -0.2, 1.92, -1.92, 2.2, 10.0, -0.05, MAT.FRAME, 'w01_frame');
-        addBox(faces, snaps, 0.7, 1.95, -9.9, 1.1, 10.0, -1.95, MAT.GLASS, 'w01_frame');
+        const isED02 = (state.windowMode === 'fab2_ed02');
+        // Concrete + 2" Rockwool + 1" HITCH Steel Girts + Tan Thermabuck (Photos 1-3!)
+        addBox(faces, snaps, 0, -8.5, -10.0, 5.5, -1.0, 8.0, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, 0, -1.0, 0.0, 5.5, 10.0, 8.0, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, -2.0, -8.5, -10.0, 0.0, -1.0, 8.0, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -2.0, -1.0, 0.0, 0.0, 10.0, 8.0, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -3.0, -8.5, -5.85, -2.02, -1.0, -4.15, MAT.GIRT, 'hitch_girt');
+        addBox(faces, snaps, -3.0, -8.5, 2.65, -2.02, 10.0, 4.35, MAT.GIRT, 'hitch_girt');
+        // Tan Thermabuck framing the rough opening (Y = -1.0..0.0)
+        addBox(faces, snaps, -2.95, -1.0, -10.0, 0.0, -0.02, 0.0, MAT.BUCK, 'concrete_wall');
+        if (!isED02) {
+          // Green flashing tape strip on W01 (Photos 2 & 3!)
+          addBox(faces, snaps, -2.95, -0.02, -10.0, 0.0, 0.14, 0.0, MAT.TAPE, 'concrete_wall');
+        }
+        // Opening Frame + Glass (ED02 sits shallower [-0.65..+1.8] w/ gold outswing hinge barrels; W01 Luxeview deeper [+0.40..+2.4] w/ cyan screen track!)
+        if (isED02) {
+          addBox(faces, snaps, -0.58, 0.02, -10.0, 2.0, 2.20, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, -0.58, 2.20, -2.0, 2.0, 10.0, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, 0.4, 2.22, -9.9, 0.85, 10.0, -2.02, MAT.GLASS, 'w01_frame');
+          // 2x Exterior Outswing Hinge Barrels (Photo 1! FAB-2 lip stops 1/4" shy at Y = +0.50!)
+          addBox(faces, snaps, -1.05, 0.78, -3.6, -0.58, 1.18, -1.2, MAT.HINGE, 'w01_frame', 1.5);
+          addBox(faces, snaps, -1.05, 0.78, -8.6, -0.58, 1.18, -6.2, MAT.HINGE, 'w01_frame', 1.5);
+        } else {
+          addBox(faces, snaps, 0.42, 0.14, -10.0, 2.6, 2.10, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, 0.42, 2.10, -1.92, 2.6, 10.0, -0.05, MAT.FRAME, 'w01_frame');
+          addBox(faces, snaps, 1.3, 2.12, -9.9, 1.7, 10.0, -1.95, MAT.GLASS, 'w01_frame');
+          // Cyan Luxeview roll-up screen track at Y = 0.65..1.15 (FAB-3 3/8" max lap stops cleanly at Y = +0.375!)
+          addBox(faces, snaps, 0.18, 0.75, -10.0, 0.42, 1.25, -0.08, MAT.TRACK, 'w01_frame', 2.0);
+        }
 
         if (st >= 1) {
           const s1 = slideOf(1, 2.8);
           if (state.windowMode === 'ross_l') {
-            // Ross Nov 11 Audio Add-On C: 4-7/8" return x 3-1/8" picture-frame L-Trim (wraps OVER cut panels!)
-            const lProf = [[-5.05 - s1, -3.12], [-5.05 - s1, 0.04], [-0.22 - s1, 0.04]];
-            addVertSheet(faces, snaps, lProf, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'w01_jamb_miss', 0.11, 1);
-            if (st === 1) labels.push({ p: pt(-5.2 - s1, -1.5, -5.0), t: 'Ross Nov 11 L-Trim (4-7/8" x 3-1/8" · Check Pile!)' });
+            // Exact 1:1 Ross Nov 11 Audio Add-On C: 4-7/8" return x 3-1/8" picture-frame L-Trim (7 pcs loaded!)
+            const lt = PARTS_3D_BY_ID['ross_ltrim'];
+            const lPts = lt.centerline_2d.map(([px, py]) => [-0.24 - px - s1, -py]);
+            addVertSheet(faces, snaps, lPts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'ross_ltrim', 0.10, lt.color_side_sign, 1.6);
+            if (st === 1) labels.push({ p: pt(-5.2 - s1, -1.5, -5.0), t: 'Ross Nov 11 L-Trim (4-7/8"x3-1/8" · 7 pcs Loaded - Check Pile!)' });
+          } else if (isED02) {
+            // Exact 1:1 Alvin FAB-2 ED02 Door Jamb J-Return from PARTS_3D_BY_ID['fab2_ed02_door_jamb']!
+            const f2 = PARTS_3D_BY_ID['fab2_ed02_door_jamb'];
+            const f2Pts = f2.centerline_2d.map(([px, py]) => [-3.05 + py - s1, -1.0 + px]);
+            addVertSheet(faces, snaps, f2Pts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'fab2_ed02_door_jamb', 0.08, -f2.color_side_sign, 1.5);
+            addFastener(faces, -3.15 - s1, -1.8, -5.0, [1, 0, 0], 'screw', 1, 'fab2_ed02_door_jamb');
+            if (st === 1) labels.push({ p: pt(-3.9 - s1, 0.8, -2.2), t: 'Alvin FAB-2 ED02 Jamb: Clears Gold Outswing Hinge Barrel 1/4"!' });
           } else {
-            // Alvin FAB-3: Hidden-flange deep J-Return (screws to steel girts BEFORE panels, laps 3/8" onto Luxeview!)
-            const jrProf = [[-3.08 - s1, -1.50], [-3.08 - s1, -0.02], [-3.82 - s1, -0.02], [-3.82 - s1, -1.25], [-3.88 - s1, -1.25], [-3.88 - s1, 0.04], [-0.24 - s1, 0.04], [-0.24 - s1, 0.42]];
-            addVertSheet(faces, snaps, jrProf, -10.0, -0.04, MAT.MISS, MAT.PRIMER, 'w01_jamb_miss', 0.10, 1);
-            addFastener(faces, -3.18 - s1, -0.9, -5.0, [1, 0, 0], 'screw', 1, 'w01_jamb_miss');
-            if (st === 1) labels.push({ p: pt(-4.2 - s1, 0.5, -5.0), t: 'Alvin FAB-3: Hidden-Flange Deep J-Return (8\' Brake)' });
+            // Exact 1:1 Alvin FAB-3 W01 Deep Window Jamb from PARTS_3D_BY_ID['fab3_w01_window_jamb']!
+            const f3 = PARTS_3D_BY_ID['fab3_w01_window_jamb'];
+            const f3Pts = f3.centerline_2d.map(([px, py]) => [-3.05 + py - s1, -1.0 + px]);
+            addVertSheet(faces, snaps, f3Pts, -10.0, -0.04, MAT.SLIM, MAT.PRIMER, 'fab3_w01_window_jamb', 0.08, -f3.color_side_sign, 1.5);
+            addFastener(faces, -3.15 - s1, -1.8, -5.0, [1, 0, 0], 'screw', 1, 'fab3_w01_window_jamb');
+            if (st === 1) labels.push({ p: pt(-3.9 - s1, 0.8, -5.0), t: 'Alvin FAB-3 W01 Jamb: 3/8" Lap Clears Cyan Screen Track!' });
           }
         }
         if (st >= 2) {
           const s2 = slideOf(2, 3.0);
           const ox = -3.14 - s2;
-          const dfProf = [[ox, 4.0], [ox, 0.08], [ox - 1.75, 0.08], [ox - 2.10, -0.27], [ox - 1.84, -0.02]];
-          addSheetAlongY(faces, snaps, dfProf, -0.5, 10.0, MAT.BLACK, MAT.PRIMER, 'line2_df030', 0.11, 0, 2.6, -1);
-          for (const gy of [1.5, 6.5]) addFastener(faces, ox - 0.08, gy, 3.5, [1, 0, 0], 'screw', 2, 'line2_df030');
-          if (st === 2) labels.push({ p: pt(ox - 2.2, 5.0, 0.6), t: 'Inv #4823 L2: DF030 Head Drip + Membrane' });
+          // Exact 1:1 Ross Nov 11 Audio Head Flashing (HEAD-ED02 2-1/8" proj for doors vs HEAD-W01 1" / DF030 for W01)!
+          const hdId = isED02 ? 'ross_door_head' : 'ross_window_head';
+          const hdCat = PARTS_3D_BY_ID[hdId];
+          const hdProf = hdCat.centerline_2d.map(([px, py]) => [ox - px, py - 0.38]);
+          addSheetAlongY(faces, snaps, hdProf, -1.2, 10.0, MAT.BLACK, MAT.PRIMER, hdId, 0.11, 0, 2.4, -hdCat.color_side_sign);
+          for (const gy of [1.5, 6.5]) addFastener(faces, ox - 0.08, gy, 2.0, [1, 0, 0], 'screw', 2, hdId);
+          if (st === 2) labels.push({ p: pt(ox - 2.2, 5.0, 0.9), t: isED02 ? 'Ross Nov 11 ED02 Door Head (2-1/8" Proj · Check Pile!)' : 'Ross Nov 11 W01 Window Head (1" Proj · Photo 3 Installed)' });
         }
         if (st >= 3) {
           const s3 = slideOf(3, 3.5);
-          const wx = -3.32 - s3;
-          addVertSheet(faces, snaps, [[wx, -8.0], [wx, -4.5], [wx - 1.75, -4.5], [wx - 1.75, -4.25], [wx, -4.25], [wx, 0.0]], -10.0, 8.0, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
-          addVertSheet(faces, snaps, [[wx, 0.0], [wx, 6.0], [wx - 1.75, 6.0], [wx - 1.75, 6.25], [wx, 6.25], [wx, 10.0]], 0.35, 8.0, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          const wx = -3.38 - s3;
+          addVertSheet(faces, snaps, [[wx, -8.5], [wx, -5.0], [wx - 1.75, -5.0], [wx - 1.75, -4.75], [wx, -4.75], [wx, -1.05]], -10.0, 8.0, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          addVertSheet(faces, snaps, [[wx, -1.05], [wx, 6.0], [wx - 1.75, 6.0], [wx - 1.75, 6.25], [wx, 6.25], [wx, 10.0]], 0.35, 8.0, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
           if (ex > 0.08) addDS02ClipWest(faces, snaps, wx, 6.1, 3.5, 3, 0);
-          labels.push({ p: pt(wx - 2.0, -0.5, -2.5), t: '0" Overlap (Flush to W01 Reveal)' });
+          labels.push({ p: pt(wx - 2.0, -0.5, -2.5), t: isED02 ? 'ED02 Complete: Panel Tucks Into FAB-2 Pocket (0 Face Screws!)' : 'W01 Complete: 0" Overlap · Screen Track Clear!' });
         }
       }
 
@@ -3994,9 +4716,11 @@
           const s1 = slideOf(1, 2.8);
           const tx = -3.38 - s1;
           if (state.gableMode === 'ross_step') {
-            // Ross Nov 11 Audio Option 2: Stepped wall-mounted cleat (1-7/8" step out from wall pan past ribs + 5/8" kick closing bug gaps!)
-            addSheetAlongY(faces, snaps, [[tx + 0.15, -0.35], [tx + 0.15, -1.55], [tx - 1.72, -1.55], [tx - 2.15, -1.98]], y0, y1, MAT.SLIM, MAT.PRIMER, 'line7_tc209', 0.11, PITCH, 2.2, 1);
-            for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, tx + 0.06, gy, zRoof(gy) - 0.90, [1, 0, 0], 'screw', 1, 'line7_tc209');
+            // Exact 1:1 Ross Nov 11 Audio Option 2 Stepped Wall Cleat from PARTS_3D_BY_ID['ross_stepped_cleat']!
+            const rc = PARTS_3D_BY_ID['ross_stepped_cleat'];
+            const rcPts = rc.centerline_2d.map(([px, py]) => [tx - 1.75 + px, -2.02 + py]);
+            addSheetAlongY(faces, snaps, rcPts, y0, y1, MAT.SLIM, MAT.PRIMER, 'ross_stepped_cleat', 0.11, PITCH, 2.2, rc.color_side_sign);
+            for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, tx + 0.06, gy, zRoof(gy) - 0.90, [1, 0, 0], 'screw', 1, 'ross_stepped_cleat');
             if (st === 1) labels.push({ p: pt(tx - 1.8, 0, zRoof(0) - 2.6), t: 'Ross Nov 11 Stepped Wall Cleat (1-7/8" x 5/8" · Closes Rib Gaps!)' });
           } else {
             // Standard Inv #4823 Line 7 TC209 flat cleat (1-1/2" x 5/8"@135 deg)
@@ -4304,7 +5028,10 @@
         line2_df030: 0.51, bearing_plate: 0.52, aep_clip: 0.54, butyl_tape: 0.55,
         line3_zc219: 0.52, line7_tc209: 0.56, eave_e41: 0.58, line4_at004: 0.59,
         eave_hem: 0.62, kneecap: 0.64, slim_corner: 0.68, line5_oc111: 0.76,
-        line6_rt175: 0.68, line1_rh162: 0.68
+        line6_rt175: 0.68, line1_rh162: 0.68,
+        fab1_doublej_corner: 0.68, fab2_ed02_door_jamb: 0.56, fab3_w01_window_jamb: 0.56,
+        fab4_e41_eave_drip: 0.58, ross_stepped_cleat: 0.56, ross_window_head: 0.54,
+        ross_door_head: 0.54, ross_ltrim: 0.62, aep_panel_18: 0.48
       };
       const isBig = (STATIONS[state.stIdx].id === 'overview' || STATIONS[state.stIdx].id === 'roof_eave');
       const biasScale = isBig ? 0.55 : 1.0;
@@ -4439,7 +5166,101 @@
     }
 
     // =========================================================================
-    // UNIFIED MANUAL RENDERER (NO DECOUPLED TABS - EVERYTHING IN ONE FLOW!)
+    // TRUE 1:1 DUAL-SIDED SHEET-METAL SVG RENDERER (BLACK COLOR vs WHITE BACKER)
+    // Driven directly by complete_parts_catalog.json coordinates & color_side_sign!
+    // =========================================================================
+    function buildDualSideSVG(partId, opts = {}) {
+      const p = PARTS_3D_BY_ID[partId];
+      if (!p || !p.centerline_2d) return '';
+      const W = opts.w || 96, H = opts.h || 62, pad = opts.pad || 9;
+      const pts = p.centerline_2d, cSide = p.color_side_sign;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [x, y] of pts) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      const spanX = Math.max(0.5, maxX - minX), spanY = Math.max(0.5, maxY - minY);
+      const sc = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5;
+      const sPts = pts.map(([x, y]) => [W * 0.5 + (x - cx) * sc, H * 0.5 - (y - cy) * sc]);
+      const half = opts.thick || 2.1;
+      const blk = [], wht = [], n = sPts.length;
+      for (let i = 0; i < n; i++) {
+        let nx, ny;
+        if (i === 0) { const dx = pts[1][0]-pts[0][0], dy = pts[1][1]-pts[0][1], L = Math.hypot(dx,dy)||1; nx = (-dy/L)*cSide; ny = (dx/L)*cSide; }
+        else if (i === n - 1) { const dx = pts[i][0]-pts[i-1][0], dy = pts[i][1]-pts[i-1][1], L = Math.hypot(dx,dy)||1; nx = (-dy/L)*cSide; ny = (dx/L)*cSide; }
+        else {
+          const dx1 = pts[i][0]-pts[i-1][0], dy1 = pts[i][1]-pts[i-1][1], L1 = Math.hypot(dx1,dy1)||1;
+          const dx2 = pts[i+1][0]-pts[i][0], dy2 = pts[i+1][1]-pts[i][1], L2 = Math.hypot(dx2,dy2)||1;
+          const n1x = (-dy1/L1)*cSide, n1y = (dx1/L1)*cSide, n2x = (-dy2/L2)*cSide, n2y = (dx2/L2)*cSide;
+          const bx = n1x+n2x, by = n1y+n2y, bL = Math.hypot(bx,by);
+          if (bL < 1e-3) { nx = n1x; ny = n1y; }
+          else { const scM = Math.min(1.4, 1.0/Math.max(0.55, (bx/bL)*n1x + (by/bL)*n1y)); nx = (bx/bL)*scM; ny = (by/bL)*scM; }
+        }
+        const snx = nx, sny = -ny;
+        blk.push([sPts[i][0] + snx * half, sPts[i][1] + sny * half]);
+        wht.push([sPts[i][0] - snx * half, sPts[i][1] - sny * half]);
+      }
+      const fmtP = arr => arr.map(q => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+      const corePoly = [...blk, ...[...wht].reverse()];
+      let bestI = 0, bestL = -1;
+      for (let i = 0; i < n - 1; i++) {
+        const segL = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]);
+        if (segL > bestL) { bestL = segL; bestI = i; }
+      }
+      const mx = (blk[bestI][0]+blk[bestI+1][0])*0.5, my = (blk[bestI][1]+blk[bestI+1][1])*0.5;
+      const dxB = pts[bestI+1][0]-pts[bestI][0], dyB = pts[bestI+1][1]-pts[bestI][1], LB = Math.hypot(dxB,dyB)||1;
+      const anx = (-dyB/LB)*cSide, any = -((dxB/LB)*cSide);
+      const tipX = mx + anx * 2.2, tipY = my + any * 2.2;
+      const tailX = mx + anx * (opts.large ? 14 : 9), tailY = my + any * (opts.large ? 14 : 9);
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid #334155;background:#dbe4ee;">
+          <rect x="0" y="0" width="${W}" height="${H}" fill="#dbe4ee" rx="6" />
+          <polygon points="${fmtP(corePoly)}" fill="#94a3b8" />
+          <polyline points="${fmtP(wht)}" fill="none" stroke="#475569" stroke-width="${opts.large ? 4.0 : 2.8}" stroke-linejoin="round" stroke-linecap="round" />
+          <polyline points="${fmtP(wht)}" fill="none" stroke="#ffffff" stroke-width="${opts.large ? 2.6 : 1.8}" stroke-linejoin="round" stroke-linecap="round" />
+          <polyline points="${fmtP(blk)}" fill="none" stroke="#0284c7" stroke-width="${opts.large ? 5.2 : 3.8}" stroke-linejoin="round" stroke-linecap="round" opacity="0.6" />
+          <polyline points="${fmtP(blk)}" fill="none" stroke="#020617" stroke-width="${opts.large ? 3.2 : 2.4}" stroke-linejoin="round" stroke-linecap="round" />
+          <line x1="${tailX.toFixed(1)}" y1="${tailY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#0369a1" stroke-width="1.3" />
+          <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="2.0" fill="#0369a1" />
+          ${opts.large ? `<text x="${Math.max(22, Math.min(W - 22, tailX)).toFixed(1)}" y="${Math.max(10, Math.min(H - 5, tailY + (any < 0 ? -3 : 9))).toFixed(1)}" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="800" font-family="ui-monospace,Menlo,monospace">BLACK</text>` : ''}
+        </svg>`;
+    }
+
+    function jumpToBenchPart(partId) {
+      const idx = PARTS_IDX_BY_ID[partId];
+      if (idx === undefined) return;
+      const benchStIdx = STATIONS.findIndex(s => s.id === 'parts_bench');
+      if (benchStIdx < 0) return;
+      state.stIdx = benchStIdx;
+      state.stepIdx = idx;
+      state.explode = 0;
+      state.selectedPart = null;
+      document.getElementById('slExp').value = 0;
+      state.animT = 1.0; state.animPlaying = false;
+      setView('iso');
+    }
+
+    function jumpToInstalledPart(partId) {
+      const m = PARTS_META[partId];
+      if (!m) return;
+      const stIdx = m.station_idx ?? 0;
+      if (stIdx === 1 && m.station_mode) state.cornerMode = m.station_mode;
+      if (stIdx === 4 && m.station_mode) state.windowMode = m.station_mode;
+      if (stIdx === 5 && m.station_mode) state.gableMode = m.station_mode;
+      if (stIdx === 6 && m.station_mode) state.roofMode = m.station_mode;
+      state.stIdx = stIdx;
+      const maxS = STATIONS[stIdx].steps.length - 1;
+      state.stepIdx = Math.min(maxS, m.station_step ?? 0);
+      state.explode = 0;
+      state.selectedPart = partId;
+      document.getElementById('slExp').value = 0;
+      state.animT = 1.0; state.animPlaying = false;
+      setView('iso');
+    }
+
+    // =========================================================================
+    // UNIFIED MANUAL RENDERER (ALL 17 PIECES + BLACK/WHITE AUDIT + OFFICIAL PDFS!)
     // =========================================================================
     function openLightbox(pdfKey) {
       const pdf = PDFS[pdfKey];
@@ -4507,16 +5328,26 @@
 
       // Context Mode Switcher (Localized for ES!)
       const mf = document.getElementById('modeFloat');
-      if (station.id === 'corner') {
+      if (station.id === 'overview') {
         mf.className = 'mode-float show';
         mf.innerHTML = `
+          <button data-sm="alvin" class="${state.shedMode === 'alvin' ? 'active' : ''}">${esOnly ? 'Plan Activo · Alvin 8\' + Ross' : 'Active Plan · Alvin 8\' + Ross'}</button>
+          <button data-sm="inv4823" class="${state.shedMode === 'inv4823' ? 'active' : ''}">${esOnly ? 'Comparar · Factura #4823 (OC111)' : 'Compare · Inv #4823 Only (OC111)'}</button>
+        `;
+        mf.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => { state.shedMode = btn.dataset.sm; renderUI(); draw3D(); };
+        });
+      } else if (station.id === 'corner') {
+        mf.className = 'mode-float show';
+        mf.innerHTML = `
+          <button data-cm="slim" class="${state.cornerMode === 'slim' ? 'active' : ''}">${esOnly ? 'Alvin FAB-1 · Doble-J 1 Pza (Activo)' : 'Alvin FAB-1 · 1-Pc Double-J (Active)'}</button>
           <button data-cm="oc111" class="${state.cornerMode === 'oc111' ? 'active' : ''}">${esOnly ? 'Randi p.3 · OC111 + ZC219 (Corregido)' : 'Randi p.3 · OC111 + ZC219 (Fixed)'}</button>
-          <button data-cm="slim" class="${state.cornerMode === 'slim' ? 'active' : ''}">${esOnly ? 'Alvin FAB-1 · Doble-J 1 Pza (8\')' : 'Alvin FAB-1 · 1-Pc Double-J (8\' Brake)'}</button>
           <button data-cm="origami" class="${state.cornerMode === 'origami' ? 'active' : ''}">${esOnly ? 'Alt B · Doblada 90°' : 'Alt B · Folded 90°'}</button>
         `;
         mf.querySelectorAll('button').forEach(btn => {
           btn.onclick = () => {
             state.cornerMode = btn.dataset.cm;
+            if ((state.cornerMode === 'slim' || state.cornerMode === 'origami') && state.stepIdx > 3) state.stepIdx = 3;
             state.animT = 0; state.animPlaying = true;
             renderUI(); draw3D();
           };
@@ -4524,17 +5355,18 @@
       } else if (station.id === 'window') {
         mf.className = 'mode-float show';
         mf.innerHTML = `
-          <button data-wm="fab3" class="${state.windowMode === 'fab3' ? 'active' : ''}">${esOnly ? 'Alvin FAB-3 · Retorno J Oculto' : 'Alvin FAB-3 · Hidden J-Return'}</button>
-          <button data-wm="ross_l" class="${state.windowMode === 'ross_l' ? 'active' : ''}">${esOnly ? 'Ross 11 Nov · Moldura L (4-7/8"x3-1/8")' : 'Ross Nov 11 · L-Trim (4-7/8"x3-1/8")'}</button>
+          <button data-wm="fab2_ed02" class="${state.windowMode === 'fab2_ed02' ? 'active' : ''}">${esOnly ? 'ED02 Puertas · Alvin FAB-2' : 'ED02 Doors · Alvin FAB-2'}</button>
+          <button data-wm="fab3" class="${state.windowMode === 'fab3' ? 'active' : ''}">${esOnly ? 'W01 Ventana · Alvin FAB-3' : 'W01 Window · Alvin FAB-3'}</button>
+          <button data-wm="ross_l" class="${state.windowMode === 'ross_l' ? 'active' : ''}">${esOnly ? 'Ross 11 Nov · 7x Moldura L' : 'Ross Nov 11 · 7x L-Trims'}</button>
         `;
         mf.querySelectorAll('button').forEach(btn => {
-          btn.onclick = () => { state.windowMode = btn.dataset.wm; renderUI(); draw3D(); };
+          btn.onclick = () => { state.windowMode = btn.dataset.wm; state.animT = 0; state.animPlaying = true; renderUI(); draw3D(); };
         });
       } else if (station.id === 'gable') {
         mf.className = 'mode-float show';
         mf.innerHTML = `
-          <button data-gm="tc209" class="${state.gableMode === 'tc209' ? 'active' : ''}">${esOnly ? 'DS-10 · Cleat Plano TC209' : 'DS-10 · Flat TC209 Cleat'}</button>
           <button data-gm="ross_step" class="${state.gableMode === 'ross_step' ? 'active' : ''}">${esOnly ? 'Ross 11 Nov · Cleat Escalonado 1-7/8"' : 'Ross Nov 11 · Stepped 1-7/8" Cleat'}</button>
+          <button data-gm="tc209" class="${state.gableMode === 'tc209' ? 'active' : ''}">${esOnly ? 'DS-10 · Cleat Plano TC209' : 'DS-10 · Flat TC209 Cleat'}</button>
         `;
         mf.querySelectorAll('button').forEach(btn => {
           btn.onclick = () => { state.gableMode = btn.dataset.gm; renderUI(); draw3D(); };
@@ -4542,7 +5374,7 @@
       } else if (station.id === 'roof_eave') {
         mf.className = 'mode-float show';
         mf.innerHTML = `
-          <button data-rm="flush" class="${state.roofMode === 'flush' ? 'active' : ''}">${esOnly ? 'Plan A · Alero Limpio E41 (0 Rodilleras)' : 'Plan A · Flush Eave E41 (0 Kneecaps)'}</button>
+          <button data-rm="flush" class="${state.roofMode === 'flush' ? 'active' : ''}">${esOnly ? 'Plan A · Alvin FAB-4 E41 (0 Rodilleras)' : 'Plan A · Alvin FAB-4 E41 (0 Kneecaps)'}</button>
           <button data-rm="waterfall" class="${state.roofMode === 'waterfall' ? 'active' : ''}">${esOnly ? 'Comparar · Cascada (Bloqueada)' : 'Compare · Waterfall (Blocked)'}</button>
         `;
         mf.querySelectorAll('button').forEach(btn => {
@@ -4556,13 +5388,18 @@
         mf.innerHTML = '';
       }
 
-      // Slim Bottom Action Strip
-      document.getElementById('stepCount').textContent = `${state.stepIdx + 1} / ${station.steps.length}`;
+      // Slim Bottom Action Strip (respect 4 steps in FAB-1/Origami Corner Mode!)
+      const activeSteps = (station.id === 'corner' && state.cornerMode !== 'oc111')
+        ? station.steps.slice(0, 4)
+        : station.steps;
+      if (state.stepIdx >= activeSteps.length) state.stepIdx = activeSteps.length - 1;
+      const curStObj = activeSteps[state.stepIdx];
+      document.getElementById('stepCount').textContent = `${state.stepIdx + 1} / ${activeSteps.length}`;
       const bbEN = document.getElementById('bbEN'), bbES = document.getElementById('bbES');
       bbEN.style.display = showEN ? '' : 'none';
       bbES.style.display = showES ? '' : 'none';
-      bbEN.textContent = stObj.title_en;
-      bbES.textContent = stObj.title_es;
+      bbEN.textContent = curStObj.title_en;
+      bbES.textContent = curStObj.title_es;
       if (esOnly) { bbES.style.color = '#f1f5f9'; bbES.style.fontWeight = '600'; }
       else { bbES.style.color = ''; bbES.style.fontWeight = ''; }
 
@@ -4571,8 +5408,94 @@
       document.getElementById('drTitle').textContent = esOnly ? station.loc_es : station.loc_en;
 
       const tagMap = esOnly
-        ? { ok: 'EN SITIO / OK', tight: 'REVISAR / VERIFICAR', miss: 'PEDIR / FALTA' }
-        : { ok: 'HAVE / OK', tight: 'WATCH / VERIFY', miss: 'ORDER / MISSING' };
+        ? { ok: 'EN SITIO / OK', tight: 'REVISAR / VERIFICAR', miss: 'PEDIR / ALVIN 8\'' }
+        : { ok: 'HAVE / OK', tight: 'CHECK PILE / VERIFY', miss: 'ALVIN 8\' / ORDER' };
+      const paintLegendHtml = `
+        <div class="paint-key">
+          <span class="pk-sw"><span class="pk-box-b"></span>${esOnly ? 'NEGRO = Lado Pintado (Color)' : 'BLACK = Matte Black (Color Side)'}</span>
+          <span class="pk-sw"><span class="pk-box-w"></span>${esOnly ? 'BLANCO = Primer / Reverso' : 'WHITE = Primer / Backer'}</span>
+        </div>`;
+
+      const body = document.getElementById('drBody');
+
+      // === DEDICATED ORGANIZED 17-PART AUDIT DRAWER FOR STATION 7 (3D PARTS BENCH!) ===
+      if (station.id === 'parts_bench') {
+        const curPartId = curStObj.partId || PARTS_3D[0].id;
+        const curP = PARTS_3D_BY_ID[curPartId] || PARTS_3D[0];
+        const curM = PARTS_META[curPartId] || {};
+        const groups = [
+          { key: 'inv4823', title_en: '1 · NW Metal Invoice #4823 (Lines 1-8 · 44 pcs · 10\'-0")', title_es: '1 · Factura NW Metal #4823 (Líneas 1-8 · 44 pzas)' },
+          { key: 'aep_core', title_en: '2 · AEP Core Standing Seam Panel (On Site)', title_es: '2 · Lámina AEP Design Span hp (En Sitio)' },
+          { key: 'ross_addon', title_en: '3 · Ross Nov 11 Audio Add-Ons (CHECK YARD PILE!)', title_es: '3 · Agregados Audio Ross 11 Nov (¡REVISAR PILA!)' },
+          { key: 'alvin_fab', title_en: '4 · Alvin Monday 8\'-0" Brake Remakes (Field Verify)', title_es: '4 · Fabricación Alvin Dobladora 8\' (Verificar en Obra)' }
+        ];
+        const pickerHtml = groups.map(g => {
+          const items = PARTS_3D.filter(x => x.group === g.key);
+          return `
+            <div class="bench-grp-h">${esOnly ? g.title_es : g.title_en}</div>
+            <div class="pchip-list">
+              ${items.map(p => {
+                const idx = PARTS_IDX_BY_ID[p.id];
+                const m = PARTS_META[p.id] || {};
+                const act = (p.id === curPartId);
+                return `
+                  <div class="pchip ${act ? 'active' : ''}" data-benchidx="${idx}" style="cursor:pointer;">
+                    <div class="pchip-svg">${buildDualSideSVG(p.id, { w: 94, h: 58, pad: 8, thick: 2.0 })}</div>
+                    <div class="pchip-body">
+                      <div class="pchip-top">
+                        <span class="pchip-code">${p.aep_code}</span>
+                        <span class="vbadge ${m.v_tag || 'confirmed'}">${esOnly ? (m.v_es || '') : (m.v_en || '')}</span>
+                      </div>
+                      <div class="pchip-name">${p.aep_name}</div>
+                      <div class="pchip-meta">${m.qty_have || p.invoice_line} · ${m.keep_en || ''} · <strong>${m.salvage_en || ''}</strong></div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>`;
+        }).join('');
+
+        const stTarget = STATIONS[curM.station_idx ?? 0];
+        body.innerHTML = `
+          <div class="part-card">
+            <div class="pc-head">
+              <div>
+                <div class="pc-kicker">${curP.invoice_line} · Stretch-Out ${curP.stretch_out_in}" (${curP.breaks} breaks · ${Math.round(curP.length_in)}")</div>
+                <div class="pc-title">${curP.aep_code} · ${curP.aep_name}</div>
+              </div>
+              <span class="vbadge ${curM.v_tag || 'confirmed'}">${esOnly ? (curM.v_es || '') : (curM.v_en || '')}</span>
+            </div>
+            <div style="margin:4px 0;">${buildDualSideSVG(curP.id, { w: 280, h: 120, pad: 18, thick: 3.0, large: true })}</div>
+            ${paintLegendHtml}
+            <div class="pc-row"><strong>${esOnly ? 'Lado Pintado:' : 'Paint-Side Check:'}</strong> ${esOnly ? (curM.paint_es || curP.color_check_note) : (curM.paint_en || curP.color_check_note)}</div>
+            <div class="pc-row"><strong>${esOnly ? 'Cantidad / Reciclaje:' : 'Qty / Keep vs. Salvage:'}</strong> ${curM.qty_have || ''} · ${curM.keep_en || ''} · ${curM.salvage_en || ''}</div>
+            <div class="pc-row"><strong>${esOnly ? 'Audio Ross / Verificación:' : 'Docs & Ross Audio Audit:'}</strong> ${esOnly ? (curM.ross_es || curP.qty_audit) : (curM.ross_en || curP.qty_audit)}</div>
+            ${curM.alvin_bend ? `<div class="pc-row"><strong>Alvin 8' Brake Bend Order:</strong> ${curM.alvin_bend}</div>` : ''}
+            ${curM.field_verify ? `<div class="pc-row" style="color:var(--warn-ink);"><strong>[FIELD VERIFY]:</strong> ${curM.field_verify}</div>` : ''}
+            <div class="pc-actions">
+              <button class="btn primary" style="height:30px;font-size:12px;padding:0 12px;" data-installpart="${curP.id}">${esOnly ? 'Ver Instalado en' : 'See Installed on'} ${stTarget ? (esOnly ? stTarget.tab_es : stTarget.tab_en) : 'Shed'} &rarr;</button>
+              ${curM.randi_pdf && PDFS[curM.randi_pdf] ? `<button class="btn" style="height:30px;font-size:12px;padding:0 10px;" data-pdf="${curM.randi_pdf}">Randi / Primary PDF &nearr;</button>` : ''}
+              ${curM.aep_pdf && PDFS[curM.aep_pdf] && curM.aep_pdf !== curM.randi_pdf ? `<button class="btn" style="height:30px;font-size:12px;padding:0 10px;" data-pdf="${curM.aep_pdf}">AEP / CDs Detail &nearr;</button>` : ''}
+            </div>
+          </div>
+          <div>
+            <div class="sec-h"><span>${esOnly ? 'Todas las 17 Piezas 3D Organizadas (Clic para Ver en 3D)' : 'All 17 Modeled 3D Pieces (Click Any Piece to Inspect)'}</span></div>
+            ${pickerHtml}
+          </div>
+        `;
+        body.querySelectorAll('[data-benchidx]').forEach(el => {
+          el.onclick = () => goStep(Number(el.dataset.benchidx));
+        });
+        body.querySelectorAll('[data-installpart]').forEach(el => {
+          el.onclick = () => jumpToInstalledPart(el.dataset.installpart);
+        });
+        body.querySelectorAll('[data-pdf]').forEach(el => {
+          el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.pdf); };
+        });
+        document.getElementById('btnSep').classList.toggle('active', state.explode > 0.1);
+        return;
+      }
+
+      // === STANDARD STATIONS (0..6): ORGANIZED PIECES + BOM + STEPS + PDFS ===
       const bomHtml = station.bom.map(b => `
         <div class="bom-row">
           <div class="bom-top">
@@ -4584,7 +5507,42 @@
         </div>
       `).join('');
 
-      const stepsHtml = station.steps.map((s, idx) => {
+      const stParts = (station.station_parts || []).filter(id => PARTS_3D_BY_ID[id]);
+      const stationPartsHtml = stParts.length ? `
+        <div>
+          <div class="sec-h">
+            <span>${esOnly ? '2 · Piezas Exactas en Esta Estación (3D + Negro/Blanco)' : '2 · Exact 3D-Modeled Pieces Here (Black vs. White)'}</span>
+            <button class="btn" id="btnOpenInvInline" style="height:26px;font-size:11.5px;padding:0 9px;">${esOnly ? 'Ver las 17' : 'All 17 Parts'}</button>
+          </div>
+          ${paintLegendHtml}
+          <div class="pchip-list">
+            ${stParts.map(pid => {
+              const p = PARTS_3D_BY_ID[pid], m = PARTS_META[pid] || {};
+              return `
+                <div class="pchip">
+                  <div class="pchip-svg">${buildDualSideSVG(pid, { w: 94, h: 58, pad: 8, thick: 2.0 })}</div>
+                  <div class="pchip-body">
+                    <div class="pchip-top">
+                      <span class="pchip-code">${p.aep_code}</span>
+                      <span class="vbadge ${m.v_tag || 'confirmed'}">${esOnly ? (m.v_es || '') : (m.v_en || '')}</span>
+                    </div>
+                    <div class="pchip-name">${p.aep_name}</div>
+                    <div class="pchip-meta">${p.stretch_out_in}" wide · ${Math.round(p.length_in)}" len · ${m.keep_en || ''} · <strong>${m.salvage_en || ''}</strong></div>
+                    <div class="pchip-paint">${esOnly ? (m.paint_es || p.color_check_note) : (m.paint_en || p.color_check_note)}</div>
+                    ${m.field_verify ? `<div class="pchip-meta" style="color:var(--warn-ink);"><strong>Verify:</strong> ${m.field_verify}</div>` : ''}
+                    <div class="pchip-btns">
+                      <button class="btn primary" data-benchpart="${pid}">${esOnly ? 'Ver 1:1 en 3D' : 'Solo 1:1 3D'} &rarr;</button>
+                      ${m.randi_pdf && PDFS[m.randi_pdf] ? `<button class="btn" data-pdf="${m.randi_pdf}">Randi / Spec &nearr;</button>` : ''}
+                      ${m.aep_pdf && PDFS[m.aep_pdf] && m.aep_pdf !== m.randi_pdf ? `<button class="btn" data-pdf="${m.aep_pdf}">AEP / CDs &nearr;</button>` : ''}
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const stepsHtml = activeSteps.map((s, idx) => {
         const isAct = (idx === state.stepIdx);
         const pdfKey = (station.id === 'roof_eave' && state.roofMode === 'waterfall') ? 'asc_dspknee' : s.pdf;
         const pdf = PDFS[pdfKey];
@@ -4620,9 +5578,10 @@
         `;
       }).join('');
 
-      const body = document.getElementById('drBody');
       const selSpec = state.selectedPart ? PART_SPECS[state.selectedPart] : null;
       const selLabel = state.selectedPart ? PART_LABELS[state.selectedPart] : '';
+      const selCatId = (selSpec && selSpec.partId && PARTS_3D_BY_ID[selSpec.partId]) ? selSpec.partId : (PARTS_3D_BY_ID[state.selectedPart] ? state.selectedPart : null);
+      const selMeta = selCatId ? PARTS_META[selCatId] : null;
       const selCardHtml = (selSpec && selLabel) ? `
         <div class="part-card" id="selectedPartCard">
           <div class="pc-head">
@@ -4632,12 +5591,15 @@
             </div>
             <span class="tag ${selSpec.st}">${tagMap[selSpec.st]}</span>
           </div>
+          ${selCatId ? `<div style="margin:3px 0;">${buildDualSideSVG(selCatId, { w: 240, h: 92, pad: 14, thick: 2.6, large: true })}</div>` : ''}
           <div class="pc-row"><strong>${esOnly ? 'Medidas:' : 'Dimensions:'}</strong> ${selSpec.dims}</div>
+          ${selMeta ? `<div class="pc-row"><strong>${esOnly ? 'Lado Pintado:' : 'Paint Side:'}</strong> ${esOnly ? selMeta.paint_es : selMeta.paint_en}</div>` : ''}
           <div class="pc-row"><strong>${esOnly ? 'Instalación:' : 'How it installs:'}</strong> ${esOnly ? selSpec.how_es : selSpec.how_en}</div>
           ${(!esOnly && showES) ? `<div class="pc-row" style="color:var(--ink-3);">${selSpec.how_es}</div>` : ''}
           <div class="pc-actions">
-            ${selSpec.pdf && PDFS[selSpec.pdf] ? `<button class="btn primary" style="height:30px;font-size:12.5px;padding:0 12px;" data-pdf="${selSpec.pdf}">${esOnly ? 'Ver Plano Oficial AEP' : 'Open Official AEP Drawing'} &nearr;</button>` : ''}
-            <button class="btn" id="btnClearPart" style="height:30px;font-size:12.5px;padding:0 11px;">${esOnly ? 'Cerrar' : 'Clear'}</button>
+            ${selCatId ? `<button class="btn primary" style="height:30px;font-size:12px;padding:0 12px;" data-benchpart="${selCatId}">${esOnly ? 'Abrir 1:1 en Banco 3D' : 'Inspect 1:1 on 3D Bench'} &rarr;</button>` : ''}
+            ${selSpec.pdf && PDFS[selSpec.pdf] ? `<button class="btn" style="height:30px;font-size:12px;padding:0 11px;" data-pdf="${selSpec.pdf}">${esOnly ? 'Ver Plano Oficial' : 'Official PDF'} &nearr;</button>` : ''}
+            <button class="btn" id="btnClearPart" style="height:30px;font-size:12px;padding:0 11px;">${esOnly ? 'Cerrar' : 'Clear'}</button>
           </div>
         </div>
       ` : '';
@@ -4645,27 +5607,29 @@
       body.innerHTML = `
         ${selCardHtml}
         <div>
-          <div class="sec-h"><span>${esOnly ? '1 · Orientación y Ciencia de Construcción' : '1 · Orientation &amp; Building Science'}</span></div>
+          <div class="sec-h"><span>${esOnly ? '1 · Orientación, Audio Ross y Ciencia de Construcción' : '1 · Orientation, Ross Audio Audit &amp; Building Science'}</span></div>
           <div class="card">
             ${showEN ? `<div>${station.bsci_en}</div>` : ''}
             ${showES ? `<span class="${showEN ? 'es-sub' : ''}">${station.bsci_es}</span>` : ''}
           </div>
         </div>
+        ${stationPartsHtml}
         <div>
-          <div class="sec-h"><span>${esOnly ? '2 · Reunir Materiales Primero (Factura #4823)' : '2 · Gather Materials First (Inv #4823 &amp; Fastener Counts)'}</span><button class="btn" id="btnOpenInvInline" style="height:26px;font-size:11.5px;padding:0 9px;">${esOnly ? 'Ver Factura #4823' : 'Full Inv #4823'}</button></div>
+          <div class="sec-h"><span>${esOnly ? '3 · Materiales, Fijación y Tornillería' : '3 · Gather Materials &amp; Fastener Counts'}</span></div>
           <div class="bom-list">${bomHtml}</div>
         </div>
         <div>
-          <div class="sec-h"><span>${esOnly ? '3 · Procedimiento Paso a Paso + Manual Oficial AEP' : '3 · Step-by-Step Procedure + Official AEP Manual'}</span><span>${esOnly ? 'Clic en paso' : 'Click any step'}</span></div>
+          <div class="sec-h"><span>${esOnly ? '4 · Procedimiento Paso a Paso + Manual Oficial AEP' : '4 · Step-by-Step Procedure + Official AEP Manual'}</span><span>${esOnly ? 'Clic en paso' : 'Click any step'}</span></div>
           <div class="step-list">${stepsHtml}</div>
         </div>
         <div class="card" style="font-size:12.5px;color:var(--ink-2);">
-          <strong style="color:var(--ink);display:block;margin-bottom:3px;">${esOnly ? 'Documentación Oficial AEP Span Design Span hp' : 'Official AEP Span Design Span hp Resources'}</strong>
-          Design Span hp Install Guide (DS-01..DS-13) · ASC Design Span hp Fastener Table (p. 10) · AEP Tech Bulletins TB #17, #20, #36, #37 · Mykrogard CDs A2.0, A3.0, A3.1, A6.0, A6.1, A7.0.
+          <strong style="color:var(--ink);display:block;margin-bottom:3px;">${esOnly ? 'Fuentes Verificadas AEP Span / Ross / CDs' : 'Verified Primary Sources'}</strong>
+          Design Span hp Install Guide (DS-01..DS-13) · ASC Guide (p. 10, 12, 28) · Randi Nov 2 PDFs (p. 2-11) · Nov 11 NW Metal Shop Audio (8-09 &amp; 9-11 AM) · Mykrogard CDs A6.0, A6.1, A7.0.
         </div>
       `;
 
-      document.getElementById('btnOpenInvInline').onclick = () => document.getElementById('invModal').classList.add('open');
+      const btnOpenInvInline = document.getElementById('btnOpenInvInline');
+      if (btnOpenInvInline) btnOpenInvInline.onclick = () => document.getElementById('invModal').classList.add('open');
       const btnClearPart = document.getElementById('btnClearPart');
       if (btnClearPart) btnClearPart.onclick = () => { state.selectedPart = null; renderUI(); draw3D(); };
       document.getElementById('btnSep').classList.toggle('active', state.explode > 0.1);
@@ -4679,20 +5643,51 @@
           if (idx !== state.stepIdx) goStep(idx);
         };
       });
+      body.querySelectorAll('[data-benchpart]').forEach(el => {
+        el.onclick = (e) => { e.stopPropagation(); jumpToBenchPart(el.dataset.benchpart); };
+      });
       body.querySelectorAll('[data-pdf]').forEach(el => {
         el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.pdf); };
       });
     }
 
-    // Build Master Inv #4823 Modal Table
+    // Build Master All-17-Parts Modal Table (WITH INLINE BLACK vs WHITE SVGs + Installed / Solo 3D Jumps!)
     const invTbody = document.getElementById('invTbody');
-    const stTag = { ok: '<span class="tag ok">HAVE</span>', tight: '<span class="tag tight">WATCH / OPT</span>', miss: '<span class="tag miss">ORDER</span>' };
+    const stTag = { ok: '<span class="tag ok">CONFIRMED / OK</span>', tight: '<span class="tag tight">CHECK PILE / AUDIO</span>', miss: '<span class="tag miss">ALVIN 8\' / SALVAGE</span>' };
     for (const r of MASTER_INV) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td><strong>${r.line}</strong></td><td><strong>${r.code}</strong><br><span style="font-family:monospace;font-size:12px;color:var(--ink-2);">${r.dims}</span></td><td>${r.have}<br><span style="color:var(--ink-2);">Need: ${r.need}</span></td><td>${r.loc}</td><td>${stTag[r.status]}</td>`;
+      const svgCell = r.partId ? buildDualSideSVG(r.partId, { w: 100, h: 56, pad: 7, thick: 2.0 }) : '<span style="font-size:11px;color:var(--ink-3);">Flat Sheet / Hardware</span>';
+      const meta = r.partId ? (PARTS_META[r.partId] || {}) : {};
+      const badge = meta.v_tag ? `<span class="vbadge ${meta.v_tag}">${meta.v_en}</span>` : stTag[r.status];
+      tr.innerHTML = `
+        <td style="width:116px;">${svgCell}</td>
+        <td><div style="font-size:11.5px;color:var(--ink-2);">${r.line}</div><strong>${r.code}</strong><br><span style="font-family:monospace;font-size:11.5px;color:var(--ink-2);">${r.dims}</span></td>
+        <td><div>${r.have}</div><div style="margin-top:4px;">${badge}</div></td>
+        <td><strong>${r.need}</strong><br><span style="color:var(--ink-2);font-size:12.5px;">${r.loc}</span></td>
+        <td style="white-space:nowrap;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <button class="btn" data-go-inst="1" style="height:26px;font-size:11.5px;padding:0 9px;">Installed 3D &rarr;</button>
+            ${r.partId ? `<button class="btn primary" data-go-solo="1" style="height:26px;font-size:11.5px;padding:0 9px;">Solo 1:1 3D &rarr;</button>` : ''}
+          </div>
+        </td>`;
+      tr.querySelector('[data-go-inst]').onclick = (e) => {
+        e.stopPropagation();
+        document.getElementById('invModal').classList.remove('open');
+        if (r.partId && PARTS_META[r.partId]) jumpToInstalledPart(r.partId);
+        else selectStation(r.station);
+      };
+      const soloBtn = tr.querySelector('[data-go-solo]');
+      if (soloBtn) {
+        soloBtn.onclick = (e) => {
+          e.stopPropagation();
+          document.getElementById('invModal').classList.remove('open');
+          jumpToBenchPart(r.partId);
+        };
+      }
       tr.onclick = () => {
         document.getElementById('invModal').classList.remove('open');
-        selectStation(r.station);
+        if (r.partId && PARTS_META[r.partId]) jumpToInstalledPart(r.partId);
+        else selectStation(r.station);
       };
       invTbody.appendChild(tr);
     }
@@ -4708,18 +5703,26 @@
 
     function selectStation(idx) {
       state.stIdx = idx;
-      state.stepIdx = 0;
+      const st = STATIONS[idx];
+      // Land on the most informative assembled step immediately when switching stations
+      if (st.id === 'overview') state.stepIdx = 2;
+      else if (st.id === 'corner') state.stepIdx = (state.cornerMode === 'oc111') ? 6 : 3;
+      else if (st.id === 'window') state.stepIdx = 3;
+      else if (st.id === 'gable') state.stepIdx = 4;
+      else if (st.id === 'roof_eave') state.stepIdx = 4;
+      else state.stepIdx = 0;
       state.explode = 0;
       state.selectedPart = null;
       document.getElementById('slExp').value = 0;
-      state.animT = 0; state.animPlaying = true;
+      state.animT = 1.0; state.animPlaying = false;
       setView('iso');
     }
 
     // Stepping Prev/Next animates the new step WITHOUT forcing or resetting your camera!
     function goStep(sIdx) {
       const station = STATIONS[state.stIdx];
-      state.stepIdx = Math.max(0, Math.min(station.steps.length - 1, sIdx));
+      const maxLen = (station.id === 'corner' && state.cornerMode !== 'oc111') ? 4 : station.steps.length;
+      state.stepIdx = Math.max(0, Math.min(maxLen - 1, sIdx));
       state.animT = 0; state.animPlaying = true;
       renderUI(); draw3D();
     }
