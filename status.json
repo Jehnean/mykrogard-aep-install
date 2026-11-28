@@ -1,15 +1,15 @@
 {
-  "published_at_utc": "2026-11-28T19:45:14Z",
-  "published_at_local": "Nov 28, 2026 11:45:14 AM PST",
+  "published_at_utc": "2026-11-28T19:45:35Z",
+  "published_at_local": "Nov 28, 2026 11:45:35 AM PST",
   "conversation": {
     "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
-    "run_state": "RUN_STATE_RUNNING",
-    "conversation_updated_at": "2026-11-28T19:45:10.128545Z",
+    "run_state": "RUN_STATE_IDLE",
+    "conversation_updated_at": "2026-11-28T19:45:30.249638Z",
     "gauntlet_state": "terminal",
     "gauntlet_round": "3",
     "gauntlet_verdict": "still_loses",
     "gauntlet_next_action": "Open bounded gauntlet_run_02 on cbcfb55c to fix E41 roof-flange LAYER_BIAS/subdivision and achieve 9/9 admitted_pass.",
-    "last_reply_at": "",
+    "last_reply_at": "2026-11-28T19:45:21Z",
     "gauntlet_terminal_state": "budget_exhausted",
     "latest_round_file": "round-3.yaml"
   },
@@ -22,15 +22,22 @@
     "manual_pages_count": 30
   },
   "last_finished": {
-    "sha256": "253cf269c699032390566f67de629f7d3f1b3382a14103f7d41b860fb2706b25",
-    "short_sha": "253cf269c6",
-    "size_bytes": 273607,
-    "source_mtime_iso": "2026-11-28T18:41:16Z",
-    "source_mtime_local": "Nov 28, 2026 10:41 AM PST",
-    "manual_pages_count": 29,
+    "sha256": "a6c204970469ef0fe5fd2886e593f1a8caa7958accae29b41396516ec5946944",
+    "short_sha": "a6c2049704",
+    "size_bytes": 337947,
+    "source_mtime_iso": "2026-11-28T19:45:00Z",
+    "source_mtime_local": "Nov 28, 2026 11:45 AM PST",
+    "manual_pages_count": 30,
     "label": "Completed Run (Round 3)"
   },
   "history": [
+    {
+      "sha256": "a6c204970469ef0fe5fd2886e593f1a8caa7958accae29b41396516ec5946944",
+      "short_sha": "a6c2049704",
+      "label": "Completed Run (Round 3)",
+      "recorded_at": "2026-11-28T19:45:35Z",
+      "source_mtime_local": "Nov 28, 2026 11:45 AM PST"
+    },
     {
       "sha256": "253cf269c699032390566f67de629f7d3f1b3382a14103f7d41b860fb2706b25",
       "short_sha": "253cf269c6",
