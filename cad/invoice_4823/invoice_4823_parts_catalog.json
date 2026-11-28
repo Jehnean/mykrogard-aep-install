@@ -1,0 +1,566 @@
+[
+  {
+    "id": "line1_rh162",
+    "filename": "Line1_RH162_RidgeCap_Qty2_10ft_8.5_12",
+    "invoice_line": "Line 1",
+    "invoice_desc": "1/2\" x 6\" x 6\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 2,
+    "unit_price": 70.0,
+    "aep_code": "RH162",
+    "aep_name": "Ridge/Hip Cap (8.5/12 Pitch)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 134; DS-13 p. 17",
+    "stretch_out_in": 13.0,
+    "breaks": 5,
+    "hems": "Two 1/2\" Open Hems (O.H.) folded underneath",
+    "color_side": "Top / Outside",
+    "length_in": 120.0,
+    "bbox_in": [
+      9.8689,
+      3.6082,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs (12'-4\" ridge = 148\" -> 2x 10' pcs w/ 6\" lap). STATUS: EXACT MATCH.",
+    "centerline_2d": [
+      [
+        -4.4669,
+        0.2635
+      ],
+      [
+        -4.8239,
+        0.0106
+      ],
+      [
+        -4.8705,
+        0.0
+      ],
+      [
+        -4.911,
+        0.0255
+      ],
+      [
+        -4.9216,
+        0.0721
+      ],
+      [
+        -4.8961,
+        0.1126
+      ],
+      [
+        0.0,
+        3.5807
+      ],
+      [
+        4.8961,
+        0.1126
+      ],
+      [
+        4.9216,
+        0.0721
+      ],
+      [
+        4.911,
+        0.0255
+      ],
+      [
+        4.8705,
+        0.0
+      ],
+      [
+        4.8239,
+        0.0106
+      ],
+      [
+        4.4669,
+        0.2635
+      ]
+    ]
+  },
+  {
+    "id": "line2_df030",
+    "filename": "Line2_DF030_BaseDrip_Qty6_10ft",
+    "invoice_line": "Line 2",
+    "invoice_desc": "4\" x 1-3/4\" x 1/2\" x 3/8\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 36.0,
+    "aep_code": "DF030",
+    "aep_name": "Drip @ Soffit / Wall Base Flashing",
+    "aep_ref": "Email 2 p. 11; Arch_Trims_Flashings.pdf DF029 p. 30; DS-07 p. 11",
+    "stretch_out_in": 6.625,
+    "breaks": 4,
+    "hems": "3/8\" Open Hem (O.H.) under 1/2\" @ 45 deg drip kick (NW Metal Shop spec)",
+    "color_side": "Front / Top shelf",
+    "length_in": 120.0,
+    "bbox_in": [
+      2.1468,
+      4.4732,
+      120.0
+    ],
+    "qty_audit": "NEEDED: ~4 pcs wall base (N+S+W walls ~38 LF) + 2 pcs window/door heads = 6 pcs. NOTE: NOT pitched roof eave drip (DS-03 uses ET041/ET043). DS-07 prefers 2\" shelf (1/4\" past 1-3/4\" rib); 1-3/4\" sits flush.",
+    "centerline_2d": [
+      [
+        0.0,
+        4.4602
+      ],
+      [
+        0.0,
+        0.4602
+      ],
+      [
+        1.75,
+        0.4602
+      ],
+      [
+        2.1036,
+        0.1067
+      ],
+      [
+        2.1219,
+        0.0625
+      ],
+      [
+        2.1036,
+        0.0183
+      ],
+      [
+        2.0594,
+        0.0
+      ],
+      [
+        2.0152,
+        0.0183
+      ],
+      [
+        1.7942,
+        0.2393
+      ]
+    ]
+  },
+  {
+    "id": "line3_zc219",
+    "filename": "Line3_ZC219_ZeeClosure_Qty6_10ft",
+    "invoice_line": "Line 3",
+    "invoice_desc": "1-1/2\" x 1-5/8\" x 1-1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 30.0,
+    "aep_code": "ZC219",
+    "aep_name": "Zee Closure (DSHP)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 174; DS-13 p. 17; Email 2 p. 3",
+    "stretch_out_in": 4.625,
+    "breaks": 2,
+    "hems": "None (square edges)",
+    "color_side": "Outer web / top flange",
+    "length_in": 120.0,
+    "bbox_in": [
+      3.0,
+      1.649,
+      120.0
+    ],
+    "qty_audit": "TIGHT / POSSIBLE SHORTAGE: 6 pcs (60 LF) on hand. Roof ridge both sides = 25 LF (3-4 pcs) + 2 West corners (4 vertical runs x 8-9 ft = 32-36 LF = 4 pcs) = 60-65 LF! If using 2-pc eave transition (DS-18), short by 3-4 pcs.",
+    "centerline_2d": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.5,
+        0.0
+      ],
+      [
+        1.5,
+        1.625
+      ],
+      [
+        3.0,
+        1.625
+      ]
+    ]
+  },
+  {
+    "id": "line4_at004",
+    "filename": "Line4_AT004_AngleTrim_Qty6_10ft",
+    "invoice_line": "Line 4",
+    "invoice_desc": "1-1/2\" x 1-3/4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 30.0,
+    "aep_code": "AT004",
+    "aep_name": "Angle Trim (DSHP Gable Lock)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 8; DS-10 p. 14",
+    "stretch_out_in": 3.75,
+    "breaks": 3,
+    "hems": "1/2\" Closed Hem (C.H.) folded UP on outer/right side of 1-3/4\" leg",
+    "color_side": "Inside of 90 deg angle (concealed under RT175)",
+    "length_in": 120.0,
+    "bbox_in": [
+      1.556,
+      1.797,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West roof gable (or 4 pcs W+E roof gables). SURPLUS: 2-4 pcs (6 pcs on hand). Correctly built as AT004 1-3/4\", NOT Randi's pasted AT005 2\".",
+    "centerline_2d": [
+      [
+        0.0,
+        1.772
+      ],
+      [
+        1.5,
+        1.772
+      ],
+      [
+        1.5,
+        0.022
+      ],
+      [
+        1.5064,
+        0.0064
+      ],
+      [
+        1.522,
+        0.0
+      ],
+      [
+        1.5376,
+        0.0064
+      ],
+      [
+        1.544,
+        0.022
+      ],
+      [
+        1.544,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "line5_oc111",
+    "filename": "Line5_OC111_OutsideCorner_Qty6_10ft",
+    "invoice_line": "Line 5",
+    "invoice_desc": "1/2\" x 4\" x 4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 50.0,
+    "aep_code": "OC111",
+    "aep_name": "Outside Corner Cap",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 109; Email 2 p. 3",
+    "stretch_out_in": 9.0,
+    "breaks": 5,
+    "hems": "Two 1/2\" Closed Hems (C.H.) folded inward",
+    "color_side": "Outside of 90 deg corner",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.047,
+      4.047,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs (West NW & SW building corners; East ties to greenhouse). SURPLUS: 4 pcs ($200 spare stock usable for custom trims or future repairs).",
+    "centerline_2d": [
+      [
+        0.5,
+        3.978
+      ],
+      [
+        0.022,
+        3.978
+      ],
+      [
+        0.0064,
+        3.9844
+      ],
+      [
+        0.0,
+        4.0
+      ],
+      [
+        0.0064,
+        4.0156
+      ],
+      [
+        0.022,
+        4.022
+      ],
+      [
+        4.022,
+        4.022
+      ],
+      [
+        4.022,
+        0.022
+      ],
+      [
+        4.0156,
+        0.0064
+      ],
+      [
+        4.0,
+        0.0
+      ],
+      [
+        3.9844,
+        0.0064
+      ],
+      [
+        3.978,
+        0.022
+      ],
+      [
+        3.978,
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "line6_rt175",
+    "filename": "Line6_RT175_ShortRakeTrim_Qty6_10ft",
+    "invoice_line": "Line 6",
+    "invoice_desc": "4\" x 4\" x 3/4\" x 1/2\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 55.0,
+    "aep_code": "RT175",
+    "aep_name": "Short Rake / Gable Trim (4\" Face)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 141; DS-10 p. 14",
+    "stretch_out_in": 9.75,
+    "breaks": 6,
+    "hems": "Top 1/2\" O.H. under 4\" roof leg (verify on bundle) + bottom 1/2\" O.H. hook behind 3/4\" @ 135 deg kick",
+    "color_side": "Outside (top 4\", fascia 4\", outer 3/4\" kick)",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.0875,
+      4.5736,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West gable slopes (~6'-2\" + overhang each) + 2 pcs East end = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Hooks 1-to-1 onto TC209.",
+    "centerline_2d": [
+      [
+        3.5625,
+        4.4236
+      ],
+      [
+        4.0,
+        4.4236
+      ],
+      [
+        4.0442,
+        4.4419
+      ],
+      [
+        4.0625,
+        4.4861
+      ],
+      [
+        4.0442,
+        4.5303
+      ],
+      [
+        4.0,
+        4.5486
+      ],
+      [
+        0.0,
+        4.5486
+      ],
+      [
+        0.0,
+        0.5486
+      ],
+      [
+        0.5303,
+        0.0183
+      ],
+      [
+        0.5745,
+        0.0
+      ],
+      [
+        0.6187,
+        0.0183
+      ],
+      [
+        0.637,
+        0.0625
+      ],
+      [
+        0.6187,
+        0.1067
+      ],
+      [
+        0.3094,
+        0.4161
+      ]
+    ]
+  },
+  {
+    "id": "line7_tc209",
+    "filename": "Line7_TC209_TrimCleat_Qty6_10ft",
+    "invoice_line": "Line 7",
+    "invoice_desc": "1-1/2\" x 5/8\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 20.0,
+    "aep_code": "TC209",
+    "aep_name": "Continuous Trim Cleat",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 166; DS-10 p. 14; DS-03 p. 7",
+    "stretch_out_in": 2.125,
+    "breaks": 1,
+    "hems": "None (135 deg outward kick engages RT175 bottom 1/2\" O.H.)",
+    "color_side": "Bottom/outer kick (concealed under RT175)",
+    "length_in": 120.0,
+    "bbox_in": [
+      0.4624,
+      1.9504,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 4 pcs matching RT175 1-to-1 (2 West + 2 East). SURPLUS: 2 pcs (can double as eave cleat if using pitched ET041/ET043 eave drip).",
+    "centerline_2d": [
+      [
+        0.4419,
+        1.9419
+      ],
+      [
+        0.4419,
+        0.4419
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "line8_pr138",
+    "filename": "Line8_PR138_PanelReceiver_Qty6_10ft",
+    "invoice_line": "Line 8",
+    "invoice_desc": "3/4\" x 1-1/8\" x 1-3/4\" x 4\" 24ga AEP Black",
+    "qty_invoiced": 6,
+    "unit_price": 40.0,
+    "aep_code": "PR138",
+    "aep_name": "Panel Receiver Trim (DSHP Gable)",
+    "aep_ref": "Arch_Trims_Flashings.pdf p. 121; DS-10 p. 14",
+    "stretch_out_in": 8.125,
+    "breaks": 5,
+    "hems": "1/2\" O.H. folded UP on left edge of 4\" base (verify on bundle); 3/4\" downturn lip leaves 1\" clear pocket",
+    "color_side": "Inside pocket (top of 4\" base)",
+    "length_in": 120.0,
+    "bbox_in": [
+      4.0875,
+      1.774,
+      120.0
+    ],
+    "qty_audit": "NEEDED: 2 pcs West roof gable + 2 pcs East = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Correctly built as PR138 1-3/4\", NOT Randi's pasted PR135 1\".",
+    "centerline_2d": [
+      [
+        0.5,
+        0.125
+      ],
+      [
+        0.0625,
+        0.125
+      ],
+      [
+        0.0183,
+        0.1067
+      ],
+      [
+        0.0,
+        0.0625
+      ],
+      [
+        0.0183,
+        0.0183
+      ],
+      [
+        0.0625,
+        0.0
+      ],
+      [
+        4.0625,
+        0.0
+      ],
+      [
+        4.0625,
+        1.75
+      ],
+      [
+        2.9375,
+        1.75
+      ],
+      [
+        2.9375,
+        1.0
+      ]
+    ]
+  },
+  {
+    "id": "aep_panel_18",
+    "filename": "AEP_DSHP_18in_StandingSeamPanel_10ft",
+    "invoice_line": "AEP Siding/Roof Order",
+    "invoice_desc": "18\" Design Span hp Panel (24ga AEP Matte Black)",
+    "qty_invoiced": null,
+    "unit_price": null,
+    "aep_code": "DSHP-18",
+    "aep_name": "18\" Design Span hp Standing Seam Panel",
+    "aep_ref": "DShp_Panel_Dimensions.pdf; Design_Span_hp_Install_Guide.pdf DS-01 p. 5",
+    "stretch_out_in": 23.0,
+    "breaks": 10,
+    "hems": "1-3/4\" female snap-lock rib (11/32\" crown, 1\" drop + hook) & 1-11/16\" male rib (1/8\" return + catch); 17-15/16\" flat pan",
+    "color_side": "Exterior top/front face (PVDF Matte Black)",
+    "length_in": 120.0,
+    "bbox_in": [
+      18.3053,
+      1.774,
+      120.0
+    ],
+    "qty_audit": "Separate AEP Span panel delivery (not on NW Metal Shop Invoice #4823). 18\" net coverage module.",
+    "centerline_2d": [
+      [
+        0.06,
+        0.52
+      ],
+      [
+        0.16,
+        0.72
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        1.75
+      ],
+      [
+        0.3438,
+        1.75
+      ],
+      [
+        0.3438,
+        0.0
+      ],
+      [
+        18.2812,
+        0.0
+      ],
+      [
+        18.2812,
+        1.6875
+      ],
+      [
+        18.1562,
+        1.6875
+      ],
+      [
+        18.1562,
+        1.12
+      ],
+      [
+        17.9413,
+        0.86
+      ],
+      [
+        18.0312,
+        0.8
+      ],
+      [
+        18.1412,
+        0.96
+      ]
+    ]
+  }
+]

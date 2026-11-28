@@ -1,0 +1,114 @@
+MYKROGARD CONSTRUCTION - NW METAL SHOP INVOICE #4823 1:1 CAD PART LIBRARY & QUANTITY AUDIT
+==========================================================================================
+Location: Orcas Island, WA 98245 | Roof Pitch: 8.5/12 (35.31 deg; 109.38 deg ridge peak)
+Material: 24ga (0.024") AEP Span Matte Black PVDF over ZINCALUME Steel, 10'-0" (120") pieces
+Invoice #4823 Total: 44 pieces | Subtotal $1,706.00 + Tax $177.42 = $1,883.42
+
+PART-BY-PART 1:1 CAD INVENTORY & TOPOLOGY AUDIT (ALL 0 NON-MANIFOLD EDGES)
+--------------------------------------------------------------------------
+
+[Line 1] RH162 - Ridge/Hip Cap (8.5/12 Pitch)
+  File       : Line1_RH162_RidgeCap_Qty2_10ft_8.5_12.step / .obj
+  Invoice    : 1/2" x 6" x 6" x 1/2" 24ga AEP Black | Qty 2 (@ $70.00)
+  Official   : Arch_Trims_Flashings.pdf p. 134; DS-13 p. 17
+  Geometry   : Stretch-out 13.0" | Breaks: 5 | Color: Top / Outside
+  Hems/Lips  : Two 1/2" Open Hems (O.H.) folded underneath
+  CAD Audit  : 52 verts, 28 faces, 78 edges, bbox (9.8689, 3.6082, 120.0) in, vol 38.1821 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 2 pcs (12'-4" ridge = 148" -> 2x 10' pcs w/ 6" lap). STATUS: EXACT MATCH.
+
+[Line 2] DF030 - Drip @ Soffit / Wall Base Flashing
+  File       : Line2_DF030_BaseDrip_Qty6_10ft.step / .obj
+  Invoice    : 4" x 1-3/4" x 1/2" x 3/8" 24ga AEP Black | Qty 6 (@ $36.00)
+  Official   : Email 2 p. 11; Arch_Trims_Flashings.pdf DF029 p. 30; DS-07 p. 11
+  Geometry   : Stretch-out 6.625" | Breaks: 4 | Color: Front / Top shelf
+  Hems/Lips  : 3/8" Open Hem (O.H.) under 1/2" @ 45 deg drip kick (NW Metal Shop spec)
+  CAD Audit  : 36 verts, 20 faces, 54 edges, bbox (2.1468, 4.4732, 120.0) in, vol 19.4511 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: ~4 pcs wall base (N+S+W walls ~38 LF) + 2 pcs window/door heads = 6 pcs. NOTE: NOT pitched roof eave drip (DS-03 uses ET041/ET043). DS-07 prefers 2" shelf (1/4" past 1-3/4" rib); 1-3/4" sits flush.
+
+[Line 3] ZC219 - Zee Closure (DSHP)
+  File       : Line3_ZC219_ZeeClosure_Qty6_10ft.step / .obj
+  Invoice    : 1-1/2" x 1-5/8" x 1-1/2" 24ga AEP Black | Qty 6 (@ $30.00)
+  Official   : Arch_Trims_Flashings.pdf p. 174; DS-13 p. 17; Email 2 p. 3
+  Geometry   : Stretch-out 4.625" | Breaks: 2 | Color: Outer web / top flange
+  Hems/Lips  : None (square edges)
+  CAD Audit  : 16 verts, 10 faces, 24 edges, bbox (3.0, 1.649, 120.0) in, vol 13.32 in3 (MANIFOLD OK)
+  Qty Audit  : TIGHT / POSSIBLE SHORTAGE: 6 pcs (60 LF) on hand. Roof ridge both sides = 25 LF (3-4 pcs) + 2 West corners (4 vertical runs x 8-9 ft = 32-36 LF = 4 pcs) = 60-65 LF! If using 2-pc eave transition (DS-18), short by 3-4 pcs.
+
+[Line 4] AT004 - Angle Trim (DSHP Gable Lock)
+  File       : Line4_AT004_AngleTrim_Qty6_10ft.step / .obj
+  Invoice    : 1-1/2" x 1-3/4" x 1/2" 24ga AEP Black | Qty 6 (@ $30.00)
+  Official   : Arch_Trims_Flashings.pdf p. 8; DS-10 p. 14
+  Geometry   : Stretch-out 3.75" | Breaks: 3 | Color: Inside of 90 deg angle (concealed under RT175)
+  Hems/Lips  : 1/2" Closed Hem (C.H.) folded UP on outer/right side of 1-3/4" leg
+  CAD Audit  : 32 verts, 18 faces, 48 edges, bbox (1.556, 1.797, 120.0) in, vol 10.9306 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 2 pcs West roof gable (or 4 pcs W+E roof gables). SURPLUS: 2-4 pcs (6 pcs on hand). Correctly built as AT004 1-3/4", NOT Randi's pasted AT005 2".
+
+[Line 5] OC111 - Outside Corner Cap
+  File       : Line5_OC111_OutsideCorner_Qty6_10ft.step / .obj
+  Invoice    : 1/2" x 4" x 4" x 1/2" 24ga AEP Black | Qty 6 (@ $50.00)
+  Official   : Arch_Trims_Flashings.pdf p. 109; Email 2 p. 3
+  Geometry   : Stretch-out 9.0" | Breaks: 5 | Color: Outside of 90 deg corner
+  Hems/Lips  : Two 1/2" Closed Hems (C.H.) folded inward
+  CAD Audit  : 52 verts, 28 faces, 78 edges, bbox (4.047, 4.047, 120.0) in, vol 26.1812 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 2 pcs (West NW & SW building corners; East ties to greenhouse). SURPLUS: 4 pcs ($200 spare stock usable for custom trims or future repairs).
+
+[Line 6] RT175 - Short Rake / Gable Trim (4" Face)
+  File       : Line6_RT175_ShortRakeTrim_Qty6_10ft.step / .obj
+  Invoice    : 4" x 4" x 3/4" x 1/2" 24ga AEP Black | Qty 6 (@ $55.00)
+  Official   : Arch_Trims_Flashings.pdf p. 141; DS-10 p. 14
+  Geometry   : Stretch-out 9.75" | Breaks: 6 | Color: Outside (top 4", fascia 4", outer 3/4" kick)
+  Hems/Lips  : Top 1/2" O.H. under 4" roof leg (verify on bundle) + bottom 1/2" O.H. hook behind 3/4" @ 135 deg kick
+  CAD Audit  : 56 verts, 30 faces, 84 edges, bbox (4.0875, 4.5736, 120.0) in, vol 28.8221 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 2 pcs West gable slopes (~6'-2" + overhang each) + 2 pcs East end = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Hooks 1-to-1 onto TC209.
+
+[Line 7] TC209 - Continuous Trim Cleat
+  File       : Line7_TC209_TrimCleat_Qty6_10ft.step / .obj
+  Invoice    : 1-1/2" x 5/8" 24ga AEP Black | Qty 6 (@ $20.00)
+  Official   : Arch_Trims_Flashings.pdf p. 166; DS-10 p. 14; DS-03 p. 7
+  Geometry   : Stretch-out 2.125" | Breaks: 1 | Color: Bottom/outer kick (concealed under RT175)
+  Hems/Lips  : None (135 deg outward kick engages RT175 bottom 1/2" O.H.)
+  CAD Audit  : 12 verts, 8 faces, 18 edges, bbox (0.4624, 1.9504, 120.0) in, vol 6.12 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 4 pcs matching RT175 1-to-1 (2 West + 2 East). SURPLUS: 2 pcs (can double as eave cleat if using pitched ET041/ET043 eave drip).
+
+[Line 8] PR138 - Panel Receiver Trim (DSHP Gable)
+  File       : Line8_PR138_PanelReceiver_Qty6_10ft.step / .obj
+  Invoice    : 3/4" x 1-1/8" x 1-3/4" x 4" 24ga AEP Black | Qty 6 (@ $40.00)
+  Official   : Arch_Trims_Flashings.pdf p. 121; DS-10 p. 14
+  Geometry   : Stretch-out 8.125" | Breaks: 5 | Color: Inside pocket (top of 4" base)
+  Hems/Lips  : 1/2" O.H. folded UP on left edge of 4" base (verify on bundle); 3/4" downturn lip leaves 1" clear pocket
+  CAD Audit  : 40 verts, 22 faces, 60 edges, bbox (4.0875, 1.774, 120.0) in, vol 23.7711 in3 (MANIFOLD OK)
+  Qty Audit  : NEEDED: 2 pcs West roof gable + 2 pcs East = 4 pcs. SURPLUS: 2 pcs (6 pcs on hand). Correctly built as PR138 1-3/4", NOT Randi's pasted PR135 1".
+
+[AEP Siding/Roof Order] DSHP-18 - 18" Design Span hp Standing Seam Panel
+  File       : AEP_DSHP_18in_StandingSeamPanel_10ft.step / .obj
+  Invoice    : 18" Design Span hp Panel (24ga AEP Matte Black) | Separate AEP order
+  Official   : DShp_Panel_Dimensions.pdf; Design_Span_hp_Install_Guide.pdf DS-01 p. 5
+  Geometry   : Stretch-out 23.0" | Breaks: 10 | Color: Exterior top/front face (PVDF Matte Black)
+  Hems/Lips  : 1-3/4" female snap-lock rib (11/32" crown, 1" drop + hook) & 1-11/16" male rib (1/8" return + catch); 17-15/16" flat pan
+  CAD Audit  : 52 verts, 28 faces, 78 edges, bbox (18.3053, 1.774, 120.0) in, vol 70.2676 in3 (MANIFOLD OK)
+  Qty Audit  : Separate AEP Span panel delivery (not on NW Metal Shop Invoice #4823). 18" net coverage module.
+
+[AEP Hardware] AEP_DSHP_18ga_ConcealedClip.step / .obj
+  Official   : Design_Span_hp_Install_Guide.pdf DS-02 p. 6 (18ga G-90 stamped concealed clip)
+  CAD Audit  : 20 verts, 12 faces, bbox (1.744, 1.748, 3.5) in (MANIFOLD OK)
+
+[MISSING REFERENCE - NOT ON INVOICE #4823] REF_MISSING_DS07_Waterfall_RibCover_8.5_12.step / .obj
+  Official   : Design_Span_hp_Install_Guide.pdf DS-07 p. 11 & DS-08 p. 12; TB #36 pp. 34-35
+  Note       : Required at EVERY standing seam (1 per 18" = ~18 caps for N+S 12'-4" eaves) if doing continuous Waterfall bend.
+
+CRITICAL MISSING ITEMS NOT ON INVOICE #4823
+-------------------------------------------
+1. Waterfall Rib Covers / Knee Caps (DS-07/DS-08): 0 on invoice (~18 needed if waterfalling N & S eaves).
+   OR Pitched Roof Eave Flashing (ET041/ET043, DS-03) + Joggle Cleat (JC095): 0 on invoice if doing standard eave overhang.
+2. Window & Door J-Trim / Casing (JT099/JT104): 0 on invoice (Jehnean requested 4-6 pcs in Nov 10 email, not invoiced).
+3. 4' x 10' Flat Matte Black 24ga Sheets (shed-to-greenhouse closure + custom waterfall caps): 0 on invoice (2 requested).
+4. ZC219 Zee Closure Shortage Risk: 6 pcs (60 LF) invoiced vs ~60-65 LF needed for Ridge (25 LF) + 2 West Corners (32-36 LF).
+
+CRITICAL ORCAS ISLAND MARINE & INSTALLATION RULES (AEP TECH BULLETINS)
+----------------------------------------------------------------------
+- TB #17 (p. 23): DO NOT use stainless steel fasteners or rivets directly in ZINCALUME steel in coastal/marine air.
+  Use zinc-alloy-capped (ZAC) / coated carbon steel fasteners and painted aluminum rivets (verify marine spec w/ AEP Tacoma 800-733-4955).
+- TB #17 (p. 23) & TB #20 (p. 27): NO GRAPHITE PENCILS on ZINCALUME steel (causes corrosion). Mark ONLY with felt-tip Sharpie ink.
+- TB #20 (p. 27) & TB #37 (pp. 36-37): NO abrasive cutoff saws; brush off all drill swarf/filings daily with stiff nylon brush.
+- TB #36 (pp. 34-35) & DS-07/DS-08: Continuous Waterfall fixes the panel at the eave -> MUST use FLOATING RIDGE (TB #36 Fig. 1)
+  and leave wall bottom unpinned with 1/4" min weepage clearance. Note AEP snow/ice caution on DS-07/DS-08.

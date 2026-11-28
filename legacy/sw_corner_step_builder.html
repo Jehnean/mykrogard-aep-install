@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SW Corner Step-by-Step 3D Siding CAD Builder</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    .pill-scroll::-webkit-scrollbar { height: 4px; }
+    .pill-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    canvas { touch-action: none; cursor: grab; display: block; }
+    canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2">
+    <!-- Row 1: Step Navigation + Camera Presets -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+      <div class="inline-flex items-center gap-1 text-xs">
+        <button id="btnPrev" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] hover:opacity-85 transition font-medium">Prev</button>
+        <button id="btnPlay" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition font-medium">Play 1-10</button>
+        <button id="btnNext" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] hover:opacity-85 transition font-medium">Next</button>
+        <span id="stepCounter" class="ml-1.5 font-mono text-[var(--muted-foreground)]">Step 1/10</span>
+      </div>
+      <div class="flex items-center gap-1 text-xs">
+        <button id="btnIso" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">SW Iso</button>
+        <button id="btnTop" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Top Plan</button>
+        <button id="btnClip" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Clips Zoom</button>
+        <button id="btnExport" class="px-2.5 py-0.5 rounded-full border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--card)] font-medium transition">Save PNG</button>
+      </div>
+    </div>
+
+    <!-- Row 2: 10 Step Pills -->
+    <div id="stepPills" class="pill-scroll flex items-center gap-1 overflow-x-auto pb-0.5 text-xs"></div>
+
+    <!-- Main 3D Stage + Step Guide Rail -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+      <!-- 3D Viewport -->
+      <div class="md:col-span-8 relative rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 316px;">
+        <canvas id="viewport" style="width: 100%; height: 316px;"></canvas>
+        <!-- Top-left Active Step Badge -->
+        <div class="pointer-events-none absolute top-2 left-2.5 flex items-center gap-1.5">
+          <span id="overlayStep" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+          <span id="overlayTitle" class="text-xs font-semibold text-[var(--foreground)]"></span>
+        </div>
+        <!-- Bottom-left Real Material Legend -->
+        <div class="pointer-events-none absolute bottom-2 left-2.5 flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] max-w-[63%]">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#8a919b"></span>Concrete</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#9c9472"></span>2" Insul</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#c4cdd8"></span>Hat/Girt</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#d9a638"></span>DSHP Clips</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#262a30"></span>Matte Black</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0ea5e9"></span>Active Step</span>
+        </div>
+        <!-- Bottom-right Explode + Highlight + Zoom -->
+        <div class="absolute bottom-2 right-2.5 flex items-center gap-1.5">
+          <button id="btnHi" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--background)] text-xs text-[var(--foreground)]" title="Highlight active step">Hi: On</button>
+          <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--background)] text-xs text-[var(--foreground)]">
+            <span class="text-[var(--muted-foreground)]">Expl</span>
+            <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-12 accent-[var(--primary)]" />
+          </label>
+          <div class="inline-flex items-center rounded-full border border-[var(--card-border)] bg-[var(--background)] text-xs overflow-hidden">
+            <button id="zoomOut" class="px-1.5 py-0.5 hover:bg-[var(--card)] text-[var(--foreground)]">-</button>
+            <button id="zoomIn" class="px-1.5 py-0.5 hover:bg-[var(--card)] text-[var(--foreground)] border-l border-[var(--card-border)]">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Detail Rail -->
+      <div class="md:col-span-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-2.5 flex flex-col justify-between text-xs" style="height: 316px; overflow-y: auto;">
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+            <div>
+              <div id="specTitle" class="font-semibold text-sm text-[var(--foreground)] leading-tight"></div>
+              <div id="specPart" class="text-[var(--muted-foreground)] mt-0.5 font-mono"></div>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2 py-1.5">
+            <div class="text-[var(--muted-foreground)]">Fastener &amp; Spacing</div>
+            <div id="specFastener" class="font-mono font-medium text-[var(--foreground)] mt-0.5"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div>
+              <span class="font-semibold text-[var(--foreground)]">Placement: </span>
+              <span id="specAction" class="text-[var(--muted-foreground)]"></span>
+            </div>
+            <div class="rounded-lg px-2 py-1.5 border border-[var(--warning)] text-[var(--foreground)]" style="background: color-mix(in srgb, var(--warning) 12%, transparent);">
+              <span class="font-semibold">Check: </span>
+              <span id="specCheck"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1.5 border-t border-[var(--card-border)] text-[var(--muted-foreground)] flex items-center justify-between">
+          <span class="font-mono text-[11px]" id="specSolid"></span>
+          <span>Orbit 360°</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SOUTHWEST CORNER 10-STEP 3D CAD WALKTHROUGH ENGINE
+    // Mirrors sw_corner_assembly.step 1:1 (scaled visually for crisp inspection)
+    // Coordinate mapping:
+    //   CAD +X (East / South Wall)  -> Viewer +X (right)
+    //   CAD +Y (North / West Wall)  -> Viewer -Z (back-left)
+    //   CAD +Z (Up)                 -> Viewer +Y (up)
+    // Standing outside facing SW corner: WEST WALL is LEFT, SOUTH WALL is RIGHT!
+    // =========================================================================
+    const canvas = document.getElementById('viewport');
+    const ctx = canvas.getContext('2d');
+
+    const MAT = {
+      CONCRETE: [138, 145, 155],
+      INSUL:    [156, 148, 114],
+      HITCH:    [74, 82, 94],
+      HAT:      [198, 207, 218],
+      GIRT:     [148, 165, 184],
+      VENT:     [170, 178, 188],
+      BLACK:    [38, 42, 48],
+      PRIMER:   [156, 166, 180],
+      CLIP:     [218, 166, 54],  // Gold-zinc highlight for Design Span hp clips
+      BUTYL:    [245, 158, 11],
+      ZSTEEL:   [72, 86, 106],
+      TOPBOX:   [56, 124, 168],
+      ACTIVE:   [14, 156, 224],  // Active step highlight
+      EDGE:     [200, 208, 218]
+    };
+
+    const STEPS = [
+      {
+        n: 1, short: '1. Concrete',
+        title: 'Concrete SW Corner Core',
+        part: 'Existing Structure (South & West Walls)',
+        fastener: 'Concrete anchors for Hitch clips in Step 2',
+        action: 'Standing outside facing the SW corner: West wall is to your LEFT (ends here), South wall is to your RIGHT (starts left-to-right here toward French doors).',
+        check: 'Verify concrete corner is plumb and clean; apply liquid/sheet WRB air barrier per spec before insulation.',
+        solid: 'Step01_Concrete_Wall_*',
+        cam: { yaw: -38, pitch: 24, zoom: 0.78 },
+        labels: [
+          { p: [10, -10.5, 2], t: 'SOUTH WALL (Starts L -> R)' },
+          { p: [-4, -10.5, -8], t: 'WEST WALL (Ends here)' },
+          { p: [0, 10.5, 0], t: 'Concrete SW Corner (0,0)' }
+        ]
+      },
+      {
+        n: 2, short: '2. Insul + Hitch',
+        title: '2" Rigid Insulation + Longboard Hitch Clips',
+        part: '2" Continuous Insul + Hitch Thermal Clips',
+        fastener: 'Concrete masonry anchors through Hitch clips @ 24" O.C. horiz.',
+        action: 'Anchor Hitch clips to concrete along horizontal girt rows (bottom row @ 3.5" up, then <= 24" O.C. vertically). Wrap 2" insulation tightly around SW corner (+2" past concrete on both faces).',
+        check: 'Tape insulation corner seam tightly so zero air bypasses behind the rainscreen.',
+        solid: 'Step02_Insulation + HitchClip',
+        cam: { yaw: -38, pitch: 24, zoom: 0.78 },
+        labels: [
+          { p: [-2.2, 10.5, 2.2], t: '2" Insul Wraps Corner' },
+          { p: [7.0, -5.5, 1.0], t: 'Longboard Hitch Clips' }
+        ]
+      },
+      {
+        n: 3, short: '3. Hat + Girts',
+        title: '1" Hat Channels + 3/4" Girts + Corner Angle',
+        part: '16ga Galvalume Hat (1") + Longboard Girts (3/4")',
+        fastener: 'Lock girts into Hitch clips; vertical 16ga corner backing angle',
+        action: 'Install horizontal 1" hat channels & nested 3/4" metal girts across 4 rows (bottom @ 3.5", spacing <= 24" O.C., top @ eave). Run a continuous vertical 16ga steel corner angle at the SW corner (-3" past concrete).',
+        check: 'CRITICAL: Vertical steel corner backing gives ZC219 continuous metal to screw into @ 12" O.C. vertically.',
+        solid: 'Step03_Hat + Girt + CornerBacking',
+        cam: { yaw: -38, pitch: 24, zoom: 0.78 },
+        labels: [
+          { p: [11, 2.8, 3.3], t: '1" Hat + 3/4" Metal Girts' },
+          { p: [-3.2, 9.8, 3.2], t: 'Vertical Corner Steel Backing' }
+        ]
+      },
+      {
+        n: 4, short: '4. Vent Strip',
+        title: '3" Bottom Rainscreen Bug / Vent Base Strip',
+        part: 'Perforated Metal Vent Strip (Field Add)',
+        fastener: 'Fasten to concrete / bottom girt @ 16" O.C.',
+        action: 'Span a 3" (or 3-3/4" if stacked) perforated metal bug/vent strip across the bottom from concrete out to the outer girt plane on both South and West walls.',
+        check: 'DF030 only covers the 1-3/4" siding depth. This vent strip keeps rodents out of the 2" insulation and hat cavity while letting moisture drain.',
+        solid: 'Step04_Base_Vent_Bug_Strip',
+        cam: { yaw: -38, pitch: 18, zoom: 0.85 },
+        labels: [
+          { p: [6.0, -10.4, 2.0], t: '3" Perforated Bug/Vent Strip' }
+        ]
+      },
+      {
+        n: 5, short: '5. DF030 Base',
+        title: 'DF030 Base Flashing (Mitered SW Corner)',
+        part: 'Invoice L2: 4" x 1-3/4" x 1/2"@45° x 3/8" O.H.',
+        fastener: '#10-16 x 1" SD Pancake Head @ 12" O.C. into bottom girt',
+        action: 'Fasten DF030 dead-level onto the front face of the bottom 3/4" steel girt (3" out from concrete) on both walls. Notch and 45° miter/fold cleanly around SW corner with black polyurethane caulk.',
+        check: 'Use STEEL self-drilling #10-16 pancake screws (ASC Fastener #5) - NOT wood screws!',
+        solid: 'Step05_DF030_BaseFlashing',
+        cam: { yaw: -38, pitch: 18, zoom: 0.88 },
+        labels: [
+          { p: [-5.1, -9.8, 5.1], t: 'DF030 Mitered SW Corner' },
+          { p: [8.0, -9.4, 5.2], t: '1-3/4" Shelf Matches Rib' }
+        ]
+      },
+      {
+        n: 6, short: '6. South Panel #1',
+        title: 'Start South Wall Panel #1 (Left to Right!)',
+        part: '18" AEP Design Span hp (Left Female Rib Ripped Off)',
+        fastener: 'Pin TOP flat pan to top steel girt (2-3x #10-16 SD screws)',
+        action: 'Snap a plumb line. Rip the LEFT female rib off Panel #1 so its flat pan starts flush at the SW corner girt, leaving its RIGHT male seam rib well past the corner (e.g. 12"-16" right). Hold bottom 1/4" above DF030.',
+        check: 'DO NOT leave a 1-3/4" rib inside the first 3" of the corner (ZC219 needs a flat pan). DO NOT pin the bottom!',
+        solid: 'Step06_South_Panel1_Starter',
+        cam: { yaw: -28, pitch: 20, zoom: 0.80 },
+        labels: [
+          { p: [-2.8, 4.0, 3.5], t: 'Left Edge Ripped Flat @ Corner' },
+          { p: [7.5, 4.5, 5.2], t: 'Right Male Rib (Gets Clips)' },
+          { p: [3.0, -8.5, 4.8], t: '1/4" Drain / Expansion Gap' }
+        ]
+      },
+      {
+        n: 7, short: '7. Panel Clips',
+        title: 'Attach Design Span hp Clips on Male Seam Rib',
+        part: '18ga Galvanized DSHP Concealed Clips (Gold Highlight)',
+        fastener: '2x #10-16 x 1" SD Pancake screws/clip into 3/4" steel girts',
+        action: 'Hook concealed clips over Panel #1\'s RIGHT male seam leg at EVERY horizontal metal girt row. Bottom clip must be max 8" from bottom of panel; intermediate spacing <= 24" O.C.',
+        check: 'Min. 3/16" screw thread projection through 16ga steel girt (ASC p.10 Fastener #5). Do NOT overdrive or twist clip.',
+        solid: 'Step07_DSHP_Clip_Seam1_Row*',
+        cam: { yaw: -14, pitch: 18, zoom: 1.08 },
+        labels: [
+          { p: [8.4, -7.2, 4.5], t: 'Bottom Clip <= 8" From Base' },
+          { p: [8.4, 2.5, 4.5], t: 'Clips @ Every Girt (<=24" O.C.)' },
+          { p: [8.4, 8.8, 4.5], t: '2x #10-16 SD Screws / Clip' }
+        ]
+      },
+      {
+        n: 8, short: '8. Panel #2 + West',
+        title: 'Snap Panel #2 (Bottom-to-Top) + Finish West Wall',
+        part: '18" AEP Design Span hp Panels (Both Walls)',
+        fastener: 'Top pin + clips on each male rib @ every horizontal girt',
+        action: 'Align South Panel #2 left female edge over Panel #1 male rib + clips, keep 1/4" bottom gap, snap together BOTTOM TO TOP ONLY. On West wall (left), end final panel ripped flat at SW corner girt (keep last rib >= 4" north).',
+        check: 'Never snap seams from both ends toward the middle (traps buckles). Keep both corner edges flat.',
+        solid: 'Step08_South_Panel2 + West_End',
+        cam: { yaw: -38, pitch: 22, zoom: 0.72 },
+        labels: [
+          { p: [7.6, 5.2, 5.2], t: 'Seam Snapped Bottom -> Top' },
+          { p: [14.5, 0.0, 4.0], t: '18" Panel #2 -> French Doors' },
+          { p: [-5.2, 4.0, -5.5], t: 'West Last Rib >= 4" Back' }
+        ]
+      },
+      {
+        n: 9, short: '9. Butyl + ZC219',
+        title: 'Continuous Butyl Tape + 2x Vertical ZC219',
+        part: 'Invoice L3: ZC219 (1-1/2" x 1-5/8" x 1-1/2") + Butyl Tape',
+        fastener: '#10-16 x 1" SD Pancake Head @ 12" O.C. into vertical corner girt',
+        action: 'Run continuous 3/16" x 7/8" butyl tape down both flat panel edges at the SW corner. Set 2 vertical ZC219 strips over the tape (1-5/8" web + 1/8" tape = 1-3/4" flush with ribs) and screw into vertical steel corner backing.',
+        check: 'AEP Email 2 p.3 detail: ZC219 outer 1-1/2" flanges point toward the corner apex so OC111 hides them completely.',
+        solid: 'Step09_ButylTape + ZC219',
+        cam: { yaw: -40, pitch: 24, zoom: 0.85 },
+        labels: [
+          { p: [-2.0, 9.6, 5.2], t: 'South ZC219 (#10-16 @ 12")' },
+          { p: [-5.2, 9.6, 2.0], t: 'West ZC219 (#10-16 @ 12")' },
+          { p: [-1.4, -3.5, 3.6], t: 'Continuous Butyl Tape' }
+        ]
+      },
+      {
+        n: 10, short: '10. OC111 + Top',
+        title: 'Cap Corner w/ OC111 + Close Top of Walls',
+        part: 'Invoice L5: OC111 (1/2"x4"x4"x1/2") + Top U-Receiver',
+        fastener: '1/8" x 1/8" Matte Black stainless pop rivets @ 12" O.C.',
+        action: 'Wrap OC111 tightly over both ZC219 outer flanges and pop-rivet into ZC219 on both South and West faces @ 12" O.C. Close top of walls (over pinned panel tops) with open 1-7/8" Box U-channel (or AT004 if black faces out).',
+        check: 'Done! Zero exposed screws on siding pans, clean 4"x4" boxed corner look, full rainscreen ventilation preserved.',
+        solid: 'Step10_OC111 + Top_Wall_Trim',
+        cam: { yaw: -40, pitch: 24, zoom: 0.78 },
+        labels: [
+          { p: [-5.1, 8.8, 5.1], t: 'OC111 (1/8" Rivets @ 12" O.C.)' },
+          { p: [6.0, 10.6, 5.1], t: 'Top Wall Open U-Receiver' },
+          { p: [8.0, -9.8, 5.2], t: 'DF030 Base Flashing' }
+        ]
+      }
+    ];
+
+    // 3D Geometry Helpers
+    const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const norm = (a) => { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+
+    // Convert CAD (x=East, y=North, z=Up in scaled model units) -> Viewer (vx=x, vy=z-centerZ, vz=-y)
+    // Scale: horizontal = 1 unit per ~1.6" (compact corner section), vertical = -9.5 .. +9.5 (representing 0" .. 96")
+    function cadPt(x, y, z) { return [x, z, -y]; }
+
+    function addBox(list, x0, y0, z0, x1, y1, z1, rgb, step, sub = 1, wire = true) {
+      const dx = (x1-x0)/sub, dy = (y1-y0)/sub, dz = (z1-z0)/sub;
+      for (let ix=0; ix<sub; ix++) for (let iz=0; iz<sub; iz++) {
+        const xa=x0+ix*dx, xb=xa+dx, za=z0+iz*dz, zb=za+dz;
+        list.push({ pts:[cadPt(xa,y0,za),cadPt(xb,y0,za),cadPt(xb,y0,zb),cadPt(xa,y0,zb)], rgb, step, wire });
+        list.push({ pts:[cadPt(xb,y1,za),cadPt(xa,y1,za),cadPt(xa,y1,zb),cadPt(xb,y1,zb)], rgb, step, wire });
+      }
+      for (let iy=0; iy<sub; iy++) for (let iz=0; iz<sub; iz++) {
+        const ya=y0+iy*dy, yb=ya+dy, za=z0+iz*dz, zb=za+dz;
+        list.push({ pts:[cadPt(x0,yb,za),cadPt(x0,ya,za),cadPt(x0,ya,zb),cadPt(x0,yb,zb)], rgb, step, wire });
+        list.push({ pts:[cadPt(x1,ya,za),cadPt(x1,yb,za),cadPt(x1,yb,zb),cadPt(x1,ya,zb)], rgb, step, wire });
+      }
+      for (let ix=0; ix<sub; ix++) for (let iy=0; iy<sub; iy++) {
+        const xa=x0+ix*dx, xb=xa+dx, ya=y0+iy*dy, yb=ya+dy;
+        list.push({ pts:[cadPt(xa,ya,z1),cadPt(xb,ya,z1),cadPt(xb,yb,z1),cadPt(xa,yb,z1)], rgb, step, wire });
+        list.push({ pts:[cadPt(xa,yb,z0),cadPt(xb,yb,z0),cadPt(xb,ya,z0),cadPt(xa,ya,z0)], rgb, step, wire });
+      }
+    }
+
+    // Extrude a 2D polyline in XY vertically along Z from z0..z1 (in CAD coords)
+    function addVerticalSheet(list, ptsXY, z0, z1, rgbFront, rgbBack, step, segs = 5, thick = 0.09, colorSide = 1) {
+      const n = ptsXY.length, half = thick * 0.5;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        let nx = 0, ny = 0;
+        if (i === 0) {
+          const dx = ptsXY[1][0]-ptsXY[0][0], dy = ptsXY[1][1]-ptsXY[0][1], L = Math.hypot(dx,dy)||1;
+          nx = (-dy/L)*colorSide; ny = (dx/L)*colorSide;
+        } else if (i === n - 1) {
+          const dx = ptsXY[i][0]-ptsXY[i-1][0], dy = ptsXY[i][1]-ptsXY[i-1][1], L = Math.hypot(dx,dy)||1;
+          nx = (-dy/L)*colorSide; ny = (dx/L)*colorSide;
+        } else {
+          const dx1 = ptsXY[i][0]-ptsXY[i-1][0], dy1 = ptsXY[i][1]-ptsXY[i-1][1], L1 = Math.hypot(dx1,dy1)||1;
+          const n1x = (-dy1/L1)*colorSide, n1y = (dx1/L1)*colorSide;
+          const dx2 = ptsXY[i+1][0]-ptsXY[i][0], dy2 = ptsXY[i+1][1]-ptsXY[i][1], L2 = Math.hypot(dx2,dy2)||1;
+          const n2x = (-dy2/L2)*colorSide, n2y = (dx2/L2)*colorSide;
+          let bx = n1x + n2x, by = n1y + n2y, bL = Math.hypot(bx,by);
+          if (bL < 0.05) { nx = n1x; ny = n1y; }
+          else { bx/=bL; by/=bL; const sc = Math.min(1.45, 1/Math.max(0.55, bx*n1x+by*n1y)); nx=bx*sc; ny=by*sc; }
+        }
+        fr.push([ptsXY[i][0]+nx*half, ptsXY[i][1]+ny*half]);
+        bk.push([ptsXY[i][0]-nx*half, ptsXY[i][1]-ny*half]);
+      }
+      const dz = (z1 - z0) / segs;
+      for (let s = 0; s < segs; s++) {
+        const za = z0 + s*dz, zb = za + dz;
+        for (let i = 0; i < n - 1; i++) {
+          list.push({ pts:[cadPt(fr[i][0],fr[i][1],za),cadPt(fr[i+1][0],fr[i+1][1],za),cadPt(fr[i+1][0],fr[i+1][1],zb),cadPt(fr[i][0],fr[i][1],zb)], rgb:rgbFront, step, wire:true });
+          list.push({ pts:[cadPt(bk[i][0],bk[i][1],za),cadPt(bk[i][0],bk[i][1],zb),cadPt(bk[i+1][0],bk[i+1][1],zb),cadPt(bk[i+1][0],bk[i+1][1],za)], rgb:rgbBack, step, wire:true });
+        }
+      }
+      // Top & bottom cap edges
+      for (const ze of [z0, z1]) {
+        for (let i = 0; i < n - 1; i++) {
+          list.push({ pts:[cadPt(fr[i][0],fr[i][1],ze),cadPt(fr[i+1][0],fr[i+1][1],ze),cadPt(bk[i+1][0],bk[i+1][1],ze),cadPt(bk[i][0],bk[i][1],ze)], rgb:MAT.EDGE, step, wire:false, edge:true });
+        }
+      }
+    }
+
+    // Extrude a horizontal flashing/girt along South (+X) or West (+Y) wall
+    function addHorizSheetSouth(list, ptsYZ, x0, x1, rgbFront, rgbBack, step, segs = 4, miterLeft = false) {
+      const n = ptsYZ.length, half = 0.045;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        const pPrev = ptsYZ[Math.max(0, i-1)], pNext = ptsYZ[Math.min(n-1, i+1)];
+        const dy = pNext[0]-pPrev[0], dz = pNext[1]-pPrev[1], L = Math.hypot(dy,dz)||1;
+        const ny = -dz/L, nz = dy/L;
+        fr.push([ptsYZ[i][0]+ny*half, ptsYZ[i][1]+nz*half]);
+        bk.push([ptsYZ[i][0]-ny*half, ptsYZ[i][1]-nz*half]);
+      }
+      for (let s = 0; s < segs; s++) {
+        const t0 = s/segs, t1 = (s+1)/segs;
+        for (let i = 0; i < n - 1; i++) {
+          const xStart0 = miterLeft ? fr[i][0] : x0, xStart1 = miterLeft ? fr[i+1][0] : x0;
+          const xa0 = xStart0 + (x1 - xStart0)*t0, xb0 = xStart0 + (x1 - xStart0)*t1;
+          const xa1 = xStart1 + (x1 - xStart1)*t0, xb1 = xStart1 + (x1 - xStart1)*t1;
+          list.push({ pts:[cadPt(xa0,fr[i][0],fr[i][1]),cadPt(xa1,fr[i+1][0],fr[i+1][1]),cadPt(xb1,fr[i+1][0],fr[i+1][1]),cadPt(xb0,fr[i][0],fr[i][1])], rgb:rgbFront, step, wire:true });
+          list.push({ pts:[cadPt(xa0,bk[i][0],bk[i][1]),cadPt(xb0,bk[i][0],bk[i][1]),cadPt(xb1,bk[i+1][0],bk[i+1][1]),cadPt(xa1,bk[i+1][0],bk[i+1][1])], rgb:rgbBack, step, wire:true });
+        }
+      }
+    }
+
+    function addHorizSheetWest(list, ptsXZ, y0, y1, rgbFront, rgbBack, step, segs = 4, miterBottom = false) {
+      const n = ptsXZ.length, half = 0.045;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        const pPrev = ptsXZ[Math.max(0, i-1)], pNext = ptsXZ[Math.min(n-1, i+1)];
+        const dx = pNext[0]-pPrev[0], dz = pNext[1]-pPrev[1], L = Math.hypot(dx,dz)||1;
+        const nx = -dz/L, nz = dx/L;
+        fr.push([ptsXZ[i][0]+nx*half, ptsXZ[i][1]+nz*half]);
+        bk.push([ptsXZ[i][0]-nx*half, ptsXZ[i][1]-nz*half]);
+      }
+      for (let s = 0; s < segs; s++) {
+        const t0 = s/segs, t1 = (s+1)/segs;
+        for (let i = 0; i < n - 1; i++) {
+          const yStart0 = miterBottom ? fr[i][0] : y0, yStart1 = miterBottom ? fr[i+1][0] : y0;
+          const ya0 = yStart0 + (y1 - yStart0)*t0, yb0 = yStart0 + (y1 - yStart0)*t1;
+          const ya1 = yStart1 + (y1 - yStart1)*t0, yb1 = yStart1 + (y1 - yStart1)*t1;
+          list.push({ pts:[cadPt(fr[i][0],ya0,fr[i][1]),cadPt(fr[i+1][0],ya1,fr[i+1][1]),cadPt(fr[i+1][0],yb1,fr[i+1][1]),cadPt(fr[i][0],yb0,fr[i][1])], rgb:rgbFront, step, wire:true });
+          list.push({ pts:[cadPt(bk[i][0],ya0,bk[i][1]),cadPt(bk[i][0],yb0,bk[i][1]),cadPt(bk[i+1][0],yb1,bk[i+1][1]),cadPt(bk[i+1][0],ya1,bk[i+1][1])], rgb:rgbBack, step, wire:true });
+        }
+      }
+    }
+
+    // Build all geometry up to current step N with optional explode factor e (0..1)
+    function buildScene(maxStep, ex) {
+      const faces = [];
+      const e = ex * 2.2;
+      const zBot = -9.5, zTop = 9.5;
+      const sLen = 17.5, wLen = 11.5;
+      const girtZs = [-7.8, -2.6, 2.6, 7.8]; // 4 proportional rows (bottom, mid1, mid2, top)
+
+      // STEP 1: Structural Concrete SW Corner (X: 0..sLen, Y: 0..wLen, 3.2 thick concrete walls)
+      if (maxStep >= 1) {
+        addBox(faces, 0, 0, zBot, sLen, 3.2, zTop, MAT.CONCRETE, 1, 2);
+        addBox(faces, 0, 3.2, zBot, 3.2, wLen, zTop, MAT.CONCRETE, 1, 2);
+      }
+
+      // STEP 2: 2" Rigid Continuous Insulation + Longboard Hitch Clips
+      if (maxStep >= 2) {
+        const ei = e * 0.25;
+        addBox(faces, -2.0 - ei, -2.0 - ei, zBot, sLen, -ei, zTop, MAT.INSUL, 2, 2);
+        addBox(faces, -2.0 - ei, -ei, zBot, -ei, wLen, zTop, MAT.INSUL, 2, 1);
+        for (const gz of girtZs) {
+          for (const cx of [2.0, 9.5, 15.5]) {
+            addBox(faces, cx - 0.55, -2.04 - ei*0.5, gz - 0.65, cx + 0.55, 0, gz + 0.65, MAT.HITCH, 2, 1);
+          }
+          for (const cy of [2.0, 8.5]) {
+            addBox(faces, -2.04 - ei*0.5, cy - 0.55, gz - 0.65, 0, cy + 0.55, gz + 0.65, MAT.HITCH, 2, 1);
+          }
+        }
+      }
+
+      // STEP 3: 1" Galvalume Hat Channels + Nested 3/4" Longboard Metal Girts + Vertical Corner Steel Backing
+      const eg = e * 0.65;
+      if (maxStep >= 3) {
+        const hatBase = -2.02 - eg;
+        for (const gz of girtZs) {
+          // South 1" Hat + 3/4" Girt
+          const hatS = [[hatBase, gz-0.95],[hatBase, gz-0.55],[hatBase-1.0, gz-0.55],[hatBase-1.0, gz+0.55],[hatBase, gz+0.55],[hatBase, gz+0.95]];
+          const girtS = [[hatBase-0.25, gz-0.42],[hatBase-0.25, gz-0.26],[hatBase-0.96, gz-0.26],[hatBase-0.96, gz+0.26],[hatBase-0.25, gz+0.26],[hatBase-0.25, gz+0.42]];
+          addHorizSheetSouth(faces, hatS, -2.96 - eg, sLen, MAT.HAT, MAT.HAT, 3, 3);
+          addHorizSheetSouth(faces, girtS, -2.96 - eg, sLen, MAT.GIRT, MAT.GIRT, 3, 3);
+
+          // West 1" Hat + 3/4" Girt
+          const hatW = [[hatBase, gz-0.95],[hatBase, gz-0.55],[hatBase-1.0, gz-0.55],[hatBase-1.0, gz+0.55],[hatBase, gz+0.55],[hatBase, gz+0.95]];
+          const girtW = [[hatBase-0.25, gz-0.42],[hatBase-0.25, gz-0.26],[hatBase-0.96, gz-0.26],[hatBase-0.96, gz+0.26],[hatBase-0.25, gz+0.26],[hatBase-0.25, gz+0.42]];
+          addHorizSheetWest(faces, hatW, -2.96 - eg, wLen, MAT.HAT, MAT.HAT, 3, 2);
+          addHorizSheetWest(faces, girtW, -2.96 - eg, wLen, MAT.GIRT, MAT.GIRT, 3, 2);
+        }
+        // Vertical 16ga Steel Corner Backing Angle right at SW corner (-3.0, -3.0)
+        const cAng = [[-1.5 - eg, -3.0 - eg], [-3.0 - eg, -3.0 - eg], [-3.0 - eg, -1.5 - eg]];
+        addVerticalSheet(faces, cAng, zBot, zTop, MAT.GIRT, MAT.GIRT, 3, 4, 0.12, -1);
+      }
+
+      // STEP 4: 3" Perforated Rainscreen Bug/Vent Base Strip
+      if (maxStep >= 4) {
+        addBox(faces, -3.0 - eg, -3.0 - eg, zBot - 0.16, sLen, 0, zBot, MAT.VENT, 4, 2);
+        addBox(faces, -3.0 - eg, 0, zBot - 0.16, 0, wLen, zBot, MAT.VENT, 4, 1);
+      }
+
+      // STEP 5: DF030 Base Flashing (mitered cleanly at SW corner)
+      const edf = e * 0.9;
+      if (maxStep >= 5) {
+        const y0 = -3.06 - edf;
+        const c = 0.7071;
+        const dfPts = [
+          [y0, zBot + 2.2],
+          [y0, zBot],
+          [y0 - 1.75, zBot],
+          [y0 - 1.75 - 0.5*c, zBot - 0.5*c],
+          [y0 - 1.75 - 0.2*c, zBot - 0.2*c - 0.12]
+        ];
+        addHorizSheetSouth(faces, dfPts, y0, sLen, MAT.BLACK, MAT.PRIMER, 5, 4, true);
+        addHorizSheetWest(faces, dfPts, y0, wLen, MAT.BLACK, MAT.PRIMER, 5, 3, true);
+      }
+
+      // STEP 6: South Wall Starting Panel #1 (Left-to-Right from SW Corner; left female rib ripped flat!)
+      const ep = e * 1.15;
+      const yPan = -3.12 - ep;
+      const xPanW = -3.12 - ep;
+      const seam1X = 7.4;
+      const seam2X = 15.8;
+      if (maxStep >= 6) {
+        const p1 = [
+          [-2.95 - ep, yPan],
+          [seam1X - 0.12, yPan],
+          [seam1X - 0.12, yPan - 1.75],
+          [seam1X + 0.16, yPan - 1.75],
+          [seam1X + 0.16, yPan - 1.35]
+        ];
+        addVerticalSheet(faces, p1, zBot + 0.32, zTop - 0.2, MAT.BLACK, MAT.PRIMER, 6, 5, 0.08, -1);
+      }
+
+      // STEP 7: Design Span hp 18ga Concealed Clips hooked onto Panel #1 Male Seam Rib @ EVERY girt row!
+      if (maxStep >= 7) {
+        const yCl = yPan + 0.02;
+        const clipPts = [
+          [seam1X + 1.25, yCl],
+          [seam1X + 0.18, yCl],
+          [seam1X + 0.18, yCl - 1.78],
+          [seam1X - 0.14, yCl - 1.78],
+          [seam1X - 0.14, yCl - 1.42]
+        ];
+        for (const gz of girtZs) {
+          addVerticalSheet(faces, clipPts, gz - 0.65, gz + 0.65, MAT.CLIP, MAT.CLIP, 7, 1, 0.10, -1);
+        }
+      }
+
+      // STEP 8: South Panel #2 (18" snapped bottom-to-top) + Seam #2 Clips + West Wall Ending Panel (flat at SW corner)
+      if (maxStep >= 8) {
+        const p2 = [
+          [seam1X - 0.18, yPan - 1.40],
+          [seam1X - 0.18, yPan - 1.82],
+          [seam1X + 0.24, yPan - 1.82],
+          [seam1X + 0.24, yPan],
+          [seam2X - 0.12, yPan],
+          [seam2X - 0.12, yPan - 1.75],
+          [seam2X + 0.16, yPan - 1.75],
+          [seam2X + 0.16, yPan - 1.35]
+        ];
+        addVerticalSheet(faces, p2, zBot + 0.32, zTop - 0.2, MAT.BLACK, MAT.PRIMER, 8, 5, 0.08, -1);
+        // Seam #2 clips + Panel #3 continuation
+        const clip2 = [
+          [seam2X + 1.15, yPan + 0.02], [seam2X + 0.18, yPan + 0.02],
+          [seam2X + 0.18, yPan - 1.78], [seam2X - 0.14, yPan - 1.78]
+        ];
+        for (const gz of girtZs) {
+          addVerticalSheet(faces, clip2, gz - 0.65, gz + 0.65, MAT.CLIP, MAT.CLIP, 8, 1, 0.09, -1);
+        }
+        const p3 = [[seam2X - 0.18, yPan - 1.82], [seam2X + 0.24, yPan - 1.82], [seam2X + 0.24, yPan], [sLen, yPan]];
+        addVerticalSheet(faces, p3, zBot + 0.32, zTop - 0.2, MAT.BLACK, MAT.PRIMER, 8, 4, 0.08, -1);
+
+        // West Wall Ending Panel (arrives left-to-right from North -> South, flat end at SW corner!)
+        const westRibY = 5.4;
+        const pw = [
+          [xPanW, wLen],
+          [xPanW, westRibY + 0.18],
+          [xPanW - 1.78, westRibY + 0.18],
+          [xPanW - 1.78, westRibY - 0.18],
+          [xPanW, westRibY - 0.18],
+          [xPanW, -2.95 - ep]
+        ];
+        addVerticalSheet(faces, pw, zBot + 0.32, zTop - 0.2, MAT.BLACK, MAT.PRIMER, 8, 5, 0.08, 1);
+      }
+
+      // STEP 9: Continuous Butyl Tape + 2x Vertical ZC219 Z-Closures
+      const ez = e * 1.55;
+      if (maxStep >= 9) {
+        const yB = -3.18 - ez, xB = -3.18 - ez;
+        addBox(faces, -2.95 - ep, yB - 0.14, zBot + 0.32, -1.45 - ep, yB, zTop - 0.2, MAT.BUTYL, 9, 1, false);
+        addBox(faces, xB - 0.14, -2.95 - ep, zBot + 0.32, xB, -1.45 - ep, zTop - 0.2, MAT.BUTYL, 9, 1, false);
+
+        const zcS = [[-1.45 - ep, yB - 0.16], [-2.95 - ep, yB - 0.16], [-2.95 - ep, yB - 1.78], [-4.45 - ep, yB - 1.78]];
+        const zcW = [[xB - 0.16, -1.45 - ep], [xB - 0.16, -2.95 - ep], [xB - 1.78, -2.95 - ep], [xB - 1.78, -4.45 - ep]];
+        addVerticalSheet(faces, zcS, zBot + 0.32, zTop - 0.2, MAT.ZSTEEL, MAT.PRIMER, 9, 4, 0.08, 1);
+        addVerticalSheet(faces, zcW, zBot + 0.32, zTop - 0.2, MAT.ZSTEEL, MAT.PRIMER, 9, 4, 0.08, -1);
+      }
+
+      // STEP 10: OC111 Outside Corner Cap + Top-of-Wall Box Receiver Trim
+      if (maxStep >= 10) {
+        const eo = e * 2.05;
+        const ap = -4.98 - eo;
+        const ocPts = [
+          [ap + 3.5, ap + 0.10], [ap + 4.0, ap + 0.10], [ap + 4.0, ap],
+          [ap, ap],
+          [ap, ap + 4.0], [ap + 0.10, ap + 4.0], [ap + 0.10, ap + 3.5]
+        ];
+        addVerticalSheet(faces, ocPts, zBot + 0.15, zTop + 0.1, MAT.BLACK, MAT.PRIMER, 10, 5, 0.09, 1);
+
+        // Top-of-wall Open 1-7/8" Box U-Receiver (conceals top pinning screws)
+        const topY = -3.08 - ep;
+        const topPts = [[topY, zTop + 0.6], [topY, zTop + 0.15], [topY - 1.92, zTop + 0.15], [topY - 1.92, zTop - 1.35]];
+        addHorizSheetSouth(faces, topPts, topY, sLen, MAT.TOPBOX, MAT.PRIMER, 10, 4, true);
+        addHorizSheetWest(faces, topPts, topY, wLen, MAT.TOPBOX, MAT.PRIMER, 10, 3, true);
+      }
+
+      return faces;
+    }
+
+    // State
+    let state = { step: 7, yaw: -38, pitch: 22, zoom: 0.78, explode: 0.0, hi: true, playing: false };
+    let playTimer = null;
+
+    function getStep() { return STEPS[state.step - 1]; }
+
+    function renderPills() {
+      const wrap = document.getElementById('stepPills');
+      wrap.innerHTML = '';
+      for (const s of STEPS) {
+        const b = document.createElement('button');
+        const active = state.step === s.n;
+        const done = s.n < state.step;
+        b.className = 'shrink-0 px-2 py-0.5 rounded-full border transition font-medium ' + (
+          active ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : done ? 'border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)]'
+          : 'border-[var(--card-border)] bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        );
+        b.textContent = s.short;
+        b.onclick = () => { stopPlay(); setStep(s.n, true); };
+        wrap.appendChild(b);
+      }
+      document.getElementById('stepCounter').textContent = `Step ${state.step}/10`;
+    }
+
+    function renderSpec() {
+      const s = getStep();
+      document.getElementById('overlayStep').textContent = `Step ${s.n}/10`;
+      document.getElementById('overlayTitle').textContent = s.title;
+      document.getElementById('specTitle').textContent = s.title;
+      document.getElementById('specPart').textContent = s.part;
+      document.getElementById('specFastener').textContent = s.fastener;
+      document.getElementById('specAction').textContent = s.action;
+      document.getElementById('specCheck').textContent = s.check;
+      document.getElementById('specSolid').textContent = s.solid;
+    }
+
+    function setStep(n, updateCam = false) {
+      state.step = Math.max(1, Math.min(10, n));
+      if (updateCam) {
+        const cam = getStep().cam;
+        state.yaw = cam.yaw; state.pitch = cam.pitch; state.zoom = cam.zoom;
+      }
+      renderPills(); renderSpec(); draw();
+    }
+
+    function stopPlay() {
+      state.playing = false;
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      document.getElementById('btnPlay').textContent = 'Play 1-10';
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(200, Math.round(rect.width));
+      const H = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr; canvas.height = H * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const style = getComputedStyle(document.documentElement);
+      const bg = style.getPropertyValue('--card').trim() || '#18181b';
+      const isLight = document.documentElement.classList.contains('light') ||
+                      (bg.startsWith('#') && parseInt(bg.slice(1,3), 16) > 160);
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.045)';
+      ctx.lineWidth = 1;
+      for (let x = (W/2)%24; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (let y = (H/2)%24; y < H; y += 24) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+      const faces = buildScene(state.step, state.explode);
+      const yr = state.yaw * Math.PI / 180, pr = state.pitch * Math.PI / 180;
+      const cy = Math.cos(yr), sy = Math.sin(yr), cp = Math.cos(pr), sp = Math.sin(pr);
+      const fov = 72;
+      const scale = Math.min(W, H) * 0.048 * state.zoom;
+      const cx = W * 0.48, cyScreen = H * 0.50;
+
+      // Center model slightly around SW corner (+4 East, +2 North)
+      function xform(p) {
+        const px = p[0] - 3.5, py = p[1], pz = p[2] + 1.5;
+        const x1 = px*cy + pz*sy;
+        const z1 = -px*sy + pz*cy;
+        const y2 = py*cp - z1*sp;
+        const z2 = py*sp + z1*cp;
+        const persp = fov / Math.max(14, fov - z2);
+        return [cx + x1 * scale * persp, cyScreen - y2 * scale * persp, z2, x1, y2];
+      }
+
+      // Draw subtle compass axes on ground plane (Z = -9.6)
+      const gO = xform(cadPt(-5.5, -5.5, -9.6));
+      const gE = xform(cadPt(16.0, -5.5, -9.6));
+      const gN = xform(cadPt(-5.5, 11.0, -9.6));
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.28)' : 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(gO[0], gO[1]); ctx.lineTo(gE[0], gE[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gO[0], gO[1]); ctx.lineTo(gN[0], gN[1]); ctx.stroke();
+      ctx.restore();
+
+      const L1 = norm([0.45, 0.72, 0.52]);
+      const L2 = norm([-0.6, -0.2, 0.75]);
+      const drawList = [];
+
+      for (const f of faces) {
+        const tp = f.pts.map(xform);
+        const a = [tp[1][3]-tp[0][3], tp[1][4]-tp[0][4], tp[1][2]-tp[0][2]];
+        const b = [tp[2][3]-tp[0][3], tp[2][4]-tp[0][4], tp[2][2]-tp[0][2]];
+        const nrm = norm(cross(a, b));
+        const shade = 0.44 + 0.46 * Math.abs(dot(nrm, L1)) + 0.18 * Math.abs(dot(nrm, L2));
+        const avgZ = tp.reduce((s, p) => s + p[2], 0) / tp.length;
+        const isAct = state.hi && f.step === state.step && state.step > 1 && state.step !== 7;
+        // Blend active step subtly toward bright cyan so user sees exact piece added while preserving real feel
+        let rgb = f.rgb;
+        if (isAct && !f.edge) {
+          rgb = [
+            Math.round(f.rgb[0]*0.42 + MAT.ACTIVE[0]*0.58),
+            Math.round(f.rgb[1]*0.42 + MAT.ACTIVE[1]*0.58),
+            Math.round(f.rgb[2]*0.42 + MAT.ACTIVE[2]*0.58)
+          ];
+        }
+        drawList.push({ tp, rgb, shade, avgZ, wire: f.wire, edge: f.edge, isAct });
+      }
+      drawList.sort((a, b) => a.avgZ - b.avgZ);
+
+      for (const d of drawList) {
+        const r = Math.min(255, Math.round(d.rgb[0] * d.shade));
+        const g = Math.min(255, Math.round(d.rgb[1] * d.shade));
+        const b = Math.min(255, Math.round(d.rgb[2] * d.shade));
+        ctx.beginPath();
+        ctx.moveTo(d.tp[0][0], d.tp[0][1]);
+        for (let i = 1; i < d.tp.length; i++) ctx.lineTo(d.tp[i][0], d.tp[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        if (d.wire) {
+          ctx.strokeStyle = d.isAct ? 'rgba(255,255,255,0.34)'
+            : d.rgb[0] < 70 ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.20)';
+          ctx.lineWidth = d.isAct ? 0.85 : 0.6;
+          ctx.stroke();
+        } else if (d.edge) {
+          ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.36)' : 'rgba(255,255,255,0.34)';
+          ctx.lineWidth = 0.8; ctx.stroke();
+        }
+      }
+
+      // Draw callout labels for active step
+      ctx.font = '600 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+      for (const lb of getStep().labels || []) {
+        const pt = xform(lb.p);
+        const lx = Math.max(8, Math.min(W - 8, pt[0]));
+        const ly = Math.max(28, Math.min(H - 36, pt[1]));
+        const tw = ctx.measureText(lb.t).width;
+        const bx = Math.max(6, Math.min(W - tw - 16, lx - tw/2 - 5));
+        const by = ly - 10;
+        ctx.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(20,23,28,0.88)';
+        ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1;
+        roundRect(ctx, bx, by, tw + 10, 18, 9);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isLight ? '#111827' : '#f3f4f6';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lb.t, bx + 5, by + 9.5);
+      }
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r);
+      c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+    }
+
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      state.yaw += (e.clientX - lastX) * 0.65;
+      state.pitch = Math.max(-85, Math.min(85, state.pitch + (e.clientY - lastY) * 0.55));
+      lastX = e.clientX; lastY = e.clientY; draw();
+    });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.35, Math.min(2.6, state.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      draw();
+    }, { passive: false });
+
+    document.getElementById('btnPrev').onclick = () => { stopPlay(); setStep(state.step - 1, true); };
+    document.getElementById('btnNext').onclick = () => { stopPlay(); setStep(state.step + 1, true); };
+    document.getElementById('btnPlay').onclick = () => {
+      if (state.playing) { stopPlay(); return; }
+      state.playing = true;
+      document.getElementById('btnPlay').textContent = 'Stop';
+      setStep(1, true);
+      playTimer = setInterval(() => {
+        if (state.step >= 10) { stopPlay(); return; }
+        setStep(state.step + 1, true);
+      }, 1700);
+    };
+    document.getElementById('btnIso').onclick = () => { state.yaw = -38; state.pitch = 22; state.zoom = 0.78; draw(); };
+    document.getElementById('btnTop').onclick = () => { state.yaw = -38; state.pitch = 84; state.zoom = 0.88; draw(); };
+    document.getElementById('btnClip').onclick = () => {
+      stopPlay();
+      if (state.step < 7) setStep(7, false);
+      state.yaw = -12; state.pitch = 16; state.zoom = 1.25; draw();
+    };
+    document.getElementById('btnHi').onclick = () => {
+      state.hi = !state.hi;
+      document.getElementById('btnHi').textContent = state.hi ? 'Hi: On' : 'Hi: Off';
+      draw();
+    };
+    document.getElementById('explodeSlider').oninput = (e) => { state.explode = Number(e.target.value) / 100; draw(); };
+    document.getElementById('zoomIn').onclick = () => { state.zoom = Math.min(2.6, state.zoom * 1.15); draw(); };
+    document.getElementById('zoomOut').onclick = () => { state.zoom = Math.max(0.35, state.zoom * 0.85); draw(); };
+
+    document.getElementById('btnExport').onclick = () => {
+      const s = getStep();
+      const out = document.createElement('canvas');
+      out.width = canvas.width; out.height = canvas.height + 112;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff'; octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0);
+      octx.fillStyle = '#111827'; octx.fillRect(0, canvas.height, out.width, 112);
+      octx.fillStyle = '#ffffff'; octx.font = 'bold 24px ui-sans-serif, system-ui, sans-serif';
+      octx.fillText(`SW Corner Step ${s.n}/10: ${s.title}`, 24, canvas.height + 36);
+      octx.fillStyle = '#93c5fd'; octx.font = '18px ui-monospace, monospace';
+      octx.fillText(`Fastener: ${s.fastener}`, 24, canvas.height + 68);
+      octx.fillStyle = '#fbbf24'; octx.font = '16px ui-sans-serif, system-ui, sans-serif';
+      octx.fillText(`Check: ${s.check.slice(0, 115)}`, 24, canvas.height + 96);
+      const a = document.createElement('a');
+      a.download = `sw_corner_step${s.n}_${s.short.replace(/[^a-z0-9]+/gi, '_').toLowerCase()}.png`;
+      a.href = out.toDataURL('image/png'); a.click();
+    };
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+
+    // Start at Step 6 (Starting South Panel #1 at SW corner) so Elseo immediately sees how to start + click Next for Clips!
+    setStep(6, true);
+  </script>
+</body>
+</html>

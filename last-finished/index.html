@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Mykrogard · AEP Span Design Span hp Master Install Manual &amp; 3D Detailer</title>
+  <style>
+    /* Calm Monochrome GM3 Dark Tokens - Zero Visual Slop, ONE Accent (#38bdf8) */
+    :root {
+      color-scheme: dark;
+      --bg: #0c1017;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --surface-3: #222b3d;
+      --border: #263044;
+      --border-hi: #384661;
+      --ink: #f1f5f9;
+      --ink-2: #94a3b8;
+      --ink-3: #64748b;
+      --accent: #38bdf8;
+      --accent-ink: #071926;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok-ink: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn-ink: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --miss-ink: #f87171;
+      --miss-soft: rgba(248, 113, 113, 0.12);
+      --elev: 0 8px 28px rgba(0, 0, 0, 0.55);
+      font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
+
+    /* Single Calm Top Bar (48px) */
+    .topbar {
+      height: 48px; flex-shrink: 0;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; gap: 8px; z-index: 30; user-select: none;
+    }
+    .tb-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .brand { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand-dot {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--surface-3); border: 1px solid var(--border-hi);
+      color: var(--accent); font-size: 9.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-txt { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    .tabs {
+      display: flex; align-items: center; gap: 2px;
+      overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      height: 28px; padding: 0 8.5px; border-radius: 999px;
+      border: 1px solid transparent; background: transparent; color: var(--ink-2);
+      font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tab:hover { background: var(--surface-2); color: var(--ink); }
+    .tab.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35); font-weight: 600;
+    }
+
+    .tb-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .seg {
+      display: inline-flex; align-items: center; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 1px;
+    }
+    .seg button {
+      height: 24px; padding: 0 7px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-2);
+      font-size: 10.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button.active { background: var(--surface-3); color: var(--ink); }
+
+    .btn {
+      height: 28px; padding: 0 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { background: var(--surface-3); border-color: var(--border-hi); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+    .btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
+
+    /* Main Workspace: Big Clean 3D Stage + Unified Scrollable Right Install Manual */
+    .main { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; overflow: hidden; }
+    .stage {
+      flex: 1; position: relative; min-width: 0; min-height: 0; overflow: hidden;
+      background: var(--bg);
+    }
+    #view3d { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #view3d:active { cursor: grabbing; }
+
+    .stage-hint {
+      position: absolute; top: 12px; left: 14px; z-index: 10; pointer-events: none;
+      font-size: 11px; color: var(--ink-3); user-select: none;
+    }
+    .stage-hint strong { color: var(--ink-2); font-weight: 600; }
+
+    /* Clean Floating Mode Switcher (Corner 3-way selector / Roof Plan A vs Blocked Waterfall) */
+    .mode-float {
+      position: absolute; top: 10px; right: 12px; z-index: 12; display: none;
+      background: rgba(19, 24, 34, 0.94); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hi); border-radius: 999px; padding: 3px;
+      box-shadow: var(--elev); gap: 2px;
+    }
+    .mode-float.show { display: inline-flex; align-items: center; }
+    .mode-float button {
+      height: 24px; padding: 0 9px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-2); font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .mode-float button:hover { color: var(--ink); }
+    .mode-float button.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+    .hover-tip {
+      position: absolute; pointer-events: none; z-index: 20; display: none;
+      background: rgba(19, 24, 34, 0.94); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hi); border-radius: 8px;
+      padding: 5px 10px; box-shadow: var(--elev);
+      font-size: 11.5px; color: var(--ink); white-space: nowrap;
+    }
+    .hover-tip .ht-sub { color: var(--accent); font-size: 10.5px; margin-left: 6px; font-weight: 600; }
+
+    .meas-pill {
+      position: absolute; bottom: 14px; left: 14px; z-index: 15;
+      display: none; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--accent);
+      border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+      box-shadow: var(--elev);
+    }
+    .meas-pill.show { display: inline-flex; }
+    .meas-pill button {
+      border: none; background: var(--surface-3); color: var(--ink);
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; cursor: pointer;
+    }
+
+    /* UNIFIED GM3 Right Install Manual (450px, Dismissible - ZERO Decoupled Tabs!) */
+    .drawer {
+      width: 450px; flex-shrink: 0; height: 100%;
+      background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden; z-index: 25;
+      transition: margin-right 0.2s ease, opacity 0.2s ease;
+    }
+    .drawer.closed { margin-right: -450px; opacity: 0; pointer-events: none; }
+    .dr-head {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
+    }
+    .dr-kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
+    .dr-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.28; }
+    .dr-close {
+      width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink-2); font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dr-close:hover { background: var(--surface-3); color: var(--ink); }
+
+    .dr-body { flex: 1; overflow-y: auto; padding: 13px 14px; display: flex; flex-direction: column; gap: 14px; }
+
+    .sec-h {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px;
+      color: var(--ink-3); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; font-size: 11.5px; line-height: 1.45; color: var(--ink);
+    }
+    .es-sub { display: block; color: var(--ink-2); margin-top: 4px; font-size: 11px; line-height: 1.4; }
+
+    /* Gather Materials First (Compact Bill of Materials) */
+    .bom-list { display: flex; flex-direction: column; gap: 5px; }
+    .bom-row {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .bom-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .bom-name { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+    .tag { font-size: 9.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 999px; white-space: nowrap; }
+    .tag.ok    { background: var(--ok-soft); color: var(--ok-ink); }
+    .tag.tight { background: var(--warn-soft); color: var(--warn-ink); }
+    .tag.miss  { background: var(--miss-soft); color: var(--miss-ink); }
+    .bom-sub { font-size: 10.5px; color: var(--ink-2); font-family: ui-monospace, Menlo, monospace; }
+
+    /* Unified Step Cards (With Inline Active AEP Manual Drawing + Spanish PDF Key!) */
+    .step-list { display: flex; flex-direction: column; gap: 7px; }
+    .step-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; cursor: pointer; transition: border-color 0.14s, background 0.14s;
+    }
+    .step-card:hover { border-color: var(--border-hi); background: var(--surface-2); }
+    .step-card.active {
+      border-color: var(--accent); background: rgba(56, 189, 248, 0.06); cursor: default;
+    }
+    .sc-title { font-size: 11.5px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+    .sc-body { font-size: 11.5px; color: var(--ink); line-height: 1.44; margin-top: 4px; }
+    .sc-meas {
+      margin-top: 6px; padding: 6px 8px; border-radius: 7px;
+      background: var(--surface-2); border-left: 2px solid var(--accent);
+      font-size: 11px; line-height: 1.4; color: var(--ink);
+    }
+
+    /* Inline Official PDF Detail + Full Spanish Callout Translation Key */
+    .pdf-box {
+      margin-top: 9px; border-radius: 9px; overflow: hidden;
+      border: 1px solid var(--border-hi); background: var(--surface);
+    }
+    .pdf-img-wrap { background: #ffffff; cursor: zoom-in; max-height: 290px; overflow: hidden; }
+    .pdf-img-wrap img { width: 100%; height: auto; display: block; }
+    .pdf-meta {
+      padding: 6px 9px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 10.5px; color: var(--ink-2);
+    }
+    .pdf-es-key {
+      padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .pdf-es-h { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; color: var(--accent); }
+    .pdf-es-row { font-size: 10.5px; line-height: 1.38; color: var(--ink-2); }
+    .pdf-es-row b { color: var(--ink); font-weight: 600; }
+
+    /* Calm Bottom Action Strip (54px) */
+    .bottombar {
+      min-height: 54px; flex-shrink: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; gap: 12px; z-index: 30;
+    }
+    .bb-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .step-nav { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .step-count {
+      font-size: 11px; font-weight: 700; color: var(--ink-2);
+      min-width: 48px; text-align: center; font-family: ui-monospace, Menlo, monospace;
+    }
+    .bb-copy { min-width: 0; flex: 1; }
+    .bb-en { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bb-es { font-size: 11px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+    .bb-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; user-select: none; }
+    .exp-wrap {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; color: var(--ink-2); padding: 0 8px; height: 28px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+    }
+    .exp-wrap input { width: 58px; accent-color: var(--accent); }
+
+    /* Full-Screen PDF + Spanish Key Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px; gap: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-img-col { max-height: 92vh; max-width: 66vw; overflow: auto; border-radius: 10px; background: #fff; box-shadow: var(--elev); }
+    .lb-img-col img { display: block; width: 100%; height: auto; }
+    .lb-side {
+      width: 340px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    /* Master Inv #4823 & Crew Rules Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); z-index: 95;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(860px, 95vw); max-height: 88vh; background: var(--surface);
+      border: 1px solid var(--border-hi); border-radius: 14px; overflow: hidden;
+      box-shadow: var(--elev); display: flex; flex-direction: column;
+    }
+    .modal-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 11.5px; }
+    .inv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .inv-table th, .inv-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+    .inv-table th { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+    .inv-table tr { cursor: pointer; }
+    .inv-table tbody tr:hover td { background: var(--surface-2); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="brand">
+          <div class="brand-dot">AEP</div>
+          <div class="brand-txt">Mykrogard</div>
+        </div>
+        <nav class="tabs" id="stationTabs"></nav>
+      </div>
+      <div class="tb-right">
+        <div class="seg" title="Language / Idioma">
+          <button id="langBoth" class="active">EN + ES</button>
+          <button id="langEN">EN</button>
+          <button id="langES">ES</button>
+        </div>
+        <button class="btn" id="btnRules">Rules</button>
+        <button class="btn" id="btnInv">Inv #4823</button>
+        <button class="btn active" id="btnDrawer">Manual</button>
+        <button class="btn primary" id="btnFull">Full Screen</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="stage" id="stage">
+        <canvas id="view3d"></canvas>
+        <div class="stage-hint"><strong>Camera stays where you put it</strong> when stepping · Drag to orbit · Scroll to zoom · Click any part</div>
+        <div class="hover-tip" id="hoverTip"></div>
+        <div class="mode-float" id="modeFloat"></div>
+        <div class="meas-pill" id="measPill">
+          <span id="measTxt">Click 2 corners to measure (1/16")</span>
+          <button id="btnMeasClear">Clear</button>
+        </div>
+      </div>
+
+      <aside class="drawer" id="drawer">
+        <div class="dr-head">
+          <div>
+            <div class="dr-kicker" id="drKicker"></div>
+            <div class="dr-title" id="drTitle"></div>
+          </div>
+          <button class="dr-close" id="btnCloseDrawer" title="Hide manual">&times;</button>
+        </div>
+        <div class="dr-body" id="drBody"></div>
+      </aside>
+    </div>
+
+    <footer class="bottombar">
+      <div class="bb-left">
+        <div class="step-nav">
+          <button class="btn" id="btnPrev">&larr;</button>
+          <span class="step-count" id="stepCount">1 / 5</span>
+          <button class="btn primary" id="btnNext">&rarr;</button>
+        </div>
+        <div class="bb-copy">
+          <div class="bb-en" id="bbEN"></div>
+          <div class="bb-es" id="bbES"></div>
+        </div>
+      </div>
+      <div class="bb-tools">
+        <div class="seg" title="Orthographic & 3D Camera Views">
+          <button id="vIso" class="active">3D</button>
+          <button id="vTop">Top</button>
+          <button id="vSide">Side</button>
+        </div>
+        <label class="exp-wrap" title="Explode layers to see concealed clips & screws">
+          <span>Explode</span>
+          <input id="slExp" type="range" min="0" max="100" value="0" />
+        </label>
+        <button class="btn" id="btnReplay">Replay</button>
+        <button class="btn" id="btnMeas">Measure</button>
+        <div class="seg">
+          <button id="btnZOut">-</button>
+          <button id="btnZReset">Reset</button>
+          <button id="btnZIn">+</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Official PDF + Spanish Callout Translation Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-img-col"><img id="lbImg" alt="Official AEP Span Drawing" /></div>
+    <div class="lb-side" id="lbSide"></div>
+  </div>
+
+  <!-- Master NW Metal Invoice #4823 & 2-Week Order Modal -->
+  <div class="modal-bg" id="invModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:13.5px;">NW Metal Shop Invoice #4823 ($1,883.42 · 44 pcs) &amp; Fast-Track 2-Week Order</strong>
+          <div style="font-size:11px;color:var(--ink-2);">Click any row to jump directly to its 3D station and step-by-step install manual.</div>
+        </div>
+        <button class="btn" id="btnCloseInv">Close</button>
+      </div>
+      <div class="modal-body">
+        <table class="inv-table">
+          <thead><tr><th>Line / Order</th><th>Profile &amp; Exact Dimensions</th><th>Have / Need</th><th>Building Location</th><th>Status</th></tr></thead>
+          <tbody id="invTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coastal Crew Rules Modal -->
+  <div class="modal-bg" id="rulesModal">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:13.5px;">AEP Span Coastal Rules / Reglas Críticas de Obra (Orcas Island)</strong>
+          <div style="font-size:11px;color:var(--ink-2);">AEP TB #17 (Dissimilar Metals), TB #20 (Cutting), TB #37 (Swarf) &amp; ASC Fastener Table p. 10</div>
+        </div>
+        <button class="btn" id="btnCloseRules">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="card"><strong>1. No Abrasive Saws or Grinders / ¡No usar sierra abrasiva ni esmeriladora!</strong><span class="es-sub">Cut ONLY with snips, shears, or cold-cut blade. Hot sparks burn PVDF paint and cause instant rust.</span></div>
+        <div class="card"><strong>2. No Graphite Pencils / ¡No usar lápiz de grafito!</strong><span class="es-sub">Mark cuts with Sharpie ink only. Graphite causes galvanic corrosion on ZINCALUME steel (TB #17).</span></div>
+        <div class="card"><strong>3. No Stainless Steel or Blue Concrete Tapcons in Metal / ¡No tornillos ni remaches inoxidables ni Tapcon azules!</strong><span class="es-sub">Use #10-16 x 1" ZAC coated pancake screws (walls), #14 x 3-3/4"+ Dekfast + Bearing Plates (insulated roof deck), and 1/8" painted black aluminum pop rivets (or 1/4"-14 x 7/8" black ZAC lap screws w/ EPDM washer if no rivets!).</span></div>
+        <div class="card"><strong>4. Brush All Metal Shavings Daily / ¡Cepillar todas las virutas diario!</strong><span class="es-sub">Sweep all drill filings off panels, roof slopes, and DF030 drip edges with a nylon brush at the end of every shift (TB #37).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PDFS = {
+  "randi_corner": {
+    "img": "manual_pages/randi_p3_alt_corner.png",
+    "title_en": "Randi Terhune (AEP Span) Nov 2 Email p. 3 - 'USE OC111' Outside Corner",
+    "title_es": "Correo Randi Terhune (AEP Span) 2 Nov p. 3 - Esquina Exterior 'USE OC111'",
+    "es_key": [
+      [
+        "USE OC111 / OUTSIDE CORNER FLASH",
+        "USAR OC111 (L\u00ednea 5 Factura #4823) / Botaguas de Esquina Exterior 4\" x 4\""
+      ],
+      [
+        "(SD10X1 PH) FASTENER @ 12\" O.C.",
+        "Tornillo Pancake #10-16 x 1\" ZAC para acero cada 12\" (en rieles met\u00e1licos)"
+      ],
+      [
+        "(RIV1/8) FASTENER @ 12\" O.C.",
+        "Remache Pop 1/8\" aluminio pintado negro cada 12\" (\u00a1NO acero inoxidable en costa!)"
+      ],
+      [
+        "(DSHP12) DESIGN SPAN HP 24GA",
+        "L\u00e1mina engargolada AEP Design Span hp cal. 24 (18\" ancho, costilla 1-3/4\")"
+      ],
+      [
+        "(SD10X1PH) FASTENER 1 PER CLIP",
+        "Tornillos Pancake ZAC en cada clip oculto cal. 18 (2 por clip seg\u00fan DS-02)"
+      ],
+      [
+        "CONT. BUTYL TAPE",
+        "Cinta continua de butilo 3/16\" x 7/8\" debajo del perfil ZC219"
+      ]
+    ]
+  },
+  "ds02_clip": {
+    "img": "manual_pages/aep_ds02_clip.png",
+    "title_en": "AEP Design Span hp Install Guide p. 6 - Detail DS-02 (Concealed Clip & Bearing Plate)",
+    "title_es": "Manual AEP Design Span hp p. 6 - Detalle DS-02 (Clip Oculto y Placa de Apoyo)",
+    "es_key": [
+      [
+        "MALE LEG OF DESIGN SPAN HP PANEL",
+        "Ceja MACHO de la l\u00e1mina Design Span hp (siempre apunta hacia donde avanzan)"
+      ],
+      [
+        "PANEL CLIP",
+        "Clip oculto AEP cal. 18 G-90 (engancha firme sobre la ceja macho)"
+      ],
+      [
+        "PANCAKE HEAD FASTENERS",
+        "Tornillos cabeza plana PANCAKE #10-16 x 1\" ZAC (2 por clip; nunca cabeza hexagonal)"
+      ],
+      [
+        "BEARING PLATE (FOR RIGID INSULATION)",
+        "Placa de apoyo met\u00e1lica OBLIGATORIA sobre aislamiento r\u00edgido en el TECHO (no en rieles de muro)"
+      ],
+      [
+        "STAINLESS STEEL CLIP (FOR COPPER PANELS)",
+        "Clip inoxidable = SOLO para l\u00e1minas de cobre (\u00a1NO usar en acero ZINCALUME!)"
+      ]
+    ]
+  },
+  "asc_fasteners": {
+    "img": "manual_pages/asc_p10_fasteners.png",
+    "title_en": "ASC/AEP Design Span hp Guide p. 10 - Official Fastener Selection & Coastal Warning",
+    "title_es": "Manual ASC/AEP Design Span hp p. 10 - Tabla Oficial de Tornillos y Remaches",
+    "es_key": [
+      [
+        "#2 Rivet 1/8\" x 1/8\" (Trim to Trim)",
+        "Remache Pop 1/8\" para unir molduras (en Orcas usar aluminio pintado negro, NO inoxidable)"
+      ],
+      [
+        "#4 1/4\"-14 x 7/8\" Lap Self-Driller (5/16\" HWH)",
+        "Tornillo auto-roscante 1/4\"-14 x 7/8\" con rondana EPDM negra (respaldo oficial si faltan remaches)"
+      ],
+      [
+        "#5 No. 10-16 x 1\" Phillips Pancake Head",
+        "Tornillo Pancake #10-16 x 1\" ZAC para clips y molduras en rieles de acero (m\u00edn. 3/16\" pasado)"
+      ],
+      [
+        "#6 Dekfast No. 14 x 3-3/4\"..5\" over Rigid Insul.",
+        "Tornillo largo #14 (3-3/4\" o 4-1/2\") para fijar clips de TECHO atravesando 2\" de aislamiento hasta el deck acero 20ga"
+      ],
+      [
+        "NOTE: Stainless steel should NOT be used in severe salt environments",
+        "NOTA CR\u00cdTICA: NO usar acero inoxidable en ambiente salino costero porque corroe el acero ZINCALUME"
+      ]
+    ]
+  },
+  "cds_a6_0": {
+    "img": "manual_pages/cds_a6_0_eave.png",
+    "title_en": "Mykrogard CDs Sheet A6.0 Detail 1 - Shed Base Rainscreen & Bug Screen",
+    "title_es": "Planos Mykrogard Hoja A6.0 Detalle 1 - Base Ventilada y Malla Anti-Insectos",
+    "es_key": [
+      [
+        "1\" channel with HITCH cladding attachment",
+        "Canal de 1\" y rieles horizontales Longboard HITCH (3\" afuera del concreto)"
+      ],
+      [
+        "(2 layers) 1\" Rockwool Comfortboard 80",
+        "2\" de aislamiento r\u00edgido Rockwool Comfortboard 80 con juntas escalonadas"
+      ],
+      [
+        "Henry STPE Air-Bloc fluid applied WRB",
+        "Barrera l\u00edquida continua contra agua y aire Henry STPE Air-Bloc"
+      ],
+      [
+        "Delta bug screen and drip edge termination",
+        "Malla anti-insectos Delta + cierre perforado de 3\" en la base (permite drenaje y ventilaci\u00f3n)"
+      ],
+      [
+        "Leave min. 1/4\" gap between cladding and flashing",
+        "Dejar m\u00ednimo 1/4\" libre entre la base de la l\u00e1mina y el botaguas DF030 para drenaje capilar"
+      ]
+    ]
+  },
+  "randi_df030": {
+    "img": "manual_pages/randi_p11_df030.png",
+    "title_en": "Randi Email p. 11 - Standard Base / Head Drip Flashing DF030 (Inv #4823 Line 2)",
+    "title_es": "Correo Randi p. 11 - Botaguas Base y Cabezal DF030 (Factura #4823 L\u00ednea 2)",
+    "es_key": [
+      [
+        "4\" vertical back leg",
+        "Respaldo vertical de 4\" (atornillar al riel met\u00e1lico cada 12\" con pancake ZAC)"
+      ],
+      [
+        "1-3/4\" horizontal shelf",
+        "Repisa horizontal de 1-3/4\" (libra el espesor de las costillas de la l\u00e1mina)"
+      ],
+      [
+        "1/2\" @ 45 deg drip + 3/8\" O.H.",
+        "Gotero a 45\u00b0 de 1/2\" con doblez abierto de 3/8\" (desv\u00eda el agua lejos del muro)"
+      ],
+      [
+        "COLOR SIDE (front & top)",
+        "LADO PINTADO NEGRO MATE va hacia afuera y arriba"
+      ]
+    ]
+  },
+  "cds_a7_0": {
+    "img": "manual_pages/cds_a7_0_w01.png",
+    "title_en": "Mykrogard CDs Sheet A7.0 Details 2, 3, 5 & 6 - Shed Window (W01) Head, Jambs & Sill",
+    "title_es": "Planos Mykrogard Hoja A7.0 Detalles 2, 3, 5 y 6 - Ventana Cobertizo (W01)",
+    "es_key": [
+      [
+        "Head Flashing + Self-Adhered Membrane (Det. 2)",
+        "Botaguas cabezal (L\u00ednea 2 DF030) sellado arriba con membrana autoadherible bajo la barrera WRB"
+      ],
+      [
+        "Metal Jamb Return lapping 1/4\"-1/2\" onto Luxeview frame (Det. 3 & 5)",
+        "Retorno profundo de aluminio negro (~4.5\"-5\", \u00a1FALTA EN FACTURA #4823!) cubre la cavidad de 3\" y monta 1/4\"-1/2\" al marco"
+      ],
+      [
+        "3/8\" Neutral-Cure Silicone / STPE Sealant + Backer Rod",
+        "Sellador silic\u00f3n neutro/STPE negro de 3/8\" con cord\u00f3n de respaldo contra el marco Luxeview"
+      ],
+      [
+        "0\" Cladding Overlap over Black Window Frame",
+        "Las l\u00e1minas verticales terminan AL RAS del vano (0\" sobre el marco) para no estorbar el mosquitero enrollable"
+      ]
+    ]
+  },
+  "ds10_gable": {
+    "img": "manual_pages/aep_ds10_gable.png",
+    "title_en": "AEP Design Span hp Install Guide p. 14 - Detail DS-10 (4-Piece Roof Gable Rake)",
+    "title_es": "Manual AEP Design Span hp p. 14 - Detalle DS-10 (Hastial de Techo 4 Piezas)",
+    "es_key": [
+      [
+        "CONTINUOUS TRIM CLEAT (TC209)",
+        "L\u00ednea 7 (TC209): Cleat oculto atornillado a fascia cada 12\" con pancake ZAC (cero tornillos visibles abajo)"
+      ],
+      [
+        "RECEIVER TRIM (PR138)",
+        "L\u00ednea 8 (PR138 1-3/4\"): Receptor atornillado al techo cada 12\" (Ross corrigi\u00f3 el error PR135 de Randi)"
+      ],
+      [
+        "FIELD CUT AND BEND PANEL UP 1-1/2\"",
+        "Cortar y doblar el borde de la l\u00e1mina de techo 1-1/2\" hacia arriba dentro de PR138 sobre cord\u00f3n de butilo 3/8\""
+      ],
+      [
+        "ANGLE TRIM (AT004)",
+        "L\u00ednea 4 (AT004 1-3/4\"): \u00c1ngulo remachado HORIZONTALMENTE a PR138 cada 12\" (Ross corrigi\u00f3 AT005)"
+      ],
+      [
+        "3/16\"x7/8\" BUTYL TAPE + GABLE TRIM 4.0\" (RT175)",
+        "Cinta de butilo arriba de AT004 + L\u00ednea 6 (RT175 4\") enganchado abajo en TC209 y remachado arriba cada 12\""
+      ]
+    ]
+  },
+  "asc_e41": {
+    "img": "manual_pages/asc_p12_eave.png",
+    "title_en": "ASC/AEP Guide p. 12 - Flush Eave Flashing E41 (8.5/12 Pitch = 54.7 deg) + Cleat",
+    "title_es": "Manual ASC/AEP p. 12 - Botaguas de Alero Limpio E41 (Pendiente 8.5/12 = 54.7\u00b0) + Cleat",
+    "es_key": [
+      [
+        "EAVE FLASHING (E41) - 8:12 = 56 deg / 9:12 = 53 deg -> 8.5/12 = 54.7 deg",
+        "Botaguas de Alero E41 doblado a 54.7\u00b0 (pedir 3 piezas de 10' - reemplaza las rodilleras perdidas)"
+      ],
+      [
+        "ANGLE CLEAT (TC209) @ 12\" O.C. MAX.",
+        "Usar sus 4 piezas SOBRANTES de L\u00ednea 7 (TC209) cada 12\" en fascia: cero tornillos visibles al frente"
+      ],
+      [
+        "HOOK PANEL AROUND EAVE FLASHING",
+        "Enganchar el doblez de la l\u00e1mina de techo (DS-05) alrededor de E41 dejando 1/8\" para dilataci\u00f3n t\u00e9rmica"
+      ],
+      [
+        "LOCATE 1ST CLIP 8\" MAX FROM EAVE",
+        "Colocar el primer clip oculto del techo a m\u00e1ximo 8\" arriba del borde del alero"
+      ]
+    ]
+  },
+  "ds05_hem": {
+    "img": "manual_pages/aep_ds05_eave_hem.png",
+    "title_en": "AEP Design Span hp Guide p. 9 - Detail DS-05 (Field-Notched 1-1/8\" Eave Hem Hook)",
+    "title_es": "Manual AEP Design Span hp p. 9 - Detalle DS-05 (Muesca 1-1/8\" y Gancho de Alero)",
+    "es_key": [
+      [
+        "STEP 1: FIELD NOTCH (BOTH RIBS) 1-1/8\" x 1/8\"",
+        "PASO 1: Cortar muesca de 1-1/8\" en ambas costillas con tijeras de l\u00e1mina (\u00a1NO esmeriladora!)"
+      ],
+      [
+        "STEP 2: USE HEMMING TOOL TO FIELD BEND TAB UNDER PANEL",
+        "PASO 2: Doblar la pesta\u00f1a plana 180\u00b0 por debajo de la l\u00e1mina con pinza dobladora (seamer)"
+      ],
+      [
+        "STEP 3: APPLY 3/8\" BEAD NON-SKINNING BUTYL SEALANT ON MALE RIB",
+        "PASO 3: Aplicar cord\u00f3n de sellador butilo 3/8\" en ambos lados y arriba de la costilla macho antes de trabar"
+      ],
+      [
+        "CLEARANCE FOR THERMAL MOVEMENT",
+        "Dejar 1/8\" de holgura entre el doblez y el botaguas E41 para dilataci\u00f3n t\u00e9rmica"
+      ]
+    ]
+  },
+  "ds13_ridge": {
+    "img": "manual_pages/aep_ds13_ridge.png",
+    "title_en": "AEP Design Span hp Guide p. 17 - Detail DS-13 (Standard Fixed Ridge: ZC219 + RH162)",
+    "title_es": "Manual AEP Design Span hp p. 17 - Detalle DS-13 (Cumbrera Est\u00e1ndar: ZC219 + RH162)",
+    "es_key": [
+      [
+        "RIDGE CAP 6\" (RH162)",
+        "L\u00ednea 1 (RH162, 2 pzas, 109.38\u00b0): Caballete exterior traslapado 6\" cubriendo 12'-4\" de cumbrera"
+      ],
+      [
+        "ZEE CLOSURE (ZC219) + 3/16\"x7/8\" CONT. BUTYL TAPE",
+        "L\u00ednea 3 (ZC219) sentado sobre cinta continua de butilo + sellador butilo llenando huecos en costillas"
+      ],
+      [
+        "EQUALLY SPACED FASTENERS: (4) MIN. FOR 18\" PANEL",
+        "4 tornillos largos por l\u00e1mina fijando ZC219 y l\u00e1mina al deck en la cumbrera (bajo Plan A Alero Limpio)"
+      ],
+      [
+        "1/8\" RIVETS @ 12\" O.C.",
+        "Remaches 1/8\" aluminio pintado negro cada 12\" (o tornillos lap 1/4\"-14 x 7/8\" negros si faltan remaches)"
+      ]
+    ]
+  },
+  "cds_a6_1": {
+    "img": "manual_pages/cds_a6_1_details.png",
+    "title_en": "Mykrogard CDs Sheet A6.1 Details 1, 2 & 3 - Roof Buildup, East Greenhouse & Flush Eave",
+    "title_es": "Planos Mykrogard Hoja A6.1 Detalles 1, 2 y 3 - Techo, Invernadero Este y Alero Limpio",
+    "es_key": [
+      [
+        "Detail 1: 20ga Steel B-Deck + 1.5\" Rockwool Toprock DD + 1/2\" Securock + WIP 300HT",
+        "Detalle 1: Deck acero 20ga + 1.5\" Rockwool + 1/2\" Securock + membrana (requiere tornillos largos #14 y placas de apoyo)"
+      ],
+      [
+        "Detail 2: 4\" roof overhang closure to BC Greenhouse",
+        "Detalle 2: Cierre de 4\" hacia invernadero Este (requiere pedir 2 hojas lisas 4'x10' negro mate)"
+      ],
+      [
+        "Detail 3: 2\" termination drip edge with cleat to secure metal roof edge",
+        "Detalle 3: Su plano original SIEMPRE especific\u00f3 alero limpio con botaguas y cleat oculto (\u00a1NO cascada!)"
+      ]
+    ]
+  },
+  "asc_dspknee": {
+    "img": "manual_pages/asc_p28_dspknee.png",
+    "title_en": "ASC Guide p. 28 - Waterfall Eave Transition (BLOCKED: Missing Kneecaps + Snow Warning)",
+    "title_es": "Manual ASC p. 28 - Transici\u00f3n Cascada (BLOQUEADA: Faltan Rodilleras + Aviso Nieve)",
+    "es_key": [
+      [
+        "DSPKNEE (Knee Cap) - NEVER ARRIVED",
+        "Rodillera pre-formada DSPKNEE - NUNCA lleg\u00f3 de Straight Fab (no esperar)"
+      ],
+      [
+        "CUT PANEL RIBS ONLY / BEND OVER RIGID ANGLE",
+        "Cortar solo costillas y doblar l\u00e1mina plana sobre \u00e1ngulo r\u00edgido"
+      ],
+      [
+        "NOTE: This detail shall NOT be used in applications subject to snow and ice",
+        "NOTA DEL FABRICANTE: Este detalle NO debe usarse en zonas con nieve o hielo"
+      ]
+    ]
+  }
+};
+    const MASTER_INV = [
+  {
+    "line": "Line 1",
+    "code": "RH162",
+    "dims": "1/2\" OH x 6\" x 6\" x 1/2\" OH (109.38 deg)",
+    "have": "2 pcs (20 LF)",
+    "need": "13 LF (Ridge)",
+    "status": "ok",
+    "loc": "Roof Ridge (12'-4\" w/ 6\" lap)",
+    "station": 6
+  },
+  {
+    "line": "Line 2",
+    "code": "DF030",
+    "dims": "4\" x 1-3/4\" x 1/2\"@45\u00b0 x 3/8\" OH",
+    "have": "6 pcs (60 LF)",
+    "need": "45 LF (Bases + Heads)",
+    "status": "ok",
+    "loc": "West/S/N Wall Bases + Shed Window (W01) & Doors (ED02) Heads",
+    "station": 3
+  },
+  {
+    "line": "Line 3",
+    "code": "ZC219",
+    "dims": "1-1/2\" x 1-5/8\" x 1-1/2\"",
+    "have": "6 pcs (60 LF)",
+    "need": "25 LF (Ridge) or 57 LF (+OC111)",
+    "status": "tight",
+    "loc": "Roof Ridge (25 LF) + SW/NW Corners ONLY if using OC111 (+32 LF = 57/60 LF TIGHT!)",
+    "station": 1
+  },
+  {
+    "line": "Line 4",
+    "code": "AT004",
+    "dims": "1-1/2\" x 1-3/4\" x 1/2\" CH (Ross fixed AT005!)",
+    "have": "6 pcs (60 LF)",
+    "need": "13 LF (West Gable)",
+    "status": "ok",
+    "loc": "West Roof Gable Rake (DS-10, 4 spare sticks)",
+    "station": 5
+  },
+  {
+    "line": "Line 5",
+    "code": "OC111",
+    "dims": "1/2\" CH x 4\" x 4\" x 1/2\" CH",
+    "have": "6 pcs (60 LF)",
+    "need": "0 pcs (if Zero-Rivet) or 2 pcs",
+    "status": "ok",
+    "loc": "SW & NW Corners ONLY if keeping chunky 4\"x4\" riveted corner",
+    "station": 1
+  },
+  {
+    "line": "Line 6",
+    "code": "RT175",
+    "dims": "1/2\" CH x 4\" x 4\" x 3/4\"@45\u00b0 x 1/2\" OH",
+    "have": "6 pcs (60 LF)",
+    "need": "13 LF (West Gable)",
+    "status": "ok",
+    "loc": "West Roof Gable Rake Outer Trim (DS-10, 4 spare sticks)",
+    "station": 5
+  },
+  {
+    "line": "Line 7",
+    "code": "TC209",
+    "dims": "1-1/2\" x 5/8\"@45\u00b0 Concealed Cleat",
+    "have": "6 pcs (60 LF)",
+    "need": "38 LF (West Gable + N/S Eaves)",
+    "status": "ok",
+    "loc": "West Gable (13 LF) + 4 SPARE sticks cover BOTH N/S Flush Eaves (25 LF)!",
+    "station": 6
+  },
+  {
+    "line": "Line 8",
+    "code": "PR138",
+    "dims": "1/2\" OH x 4\" x 1-3/4\" x 1-1/8\" x 3/4\" (Ross fixed PR135!)",
+    "have": "6 pcs (60 LF)",
+    "need": "13 LF (West Gable)",
+    "status": "ok",
+    "loc": "West Roof Gable Panel Receiver (DS-10, 4 spare sticks)",
+    "station": 5
+  },
+  {
+    "line": "ORDER #1",
+    "code": "E41 / ET041",
+    "dims": "8.5/12 (54.7 deg) Flush Eave Drip",
+    "have": "0 pcs",
+    "need": "3 pcs x 10' (30 LF)",
+    "status": "miss",
+    "loc": "South & North Flush Eaves (Plan A - eliminates missing kneecaps!)",
+    "station": 6
+  },
+  {
+    "line": "ORDER #2",
+    "code": "Deep Jamb Return",
+    "dims": "~4-1/2\" to 5\" deep matte black return",
+    "have": "0 pcs",
+    "need": "4 pcs x 10'",
+    "status": "miss",
+    "loc": "Shed Window (W01 - West) & French Doors (ED02 - South) 3\" reveal",
+    "station": 4
+  },
+  {
+    "line": "ORDER #3",
+    "code": "Flat 4'x10' Sheet",
+    "dims": "24ga AEP Matte Black flat stock",
+    "have": "0 sheets",
+    "need": "2 sheets",
+    "status": "miss",
+    "loc": "East Greenhouse 4\" Roof Closure (CDs A6.1 Det. 2 & 4)",
+    "station": 0
+  },
+  {
+    "line": "OPT. ORDER #4",
+    "code": "Slim 2\"x2\" Corner",
+    "dims": "1-1/2\" hidden flanges x 5/8\" flat-pan pocket x 2\"x2\" face (1-3/8\" lap)",
+    "have": "0 pcs",
+    "need": "2 pcs x 10'",
+    "status": "tight",
+    "loc": "SW & NW Corners ONLY if replacing chunky 4\"x4\" OC111 w/ Zero-Rivet slim corner",
+    "station": 1
+  },
+  {
+    "line": "SITE STOCK",
+    "code": "3\" Base Bug Vent",
+    "dims": "3\" perforated closure + Delta bug screen",
+    "have": "Site",
+    "need": "35 LF",
+    "status": "tight",
+    "loc": "Bottom of 2\" Rockwool + 1\" girt cavity (CDs A6.0 Det. 1)",
+    "station": 3
+  },
+  {
+    "line": "CHECK ROOF!",
+    "code": "Fastener #6 + Plates",
+    "dims": "#14 x 3-3/4\"..4-1/2\" Dekfast + DS-02 Bearing Plates",
+    "have": "Verify!",
+    "need": "232 screws (order 250) + 64 plates (grab 70)",
+    "status": "tight",
+    "loc": "Roof Clips (128) + Fixed Ridge ZC219 (64) + E41 (26) + Gable PR138 (14) into 20ga B-deck!",
+    "station": 6
+  }
+];
+    const STATIONS = [
+  {
+    "id": "overview",
+    "tab_en": "0 \u00b7 Full Shed",
+    "tab_es": "0 \u00b7 Cobertizo",
+    "loc_en": "Whole Shed Orientation - West Gable (10'-8\"), South (12'-0\"), North (12'-0\") & 8.5/12 Roof",
+    "loc_es": "Vista General - Muro Oeste (10'-8\"), Sur (12'-0\"), Norte (12'-0\") y Techo 8.5/12",
+    "bsci_en": "Building Science Control Layers (Orcas Zone 4C): 6\" Concrete -> Henry STPE Air-Bloc WRB -> 2\" Rockwool Comfortboard 80 -> 1\" HITCH ventilated air gap -> Matte Black standing seam shedding skin. Keep base open w/ bug screen (intake) & eave/gable ventilated (exhaust) so cavity dries cleanly.",
+    "bsci_es": "Ciencia de Construcci\u00f3n (Zona 4C): Concreto 6\" -> Barrera Henry STPE -> Rockwool 2\" -> C\u00e1mara ventilada HITCH de 1\" -> L\u00e1mina exterior. Mantener entrada con malla en la base y ventilaci\u00f3n arriba para secado continuo.",
+    "cams": {
+      "iso": {
+        "yaw": 38,
+        "pitch": 18,
+        "zoom": 0.68,
+        "focus": [
+          5.18,
+          1.45,
+          -4.61
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 0.66,
+        "focus": [
+          5.18,
+          0.0,
+          -4.61
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 90,
+        "pitch": 0,
+        "zoom": 0.8,
+        "focus": [
+          0.0,
+          1.55,
+          -4.61
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "Wall Clips (DS-02 18ga G-90)",
+        "item_es": "Clips de Muro (DS-02 cal. 18)",
+        "ref": "AEP On Site",
+        "qty": "91 needed (33 W + 23 S + 35 N -> grab 100)",
+        "qty_es": "91 necesarios (33 O + 23 S + 35 N -> llevar 100)",
+        "st": "ok"
+      },
+      {
+        "item": "Wall Screws (Fastener #5)",
+        "item_es": "Tornillos de Muro (#5 Pancake)",
+        "ref": "#10-16 x 1\" ZAC Pancake",
+        "qty": "~320 screws (2/clip + pins + wall trims; NO SS/Tapcon!)",
+        "qty_es": "~320 tornillos ZAC #10-16 x 1\" (\u00a1NO inox ni Tapcon!)",
+        "st": "ok"
+      },
+      {
+        "item": "Roof Clips + Plates + Long #14 Screws",
+        "item_es": "Clips Techo + Placas + Tornillo #14",
+        "ref": "DS-02 + Fastener #6",
+        "qty": "64 clips + 64 plates + 232x #14x3-3/4\"+ screws (order 250!)",
+        "qty_es": "64 clips + 64 placas + 232 tornillos largos #14 (pedir 250)",
+        "st": "tight"
+      },
+      {
+        "item": "Trim Fasteners (Fastener #2 / #4)",
+        "item_es": "Remaches o Tornillo Lap #4",
+        "ref": "1/8\" Alum Rivets OR #4 Lap",
+        "qty": "~90-100 black alum rivets (or 1/4\"-14x7/8\" black lap screws)",
+        "qty_es": "~90-100 remaches alum. negro 1/8\" (o tornillo lap #4)",
+        "st": "ok"
+      },
+      {
+        "item": "Fast-Track 2-Week Order (3 items)",
+        "item_es": "Pedido R\u00e1pido 2 Semanas (3 piezas)",
+        "ref": "NW Metal / Fast Flash",
+        "qty": "3x E41 (8.5/12) + 4x Jamb Returns + 2x 4'x10' Flat Sheets",
+        "qty_es": "3x E41 (54.7\u00b0) + 4x Retornos Ventana + 2 Hojas Lisas 4'x10'",
+        "st": "miss"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Stand Facing West Gable Wall (Build Sequence)",
+        "title_es": "Paso 0 \u00b7 Pararse Frente al Muro Oeste (Orden de Trabajo)",
+        "en": "Stand outside looking EAST at the 10'-8\" West Gable Wall: Northwest Corner (128\") is on your LEFT, Shed Window (W01, 4'x7') is center-right, Southwest Corner (0\") is on your RIGHT. Clad FULL West Wall FIRST (Steps 1-3), then N/S Walls + Flush Eave Roof (Steps 4-6).",
+        "es": "Pararse afuera mirando al ESTE hacia el Muro Oeste (10'-8\"): Esquina Noroeste (128\") queda a su IZQUIERDA, Ventana W01 (4'x7') al centro-derecha, Esquina Suroeste (0\") a su DERECHA. Cubrir TODO el Muro Oeste PRIMERO, luego Muros N/S y Techo.",
+        "meas_en": "Exact West Wall seam ruler from SW Corner (0\"): 0\" -> 16\" (W1) -> 34\" (W2) -> 52\" (W3) -> 70\" (W4 hits W01 North jamb exact!) -> 88\" (W5) -> 106\" (W6) -> 124\" (W7) -> 128\" (W8 4\" NW closure).",
+        "meas_es": "Trazo exacto desde Esquina SW (0\"): 0\" -> 16\" (W1) -> 34\" -> 52\" -> 70\" (\u00a1cae exacto en jamba Norte W01!) -> 88\" -> 106\" -> 124\" -> 128\" (W8 de 4\").",
+        "pdf": "cds_a6_1"
+      },
+      {
+        "title_en": "Step 1 \u00b7 West Gable Wall Cladding (SW Right -> NW Left)",
+        "title_es": "Paso 1 \u00b7 L\u00e1minas Muro Oeste (De Derecha SW hacia Izquierda NW)",
+        "en": "Install 3\" Base Bug Closure + Line 2 (DF030) Base Drip -> Hang W1..W8 flipped 180\u00b0 (male clip rib leads LEFT/North), hooking 33x DS-02 18ga clips w/ 2x #10-16x1\" ZAC screws at EVERY horizontal girt (Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\" + 110\", 126\").",
+        "es": "Instalar malla base 3\" + L\u00ednea 2 (DF030) -> Colgar W1..W8 volteadas 180\u00b0 (macho hacia IZQUIERDA/Norte) con 33 clips cal. 18 (2 tornillos ZAC por clip en cada riel horizontal).",
+        "meas_en": "Why West Wall first: West is an independent gable wall, so finishing it lets West roof gable trim (DS-10) lap shingle-fashion over the top of the wall panels.",
+        "meas_es": "Por qu\u00e9 Muro Oeste primero: Es muro independiente de hastial; terminarlo permite que el botaguas de techo (DS-10) traslape encima.",
+        "pdf": "ds02_clip"
+      },
+      {
+        "title_en": "Step 2 \u00b7 South & North Walls + Flush Eave Roof (Plan A - No Kneecaps!)",
+        "title_es": "Paso 2 \u00b7 Muros Sur/Norte + Techo Alero Limpio (Plan A - \u00a1Sin Rodilleras!)",
+        "en": "Cut your 15'-18' panels into Wall (~7'-9\") + Roof (~7'-1\" exact incl. 6'-10.1\" girt-to-ridge slope + 1-1/2\" E41 overhang + 1-1/8\" DS-05 hem) = 14'-10\" total (fits 15'-18' stock w/ zero kneecaps!). Hang N/S walls (58 clips), fasten 4 spare TC209 cleats on eaves, hook E41, lay roof w/ DS-05 hem + DS-13 ridge + DS-10 West gable.",
+        "es": "Cortar l\u00e1minas de 15-18' en Muro (~7'-9\") + Techo (~7'-1\" exacto con pendiente de 6'-10.1\" + vuelo 1-1/2\" + doblez DS-05 de 1-1/8\") = 14'-10\" (\u00a1cabe en l\u00e1minas de 15'-18' sin rodilleras!). Colgar muros N/S, poner TC209 + E41 + techo DS-05 + cumbrera DS-13 + hastial DS-10.",
+        "meas_en": "Exact roof slope math: 67\" half-span (64\" concrete + 3\" HITCH) / cos(35.31\u00b0) = 82.1\" (6'-10.1\"). Always verify real field tape ridge-to-eave before cutting! South Wall runs West -> East in 18\" modules hitting ED02 jambs at 36\" & 108\".",
+        "meas_es": "Trigonometr\u00eda exacta del techo: 67\" medio claro / cos(35.31\u00b0) = 82.1\" (6'-10.1\") + 2-5/8\" vuelo/doblez = ~85\" (7'-1\"). Verificar con cinta en obra antes de cortar. Muro Sur cae exacto en jambas ED02 (36\" y 108\").",
+        "pdf": "asc_fasteners"
+      }
+    ]
+  },
+  {
+    "id": "corner",
+    "tab_en": "1 \u00b7 SW/NW Corners",
+    "tab_es": "1 \u00b7 Esquinas SW/NW",
+    "loc_en": "Southwest Corner (West meets South) & Northwest Corner (West meets North) - 7'-9\" Tall Each",
+    "loc_es": "Esquina Suroeste (Oeste + Sur) y Noroeste (Oeste + Norte) - 7'-9\" Alto c/u",
+    "bsci_en": "Building Science Corner Rule: Continuous WRB + 2\" Rockwool + wrapped horizontal girts around the 90\u00b0 corner prevent thermal bridging and air leaks. Choose your corner trim BEFORE hanging W1: Zero-Rivet Slim 2\"x2\" installs BEFORE panels; Existing 4\"x4\" OC111 installs AFTER panels.",
+    "bsci_es": "Regla de Esquina: Barrera WRB + Rockwool 2\" + rieles continuos evitan puentes t\u00e9rmicos. Elegir opci\u00f3n ANTES de colgar W1: Esquina Slim 2\"x2\" (sin remaches) va ANTES de las l\u00e1minas; OC111 4\"x4\" va DESPU\u00c9S.",
+    "hasModeSwitch": true,
+    "cams": {
+      "iso": {
+        "yaw": 38,
+        "pitch": 18,
+        "zoom": 0.96,
+        "focus": [
+          -0.3,
+          0.0,
+          -0.4
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 1.38,
+        "focus": [
+          -0.3,
+          0.0,
+          -0.4
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1.15,
+        "focus": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "Option A (Rec.): Slim 2\"x2\" Zero-Rivet Corner",
+        "item_es": "Opci\u00f3n A (Rec.): Esquina Slim 2\"x2\" Sin Remaches",
+        "ref": "Custom Brake (2 pcs x 10')",
+        "qty": "2 pcs (5/8\" flat-pan pocket, 1-3/8\" lap) + 20x ZAC screws (0 rivets!)",
+        "qty_es": "2 pzas (bolsillo 5/8\", traslape 1-3/8\") + 20 tornillos ZAC ocultos",
+        "st": "tight"
+      },
+      {
+        "item": "Option B (A3.0): Folded Origami Corner Panel",
+        "item_es": "Opci\u00f3n B (A3.0): L\u00e1mina Doblada 90\u00b0 (0 Moldura)",
+        "ref": "Shop-bent 90\u00b0 Panel (2 pcs)",
+        "qty": "0 corner trim, 0 rivets (locks w/ DS-02 clips!)",
+        "qty_es": "0 moldura de esquina, 0 remaches (traba con clips DS-02)",
+        "st": "ok"
+      },
+      {
+        "item": "Option C (On Site): Inv #4823 L5 OC111 + L3 ZC219",
+        "item_es": "Opci\u00f3n C (En Sitio): L5 OC111 4\"x4\" + L3 ZC219",
+        "ref": "Line 5 (2/6) + Line 3 (32/60 LF)",
+        "qty": "32 LF butyl + 20-32 ZAC screws + 32x 1/8\" alum rivets",
+        "qty_es": "32 pies butilo + 20-32 tornillos ZAC + 32 remaches 1/8\" alum.",
+        "st": "ok"
+      },
+      {
+        "item": "Panel Attachment at First Seam (ALL Options!)",
+        "item_es": "Fijaci\u00f3n de 1ra Costilla (TODAS las Opciones)",
+        "ref": "DS-02 18ga Clips + Fastener #5",
+        "qty": "5 clips/seam x 2 ZAC screws = 10 screws/seam + 2 top pins",
+        "qty_es": "5 clips/junta x 2 tornillos ZAC = 10 tornillos/junta + 2 arriba",
+        "st": "ok"
+      },
+      {
+        "item": "No-Rivet Backup (if using Option C OC111)",
+        "item_es": "Respaldo Sin Remaches (si usan Opci\u00f3n C)",
+        "ref": "ASC Fastener #4 (p. 10)",
+        "qty": "32x 1/4\"-14 x 7/8\" Matte Black ZAC lap screws w/ EPDM washer",
+        "qty_es": "32 tornillos lap negros 1/4\"-14 x 7/8\" con rondana EPDM",
+        "st": "ok"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Existing Wrapped Horizontal Girts (Substrate)",
+        "title_es": "Paso 0 \u00b7 Rieles Horizontales Met\u00e1licos Existentes",
+        "en": "Verify all 5 wrapped horizontal Longboard metal girts (Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\") are plumb and meet cleanly at the outer corner plane (+3.0\" out from 6\" concrete).",
+        "es": "Verificar que las 5 filas de rieles met\u00e1licos horizontales Longboard (Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\") est\u00e9n a plomo en la esquina (+3.0\" del concreto).",
+        "meas_en": "Measure out from concrete face: +2.0\" Rockwool -> +3.0\" outer girt steel face. Use top-right switcher to compare Mode A (Zero-Rivet Slim 2\"x2\"), Mode B (Zero-Trim Folded Origami), and Mode C (Existing 4\"x4\" OC111).",
+        "meas_es": "Capas desde concreto: +2.0\" Rockwool -> +3.0\" cara exterior del riel met\u00e1lico. Usar botones arriba-derecha para comparar los 3 tipos de esquina.",
+        "pdf": "randi_corner"
+      },
+      {
+        "title_en": "Step 1 \u00b7 Corner Base / Hidden Receiver + Concealed Screws",
+        "title_es": "Paso 1 \u00b7 Base de Esquina / Receptor Oculto + Tornillos",
+        "en": "MODE A (Slim 2\"x2\"): Screw hidden 1-1/2\" back flanges to ALL 5 girts BEFORE panels (10x ZAC pancake screws/corner - 100% hidden!). Flat panel pans slide 1-3/8\" deep inside the 5/8\" double-J pockets (first 1-3/4\" rib is 16\" away!). MODE B (Folded): Set 90\u00b0 shop-bent corner panel. MODE C (OC111): Hang flat panels first (pin TOP girt only).",
+        "es": "MODO A (Slim 2\"x2\"): Atornillar pesta\u00f1as ocultas en los 5 rieles ANTES de l\u00e1minas (10 tornillos ZAC ocultos). La l\u00e1mina plana entra 1-3/8\" dentro del bolsillo de 5/8\" (\u00a1la 1ra costilla queda a 16\"!). MODO B: L\u00e1mina doblada 90\u00b0. MODO C: L\u00e1minas planas fijando SOLO arriba.",
+        "meas_en": "Exact screw locations into girts: Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\" (every 22\" vertically). Keep 1/4\" minimum weep gap above base DF030.",
+        "meas_es": "Ubicaci\u00f3n exacta de tornillos en rieles: Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\" (cada 22\" vertical). Dejar 1/4\" libre arriba de DF030.",
+        "pdf": "asc_fasteners"
+      },
+      {
+        "title_en": "Step 2 \u00b7 REAL DS-02 18ga Concealed Clips + 2x ZAC Screws on Seam Rib!",
+        "title_es": "Paso 2 \u00b7 \u00a1Clips Ocultos REALES DS-02 Cal. 18 + 2 Tornillos ZAC en Costilla!",
+        "en": "THIS IS HOW PANELS ACTUALLY ATTACH (matches Randi p. 3 & DS-02 p. 6!): Hook 5x gold AEP 18ga concealed clips tightly onto the panel's MALE standing seam rib at EVERY horizontal girt row, driving 2x #10-16 x 1\" ZAC pancake screws per clip directly into the steel girt!",
+        "es": "AS\u00cd SE FIJAN REALMENTE LAS L\u00c1MINAS (Randi p. 3 y DS-02 p. 6): Enganchar 5 clips dorados AEP cal. 18 sobre la ceja MACHO en CADA fila de riel horizontal, fijando 2 tornillos pancake ZAC #10-16 x 1\" por clip directo al riel met\u00e1lico.",
+        "meas_en": "Exact West seam #1 offset: Y = 16.0\" from SW corner (5 clips x 2 screws = 10 ZAC pancake screws). Exact South seam #1: X = 18.0\" from SW corner (5 clips = 10 ZAC screws). NEVER use hex heads on clips!",
+        "meas_es": "Junta Oeste #1 a Y = 16.0\" desde esquina SW (5 clips = 10 tornillos ZAC). Junta Sur #1 a X = 18.0\" desde SW (5 clips = 10 tornillos ZAC). \u00a1NUNCA tornillos hexagonales en clips!",
+        "pdf": "ds02_clip"
+      },
+      {
+        "title_en": "Step 3 \u00b7 Snap Adjacent Panel Over Clips (100% Concealed Fastening!)",
+        "title_es": "Paso 3 \u00b7 Trabar Siguiente L\u00e1mina Sobre Clips (\u00a1Fijaci\u00f3n 100% Oculta!)",
+        "en": "Hook the next panel's FEMALE leg over the clipped male rib and snap progressively BOTTOM TO TOP (never from both ends toward middle!). Every single DS-02 clip and pancake screw is now 100% concealed inside the locked 1-3/4\" standing seam!",
+        "es": "Enganchar la ceja HEMBRA de la siguiente l\u00e1mina sobre los clips y trabar DE ABAJO HACIA ARRIBA (\u00a1nunca de los dos extremos al centro!). Todos los clips y tornillos quedan 100% ocultos dentro de la costilla.",
+        "meas_en": "Drag the Explode slider anytime to look inside the locked standing seam and inspect the concealed DS-02 clips & pancake screws!",
+        "meas_es": "Mover el control 'Explode' abajo para ver por dentro de la costilla cerrada los clips ocultos DS-02 y sus tornillos.",
+        "pdf": "ds02_clip"
+      },
+      {
+        "title_en": "Step 4 \u00b7 Final Corner Closure (Zero-Rivet vs. OC111 + 2x ZC219)",
+        "title_es": "Paso 4 \u00b7 Cierre Final de Esquina (Sin Remaches vs. OC111 + 2x ZC219)",
+        "en": "MODE A (Slim 2\"x2\") & MODE B (Folded): ALREADY COMPLETE - ZERO exposed rivets, razor-clean modern corner! MODE C (Existing OC111): Press 3/16\"x7/8\" butyl at +1/4\"..+1-1/8\", screw 2x Line 3 (ZC219) w/ outer leg pointing TOWARD corner, slide Line 5 (OC111) over both Zs & pull 16x 1/8\" black alum rivets/corner @ 12\" OC (1-5/16\" from apex; or Fastener #4 lap screws if no rivets).",
+        "es": "MODO A (Slim 2\"x2\") y MODO B (Doblada): \u00a1YA TERMINADO CON CERO REMACHES! MODO C (OC111): Pegar cinta butilo en +1/4\"..+1-1/8\", atornillar 2x L\u00ednea 3 (ZC219) apuntando HACIA la esquina, montar L\u00ednea 5 (OC111) y remachar 16x 1/8\" aluminio negro c/12\" (o tornillos lap #4 si faltan remaches).",
+        "meas_en": "Mode C exact corner clearances: ZC219 inner leg +1/4\"..+1-3/4\"; OC111 4\" leg covers -1-13/16\" apex to +2-3/16\" on wall (hiding all ZC219 screws); 9/16\" clear between ZC219 tips inside corner.",
+        "meas_es": "Medidas exactas Modo C: base ZC219 en +1/4\"..+1-3/4\"; cara 4\" de OC111 cubre hasta +2-3/16\" ocultando todos los tornillos; 9/16\" libres en el v\u00e9rtice interno.",
+        "pdf": "randi_corner"
+      }
+    ]
+  },
+  {
+    "id": "first_clip",
+    "tab_en": "2 \u00b7 1st Panel & Clips",
+    "tab_es": "2 \u00b7 1ra L\u00e1mina y Clips",
+    "loc_en": "West Gable Wall Start - Southwest Corner (0\") to Shed Window (W01 South Jamb at 22\")",
+    "loc_es": "Inicio Muro Oeste - Esquina Suroeste (0\") hasta Ventana W01 (Jamba Sur en 22\")",
+    "bsci_en": "Thermal Movement & Alignment Rule (AEP DS-01 & ASC p. 11): Pin vertical wall panels at ONE end ONLY (top girt) so black steel expands freely downward over the 1/4\" base weep gap without oil-canning or tearing clips.",
+    "bsci_es": "Regla de Dilataci\u00f3n T\u00e9rmica (AEP DS-01): Fijar las l\u00e1minas verticales en UN SOLO extremo (riel superior) para que el acero negro dilate libremente hacia abajo sin pandearse (oil-canning).",
+    "cams": {
+      "iso": {
+        "yaw": 66,
+        "pitch": 12,
+        "zoom": 0.96,
+        "focus": [
+          -0.2,
+          0.0,
+          -2.2
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 1.24,
+        "focus": [
+          -0.2,
+          0.0,
+          -2.0
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 90,
+        "pitch": 0,
+        "zoom": 0.94,
+        "focus": [
+          -0.2,
+          0.0,
+          -2.2
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "West Wall Panels W1..W8 (18\" Design Span hp)",
+        "item_es": "L\u00e1minas Muro Oeste W1..W8 (18\")",
+        "ref": "AEP On Site (Shorter stock)",
+        "qty": "8 panels (W1 ripped to 16\", W8 ripped to 4\")",
+        "qty_es": "8 l\u00e1minas (W1 cortada a 16\", W8 a 4\")",
+        "st": "ok"
+      },
+      {
+        "item": "AEP 18ga Concealed Clips (DS-02)",
+        "item_es": "Clips Ocultos AEP Cal. 18 (DS-02)",
+        "ref": "AEP On Site",
+        "qty": "5 clips on Seam #1 (33 clips for full West Wall)",
+        "qty_es": "5 clips en Junta #1 (33 clips en todo Muro Oeste)",
+        "st": "ok"
+      },
+      {
+        "item": "Clip & Pin Screws (Fastener #5)",
+        "item_es": "Tornillos de Clips y Fijaci\u00f3n (#5)",
+        "ref": "#10-16 x 1\" ZAC Pancake",
+        "qty": "10 clip screws + 2 top pins on W1 (82 total West panels)",
+        "qty_es": "10 en clips + 2 arriba en W1 (82 total Muro Oeste)",
+        "st": "ok"
+      },
+      {
+        "item": "Marking & Cutting Tools (TB #20)",
+        "item_es": "Trazo y Corte (TB #20)",
+        "ref": "Sharpie + Snips / Cold-Cut",
+        "qty": "NO graphite pencil, NO abrasive grinder!",
+        "qty_es": "\u00a1NO l\u00e1piz de grafito, NO esmeriladora abrasiva!",
+        "st": "tight"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Tape-Measure Marks From SW Corner (0\" -> 16\" -> 22\")",
+        "title_es": "Paso 0 \u00b7 Trazar con Cinta Desde Esquina SW (0\" -> 16\" -> 22\")",
+        "en": "Stand outside facing the West Wall (SW Corner on your RIGHT = 0\"). Hook tape at the SW outer girt corner (0\") and mark Y = 16.0\" with a Sharpie (NO pencil!). Why 16.0\"? Clears any corner trim (OC111 ends at 2-3/16\") AND lands Seam #4 dead-exact on Shed Window (W01) North jamb (70\")!",
+        "es": "Pararse frente al Muro Oeste (Esquina SW a su DERECHA = 0\"). Marcar Y = 16.0\" con Sharpie (\u00a1NO l\u00e1piz!). Por qu\u00e9 16.0\": libra la esquina y hace que la Junta #4 caiga EXACTA en la jamba Norte de Ventana W01 (70\").",
+        "meas_en": "Key tape marks from SW Corner (0\"): 2-3/16\" (OC111 hem) | 16.0\" (1st Male Rib & Clip!) | 22.0\" (Shed Window W01 South jamb = 6\" past seam #1) | 70.0\" (W01 North jamb = exact Seam #4!).",
+        "meas_es": "Marcas exactas desde SW (0\"): 2-3/16\" (borde OC111) | 16.0\" (1ra costilla y clips) | 22.0\" (jamba Sur W01) | 70.0\" (jamba Norte W01 = Junta #4 exacta).",
+        "pdf": "ds02_clip"
+      },
+      {
+        "title_en": "Step 1 \u00b7 Flip Panel W1 180\u00b0, Rip 2\" Off SW Edge & Pin Top Girt ONLY",
+        "title_es": "Paso 1 \u00b7 Voltear W1 180\u00b0, Cortar 2\" en SW y Fijar SOLO Arriba",
+        "en": "Flip Panel W1 180\u00b0 in-plane (Matte Black stays outside) so the MALE clip leg leads LEFT (North). Rip 2\" off the right (SW) female edge with snips/cold-cut saw -> 16.0\" width. Rest on 1/4\" bottom spacers above DF030, plumb dead-vertical, and drive 2x #10-16 x 1\" ZAC pancake screws at TOP girt ONLY (3\" & 10\" from SW corner).",
+        "es": "Voltear W1 180\u00b0 (negro mate afuera) para que la ceja MACHO quede a la IZQUIERDA (Norte). Cortar 2\" del borde derecho SW -> 16.0\" ancho. Apoyar en calzas de 1/4\" sobre DF030 y fijar 2 tornillos pancake ZAC SOLO en el riel superior.",
+        "meas_en": "W1 sloped top cut (8.5/12): 93.0\" at SW Corner (0\") rising to 104.3\" at Y = 16.0\". Pull 1/4\" bottom spacers after pinning top!",
+        "meas_es": "Corte superior 8.5/12 de W1: 93.0\" en Esquina SW (0\") subiendo a 104.3\" en Y = 16.0\". Retirar calzas de 1/4\" al terminar de fijar arriba.",
+        "pdf": "asc_fasteners"
+      },
+      {
+        "title_en": "Step 2 \u00b7 Hook 5x AEP 18ga Clips (DS-02) + Drive 10x ZAC Pancake Screws",
+        "title_es": "Paso 2 \u00b7 Enganchar 5 Clips AEP Cal. 18 (DS-02) + 10 Tornillos ZAC",
+        "en": "Hook one gold AEP 18ga concealed clip tightly onto W1's left (North) male rib at Y = 16.0\" on EVERY horizontal girt row (5 rows: Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\"). Drive 2x #10-16 x 1\" ZAC pancake screws per clip straight into the steel girt (min. 3/16\" past steel).",
+        "es": "Enganchar 1 clip dorado AEP cal. 18 firme en la ceja macho izquierda de W1 (Y = 16.0\") en CADA fila de riel horizontal (Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\"). Fijar 2 tornillos pancake ZAC #10-16 x 1\" por clip.",
+        "meas_en": "Bottom clip at Z = 3.5\" satisfies AEP's <= 8\" max from base rule; 22\" girt spacing satisfies <= 24\" O.C. max clip spacing! Pancake heads ONLY (never hex!).",
+        "meas_es": "Clip inferior a Z = 3.5\" cumple la regla AEP de m\u00e1x. 8\" desde la base; rieles a 22\" cumplen m\u00e1x. 24\" entre clips. \u00a1SOLO tornillos pancake!",
+        "pdf": "ds02_clip"
+      },
+      {
+        "title_en": "Step 3 \u00b7 Snap Panel W2 Bottom-to-Top (Conceals Clips; Stops Flush at W01)",
+        "title_es": "Paso 3 \u00b7 Trabar L\u00e1mina W2 De Abajo Hacia Arriba (Oculta Clips; Al Ras en W01)",
+        "en": "Notch Panel W2 cleanly around Shed Window (W01) South jamb (Y = 22.0\", Z = 0\"..84.5\"). Hook W2's female leg onto W1's clipped rib and snap progressively BOTTOM TO TOP. All 5 clips & 10 screws vanish inside the seam! Repeat clip-and-snap across W3..W8.",
+        "es": "Hacer recorte limpio en W2 para la jamba Sur de Ventana W01 (Y = 22.0\", Z = 0\"..84.5\"). Enganchar ceja hembra de W2 en W1 y trabar DE ABAJO HACIA ARRIBA. Repetir con W3..W8.",
+        "meas_en": "Panel W2 leg width past seam #1 = exactly 6.0\" (Y = 16.0\" to 22.0\"), stopping FLUSH (0\" overlap) with Shed Window (W01) opening reveal per CDs A7.0!",
+        "meas_es": "Ancho de pierna W2 entre junta #1 y ventana = 6.0\" exactos (Y = 16.0\" a 22.0\"), al ras del vano de Ventana W01 seg\u00fan Plano A7.0.",
+        "pdf": "ds02_clip"
+      }
+    ]
+  },
+  {
+    "id": "base",
+    "tab_en": "3 \u00b7 Wall Base",
+    "tab_es": "3 \u00b7 Base Muro",
+    "loc_en": "Bottom of West, South & North Walls (Z = 0\" Base Line - 35 LF Total)",
+    "loc_es": "Base de Muros Oeste, Sur y Norte (L\u00ednea Base Z = 0\" - 35 Pies Totales)",
+    "bsci_en": "Building Science Drainage & Intake Rule (CDs A6.0 Det. 1): Never seal the bottom of a rainscreen cavity shut! The 3\" perforated bug closure keeps insects/rodents out while letting drainage water exit and convective drying air enter behind the panels. Keep 1/4\" capillary break above DF030 and >= 6\" above finished grade.",
+    "bsci_es": "Ciencia de Construcci\u00f3n (Plano A6.0): \u00a1Nunca sellar herm\u00e9ticamente la base de la c\u00e1mara ventilada! El cierre perforado de 3\" con malla bloquea insectos mientras deja drenar agua y entrar aire de secado. Dejar 1/4\" libre arriba de DF030.",
+    "cams": {
+      "iso": {
+        "yaw": 36,
+        "pitch": 18,
+        "zoom": 1.18,
+        "focus": [
+          0.0,
+          -0.2,
+          0.0
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 1.4,
+        "focus": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1.32,
+        "focus": [
+          0.0,
+          -0.2,
+          0.0
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "3\" Perforated Bug/Vent Base Closure",
+        "item_es": "Cierre Base Perforado 3\" + Malla Delta",
+        "ref": "Site Stock (CDs A6.0)",
+        "qty": "35 LF + Delta insect screen + membrane tape",
+        "qty_es": "35 pies lineales + malla anti-insectos + cinta membrana",
+        "st": "tight"
+      },
+      {
+        "item": "NW Metal Inv #4823 Line 2 (DF030)",
+        "item_es": "Factura #4823 L\u00ednea 2 (Botaguas DF030)",
+        "ref": "4\"x1-3/4\"x1/2\"@45\u00b0x3/8\" OH",
+        "qty": "4 pcs of 6 on hand (save 2 pcs for W01 & ED02 heads!)",
+        "qty_es": "4 de 6 pzas en sitio (\u00a1guardar 2 para cabezales W01 y ED02!)",
+        "st": "ok"
+      },
+      {
+        "item": "Base Flashing Screws (Fastener #5)",
+        "item_es": "Tornillos Botaguas Base (#5 Pancake)",
+        "ref": "#10-16 x 1\" ZAC Pancake",
+        "qty": "~36 screws @ 12\" O.C. into bottom girt (Z = 3.5\")",
+        "qty_es": "~36 tornillos ZAC c/12\" en riel inferior (Z = 3.5\")",
+        "st": "ok"
+      },
+      {
+        "item": "Corner Miter Sealant",
+        "item_es": "Sellador Curado en Cortes 45\u00b0",
+        "ref": "Bostik 915 / DOWSIL 795",
+        "qty": "Curing sealant at 45\u00b0 SW/NW corner miters & 4\" laps",
+        "qty_es": "Sellador curado en esquinas SW/NW a 45\u00b0 y traslapes de 4\"",
+        "st": "ok"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Inspect Open 3.0\" Rainscreen Cavity at Z = 0\"",
+        "title_es": "Paso 0 \u00b7 Revisar Cavidad Abierta de 3.0\" en Base Z = 0\"",
+        "en": "Check the full bottom cross-section across West, South & North walls: 6\" concrete -> Henry STPE WRB -> 2\" Rockwool -> 1\" HITCH clip & bottom horizontal metal girt (centered at Z = 3.5\"). Notice the 3.0\" open bottom cavity under Rockwool + girt.",
+        "es": "Revisar corte inferior en muros Oeste, Sur y Norte: Concreto 6\" -> WRB Henry STPE -> Rockwool 2\" -> riel inferior HITCH (Z = 3.5\"), dejando cavidad abierta de 3.0\".",
+        "meas_en": "Shoot a single continuous laser level line at Z = 0\" around West, South & North walls so every standing seam panel hangs dead-level.",
+        "meas_es": "Trazar una l\u00ednea l\u00e1ser continua a nivel Z = 0\" alrededor de los muros Oeste, Sur y Norte.",
+        "pdf": "cds_a6_0"
+      },
+      {
+        "title_en": "Step 1 \u00b7 Install 3\" Perforated Bug & Rainscreen Base Closure (CDs A6.0)",
+        "title_es": "Paso 1 \u00b7 Instalar Cierre Base Perforado 3\" + Malla Delta (Plano A6.0)",
+        "en": "Close the 3.0\" open cavity underneath the 2\" Rockwool + 1\" girt FIRST using perforated metal closure + Delta bug screen, taped shingle-fashion to the WRB behind the insulation. NW Metal Line 2 (DF030) ONLY spans 1-3/4\" in front of the girts and will NOT close this 3\" gap!",
+        "es": "Cerrar PRIMERO el hueco de 3.0\" debajo del Rockwool + riel con cierre met\u00e1lico perforado y malla Delta pegada a la barrera WRB. L\u00ednea 2 (DF030) solo cubre 1-3/4\" al frente y NO cierra esa cavidad.",
+        "meas_en": "Fasten front lip to bottom girt @ 12\" O.C. w/ #10-16 x 1\" ZAC pancake screws. Keep ZINCALUME isolated from wet concrete (TB #17).",
+        "meas_es": "Fijar al riel inferior cada 12\" con tornillos pancake ZAC. Mantener el acero ZINCALUME aislado del concreto h\u00famedo (TB #17).",
+        "pdf": "cds_a6_0"
+      },
+      {
+        "title_en": "Step 2 \u00b7 Screw NW Metal Line 2 (DF030) Laser-Level @ 12\" O.C.",
+        "title_es": "Paso 2 \u00b7 Atornillar L\u00ednea 2 (DF030) Nivelado con L\u00e1ser cada 12\"",
+        "en": "Set NW Metal Line 2 (DF030: 4\" back x 1-3/4\" shelf x 1/2\"@45\u00b0 drip) laser-level at Z = 0\" on top of the bottom horizontal girt (stop cleanly at Shed Window W01 jambs Y = 22\" & 70\", and French Doors ED02 jambs X = 36\" & 108\"). Drive #10-16 x 1\" ZAC pancake screws @ 12\" O.C. at Z = 3.5\".",
+        "es": "Nivelar con l\u00e1ser L\u00ednea 2 (DF030) en Z = 0\" sobre el riel inferior (parar limpio en jambas de Ventana W01 y Puertas ED02). Atornillar con pancake ZAC #10-16 x 1\" cada 12\" en Z = 3.5\".",
+        "meas_en": "At SW & NW corners: miter 45\u00b0 with snips (NO grinder!), leaving a 1\" under-lap tab sealed in curing sealant. Strip top of 4\" back leg w/ self-adhered membrane per A6.0.",
+        "meas_es": "En esquinas SW y NW: corte 45\u00b0 con tijeras (\u00a1NO esmeriladora!) dejando pesta\u00f1a de 1\" con sellador curado. Sellar borde superior con membrana autoadherible.",
+        "pdf": "randi_df030"
+      },
+      {
+        "title_en": "Step 3 \u00b7 Float Standing Seam Panel Bottom 1/4\" Above DF030 Shelf",
+        "title_es": "Paso 3 \u00b7 Dejar Base de L\u00e1mina 1/4\" Arriba de DF030 (Drenaje Capilar)",
+        "en": "Rest vertical wall panels on temporary 1/4\" shims sitting on the DF030 shelf while pinning the top girt and fastening clips. Pull shims afterward so water never wicks up the cut bottom edge (AEP DS-07 & CDs A6.0) and sweep all drill shavings off DF030 daily (TB #37)!",
+        "es": "Apoyar las l\u00e1minas sobre calzas temporales de 1/4\" arriba de DF030 mientras fijan arriba y colocan clips. Retirar las calzas para drenaje capilar y cepillar virutas diario (TB #37).",
+        "meas_en": "Exact bottom clearance = 1/4\" min. above DF030 horizontal shelf (Z = +0.25\"). Bottom DS-02 clip sits right above at Z = 3.5\" (<= 8\" max from base).",
+        "meas_es": "Separaci\u00f3n inferior exacta = m\u00ednimo 1/4\" arriba de DF030 (Z = +0.25\"). El primer clip oculto DS-02 queda a Z = 3.5\" (m\u00e1x. 8\" desde base).",
+        "pdf": "cds_a6_0"
+      }
+    ]
+  },
+  {
+    "id": "window",
+    "tab_en": "4 \u00b7 Shed Window (W01)",
+    "tab_es": "4 \u00b7 Ventana W01",
+    "loc_en": "Shed Window (W01 - West Wall, 4'-0\" x 7'-0\") & Shed French Doors (ED02 - South Wall, 6'-0\" x 7'-2\")",
+    "loc_es": "Ventana Cobertizo (W01 - Muro Oeste 4'x7') y Puertas Francesas (ED02 - Muro Sur 6'x7'-2\")",
+    "bsci_en": "Building Science Opening Rule (CDs A7.0 Det. 2, 3, 5, 6): Gravity is boss! Membrane wraps rough opening pan -> Head Drip (DF030) diverts rainscreen cavity water OUT above the window -> Upper WRB membrane laps OVER DF030 back leg -> Deep black aluminum jamb return bridges the 3\" reveal onto the Luxeview frame w/ 3/8\" neutral-cure silicone + backer rod.",
+    "bsci_es": "Ciencia de Construcci\u00f3n (Plano A7.0): La gravedad manda. El botaguas superior (DF030) desv\u00eda el agua de la cavidad hacia afuera arriba de la ventana, sellado con membrana traslapada encima. El retorno de aluminio negro cubre los 3\" hasta el marco Luxeview con sellador de 3/8\".",
+    "cams": {
+      "iso": {
+        "yaw": 54,
+        "pitch": 12,
+        "zoom": 1.12,
+        "focus": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 1.5,
+        "focus": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1.2,
+        "focus": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "Deep Black Alum Jamb Returns (~4.5\"-5\" deep)",
+        "item_es": "Retornos Profundos Aluminio Negro (~4.5\"-5\")",
+        "ref": "MISSING on Inv #4823!",
+        "qty": "ORDER 4 pcs x 10' (2 for W01 West + 2 for ED02 South)",
+        "qty_es": "PEDIR 4 pzas x 10' (2 para W01 Oeste + 2 para ED02 Sur)",
+        "st": "miss"
+      },
+      {
+        "item": "Head Drip Flashing - Inv #4823 Line 2 (DF030)",
+        "item_es": "Botaguas Cabezal - L\u00ednea 2 (DF030)",
+        "ref": "Line 2 (2 pcs reserved)",
+        "qty": "4'-2\" for Shed Window (W01) + 6'-2\" for Doors (ED02)",
+        "qty_es": "4'-2\" para Ventana W01 + 6'-2\" para Puertas ED02",
+        "st": "ok"
+      },
+      {
+        "item": "Flashing Screws (Fastener #5)",
+        "item_es": "Tornillos Cabezal (#5 Pancake)",
+        "ref": "#10-16 x 1\" ZAC Pancake",
+        "qty": "5 screws across W01 head + 7 across ED02 head (@ 12\" OC)",
+        "qty_es": "5 tornillos en cabezal W01 + 7 en ED02 (cada 12\")",
+        "st": "ok"
+      },
+      {
+        "item": "Sealant & Membrane (CDs A7.0)",
+        "item_es": "Sellador y Membrana (Plano A7.0)",
+        "ref": "Neutral-Cure Silicone / STPE",
+        "qty": "3/8\" black silicone/STPE + backer rod + self-adhered head tape",
+        "qty_es": "Silic\u00f3n neutro/STPE negro 3/8\" + cord\u00f3n + cinta autoadherible",
+        "st": "ok"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Recessed Luxeview Window Frame (Shed Window W01 - West Wall)",
+        "title_es": "Paso 0 \u00b7 Marco Remetido Ventana Luxeview (W01 - Muro Oeste)",
+        "en": "Shed Window (W01) sits at Y = 22\"..70\" (4'-0\" wide) and Z = 0\"..84\" (7'-0\" tall, down to floor) on the West Wall. Its 1-7/8\" black aluminum frame is recessed cleanly inside the 6\" concrete wall behind the 3.0\" Rockwool + horizontal girt reveal.",
+        "es": "La Ventana W01 est\u00e1 en Y = 22\"..70\" (4'-0\" ancho) y Z = 0\"..84\" (7'-0\" alto hasta piso) en Muro Oeste, remetida detr\u00e1s del hueco de 3.0\" de Rockwool y rieles.",
+        "meas_en": "Exact opening coordinates: W01 South jamb = 22\" from SW corner; W01 North jamb = 70\" from SW corner (58\" to NW corner). Exact same jamb/head buildup applies to South French Doors (ED02, X = 36\"..108\").",
+        "meas_es": "Coordenadas exactas: Jamba Sur W01 = 22\" de SW; Jamba Norte W01 = 70\" de SW. Mismo detalle exacto aplica a las Puertas Francesas Sur (ED02, X = 36\"..108\").",
+        "pdf": "cds_a7_0"
+      },
+      {
+        "title_en": "Step 1 \u00b7 MISSING Deep Black Aluminum Jamb Returns (Order 4 pcs x 10')",
+        "title_es": "Paso 1 \u00b7 FALTAN Retornos Profundos Aluminio Negro (Pedir 4 pzas x 10')",
+        "en": "CRITICAL GAP ON INVOICE #4823: You received 0 jamb casing trims. Order 4x 10' deep Matte Black bent returns (~4.5\"-5\" deep) to wrap the 3.0\" Rockwool/girt reveal from behind the vertical wall panels and lap 1/4\"-1/2\" MAX onto the outer face of the 1-7/8\" Luxeview frame over 3/8\" black silicone/STPE + backer rod.",
+        "es": "FALTANTE EN FACTURA #4823: Pedir 4 retornos profundos negro mate (~4.5\"-5\") para envolver la cavidad de 3.0\" detr\u00e1s de las l\u00e1minas y montar m\u00e1ximo 1/4\"-1/2\" sobre el marco Luxeview con sellador negro 3/8\".",
+        "meas_en": "Fasten jamb return outer flange to the horizontal girts @ 22\" O.C. w/ #10-16 x 1\" ZAC pancake screws (hidden behind standing seam panels!). You can clad West panels tomorrow and temp weather-tape reveals until jamb returns arrive.",
+        "meas_es": "Atornillar la pesta\u00f1a exterior a los rieles horizontales con pancake ZAC (ocultos bajo las l\u00e1minas). Pueden colocar las l\u00e1minas ma\u00f1ana y proteger temporalmente el vano con cinta.",
+        "pdf": "cds_a7_0"
+      },
+      {
+        "title_en": "Step 2 \u00b7 Install Line 2 (DF030) Head Drip + Membrane Above W01 (Z = 84.2\")",
+        "title_es": "Paso 2 \u00b7 Instalar Botaguas Cabezal L\u00ednea 2 (DF030) + Membrana (Z = 84.2\")",
+        "en": "Cut NW Metal Line 2 (DF030) 2\" wider than Shed Window (W01) (`4'-2\"` -> fold 1\" end dams at both ends with snips so water cannot dump down behind jambs!). Screw 4\" back leg into top header girt @ 12\" O.C. (5x ZAC pancake screws) and strip over the back leg w/ self-adhered membrane (A7.0 Detail 2).",
+        "es": "Cortar L\u00ednea 2 (DF030) 2\" m\u00e1s ancho que W01 (doblar topes laterales de 1\" en ambos extremos para desviar agua). Atornillar cada 12\" (5 tornillos ZAC) y sellar arriba con membrana autoadherible (A7.0 Detalle 2).",
+        "meas_en": "Install at Z = 84.2\" (just clearing the top of the Luxeview head frame + return). Repeat identically at Z = 86.2\" over South French Doors (ED02, 6'-2\" long).",
+        "meas_es": "Colocar a Z = 84.2\" (librando el marco superior). Repetir id\u00e9ntico sobre las Puertas Francesas Sur (ED02, 6'-2\" largo).",
+        "pdf": "randi_df030"
+      },
+      {
+        "title_en": "Step 3 \u00b7 Stop Standing Seam Panels FLUSH (0\" Overlap) + 1/4\" Above Head Drip",
+        "title_es": "Paso 3 \u00b7 Terminar L\u00e1minas AL RAS (0\" Traslape) y 1/4\" Arriba del Botaguas",
+        "en": "CDs A7.0 Overlap Rule: Stop Panel W2 (South jamb, Y = 22\") and Panel W4/W5 (North jamb, Y = 70\") FLUSH with the jamb reveal (0\" overlap over black Luxeview frame) so VistaView+ roller screen tracks stay 100% clear! Hold header panels W2, W3, W4 cleanly 1/4\" above the DF030 head drip shelf.",
+        "es": "Regla Plano A7.0: Terminar W2 (jamba Sur) y W4/W5 (jamba Norte) AL RAS del hueco (0\" sobre marco negro) para no bloquear el riel del mosquitero. Dejar cabezales W2-W4 1/4\" arriba de DF030.",
+        "meas_en": "Because W1 started at 16\", Panel W4's left seam lands dead-exact on W01 North jamb (Y = 70\") -> zero skinny sliver cut! Clip W2/W3/W4 seams at Z = 91.5\", 110\", 126\" (5 header clips = 10 ZAC screws).",
+        "meas_es": "Con el inicio de 16\", la junta izquierda de W4 cae exacta en Y = 70\" (sin tiras fr\u00e1giles). Fijar 5 clips ocultos en el cabezal (10 tornillos ZAC).",
+        "pdf": "cds_a7_0"
+      }
+    ]
+  },
+  {
+    "id": "gable",
+    "tab_en": "5 \u00b7 West Gable Rake",
+    "tab_es": "5 \u00b7 Hastial Oeste",
+    "loc_en": "West Roof Gable Rake - Both 8.5/12 Slopes (6'-10\" South Slope + 6'-10\" North Slope = 13'-8\" Total)",
+    "loc_es": "Hastial de Techo Oeste - Ambas Pendientes 8.5/12 (6'-10\" Sur + 6'-10\" Norte = 13'-8\" Total)",
+    "bsci_en": "Building Science Gable Seal (AEP DS-10 p. 14): Wind-driven Orcas rain hits the 8.5/12 West gable hardest. DS-10 creates a double defense: (1) roof panel edge bent UP 1-1/2\" inside PR138 over 3/8\" non-skinning butyl, plus (2) RT175 outer cap hooked invisibly onto TC209 below (zero fascia screw holes!) and sealed over butyl on AT004 above.",
+    "bsci_es": "Sello de Hastial (AEP DS-10 p. 14): Doble barrera contra lluvia con viento: (1) borde de l\u00e1mina de techo doblado 1-1/2\" arriba dentro de PR138 con butilo 3/8\", y (2) RT175 enganchado sin tornillos abajo en TC209 y sellado con butilo arriba.",
+    "cams": {
+      "iso": {
+        "yaw": 42,
+        "pitch": 18,
+        "zoom": 1.12,
+        "focus": [
+          0.0,
+          0.2,
+          0.0
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 1.32,
+        "focus": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1.36,
+        "focus": [
+          0.0,
+          0.2,
+          0.0
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "Inv #4823 Line 7 (TC209 Cleat)",
+        "item_es": "Factura #4823 L\u00ednea 7 (Cleat TC209)",
+        "ref": "1-1/2\" x 5/8\"@45\u00b0 (Qty 6)",
+        "qty": "2 pcs used here (leaves 4 SPARE for N/S Flush Eaves!)",
+        "qty_es": "2 pzas aqu\u00ed (\u00a1quedan 4 SOBRANTES para aleros N/S!)",
+        "st": "ok"
+      },
+      {
+        "item": "Inv #4823 Line 8 (PR138 Receiver)",
+        "item_es": "Factura #4823 L\u00ednea 8 (Receptor PR138)",
+        "ref": "1-3/4\" (Ross fixed PR135!)",
+        "qty": "2 pcs used on West gable (4 spare)",
+        "qty_es": "2 pzas en hastial Oeste (4 sobrantes)",
+        "st": "ok"
+      },
+      {
+        "item": "Inv #4823 Line 4 (AT004 Angle Trim)",
+        "item_es": "Factura #4823 L\u00ednea 4 (\u00c1ngulo AT004)",
+        "ref": "1-3/4\" (Ross fixed AT005!)",
+        "qty": "2 pcs used on West gable (4 spare)",
+        "qty_es": "2 pzas en hastial Oeste (4 sobrantes)",
+        "st": "ok"
+      },
+      {
+        "item": "Inv #4823 Line 6 (RT175 Gable Trim)",
+        "item_es": "Factura #4823 L\u00ednea 6 (Hastial RT175 4\")",
+        "ref": "4\" face x 4\" top (Qty 6)",
+        "qty": "2 pcs used on West gable (4 spare)",
+        "qty_es": "2 pzas en hastial Oeste (4 sobrantes)",
+        "st": "ok"
+      },
+      {
+        "item": "Fasteners & Butyl (Both 6'-10\" Slopes)",
+        "item_es": "Tornillos, Remaches y Butilo (Ambas Pendientes)",
+        "ref": "Fastener #5 (TC209) + #6 (PR138) + #2/#4",
+        "qty": "14x #10x1\" ZAC (TC209) + 14x #14x3-3/4\"+ (PR138) + 28x 1/8\" rivets + 14 LF butyl",
+        "qty_es": "14x ZAC 1\" (TC209) + 14x largos #14 (PR138 al deck) + 28 remaches 1/8\" + 14' butilo",
+        "st": "tight"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 Horizontal Wall Girts + Sloped 8.5/12 Gable-Edge Girts",
+        "title_es": "Paso 0 \u00b7 Rieles Horizontales + Rieles Inclinados 8.5/12 en Hastial",
+        "en": "Verify both your horizontal wall girts AND your sloped 8.5/12 gable-edge metal girts along both West slopes, with finished West wall panels (W1..W8) trimmed cleanly along the 8.5/12 line just under the roof deck edge.",
+        "es": "Verificar rieles horizontales y rieles inclinados 8.5/12 a lo largo de ambas pendientes del Muro Oeste, con l\u00e1minas W1..W8 cortadas limpias justo bajo el borde del techo.",
+        "meas_en": "Each West 8.5/12 slope measures 6'-10.1\" (82.1\") from outer girt eave to ridge peak -> 1 single 10'-0\" stick of each trim covers a full slope with ZERO mid-slope lap!",
+        "meas_es": "Cada pendiente 8.5/12 mide 6'-10.1\" (82.1\") del alero al pico -> 1 sola pieza de 10' cubre cada pendiente sin traslapes intermedios.",
+        "pdf": "ds10_gable"
+      },
+      {
+        "title_en": "Step 1 \u00b7 DS-10 Part 1: Screw Line 7 (TC209 Concealed Cleat) @ 12\" O.C.",
+        "title_es": "Paso 1 \u00b7 DS-10 Parte 1: Atornillar L\u00ednea 7 (Cleat Oculto TC209) c/12\"",
+        "en": "Fasten NW Metal Line 7 (TC209 Continuous Trim Cleat) along the sloped West gable fascia edge (over the top of the finished West wall panels into the sloped gable-edge girt) using #10-16 x 1\" ZAC pancake screws @ 12\" O.C. (~7 screws per slope = 14 total). Zero exposed screws will show on the 4\" fascia!",
+        "es": "Atornillar L\u00ednea 7 (TC209) a lo largo de la fascia inclinada (sobre la parte alta de las l\u00e1minas del muro Oeste hacia el riel inclinado) con pancake ZAC cada 12\" (7 por pendiente = 14 total).",
+        "meas_en": "Set TC209 bottom kick-out exactly 3-3/4\" below the top of RT175 so RT175's 4.0\" vertical fascia hooks tight without buckling.",
+        "meas_es": "Colocar el doblez inferior de TC209 exactamente 3-3/4\" abajo del tope para que la cara de 4.0\" de RT175 enganche firme.",
+        "pdf": "ds10_gable"
+      },
+      {
+        "title_en": "Step 2 \u00b7 DS-10 Part 2: Screw Line 8 (PR138) w/ Long #14 + Bend Panel UP 1-1/2\"",
+        "title_es": "Paso 2 \u00b7 DS-10 Parte 2: Fijar L\u00ednea 8 (PR138) con #14 Largo + Doblar L\u00e1mina 1-1/2\"",
+        "en": "Fasten NW Metal Line 8 (PR138 1-3/4\" Panel Receiver) flush with the West roof edge over underlayment @ 12\" O.C. using Fastener #6 (#14 x 3-3/4\"+ screws reaching through 2\" roof insulation into 20ga B-deck! ~7/slope = 14 total). Lay 3/8\" non-skinning butyl inside PR138, bend the roof panel's West flat edge UP 1-1/2\" w/ a hand seamer, and tuck it inside PR138!",
+        "es": "Fijar L\u00ednea 8 (PR138 de 1-3/4\") al borde del techo cada 12\" usando tornillos largos #14 x 3-3/4\"+ (atraviesan 2\" de aislamiento hasta el deck acero 20ga; 14 total). Poner butilo 3/8\" adentro, doblar el borde de l\u00e1mina 1-1/2\" arriba y meterlo en PR138.",
+        "meas_en": "Ross fabricated exact 1-3/4\" PR138 on Invoice #4823 (correcting Randi's PR135 2\" email drawing) so it matches Design Span hp's 1-3/4\" seam height.",
+        "meas_es": "Ross fabric\u00f3 PR138 exacto de 1-3/4\" (corrigiendo PR135 de 2\" del correo) para igualar la altura de 1-3/4\" de Design Span hp.",
+        "pdf": "ds10_gable"
+      },
+      {
+        "title_en": "Step 3 \u00b7 DS-10 Part 3: Rivet Line 4 (AT004) Horizontally + Top Butyl Tape",
+        "title_es": "Paso 3 \u00b7 DS-10 Parte 3: Remachar L\u00ednea 4 (AT004) Horizontal + Butilo",
+        "en": "Seat NW Metal Line 4 (AT004 1-3/4\" Angle Trim) tightly against PR138's inner lip and rivet HORIZONTALLY @ 12\" O.C. (~7 rivets/slope = 14 total; or #4 lap screws if no rivets). Press continuous 3/16\"x7/8\" butyl tape along the top horizontal leg of AT004.",
+        "es": "Asentar L\u00ednea 4 (AT004 de 1-3/4\") contra el labio de PR138 y remachar HORIZONTALMENTE cada 12\" (14 remaches total). Pegar cinta de butilo 3/16\"x7/8\" sobre la cara superior de AT004.",
+        "meas_en": "Resolves Elseo's AT004 vs. AT005 question: Ross built exact 1-3/4\" AT004 per AEP Detail DS-10 (strictly for the roof gable, not walls).",
+        "meas_es": "Aclara la duda de Elseo (AT004 vs. AT005): Ross fabric\u00f3 AT004 exacto de 1-3/4\" seg\u00fan DS-10 (solo para hastial de techo).",
+        "pdf": "ds10_gable"
+      },
+      {
+        "title_en": "Step 4 \u00b7 DS-10 Part 4: Hook Line 6 (RT175 4\") on TC209 & Rivet Vertically",
+        "title_es": "Paso 4 \u00b7 DS-10 Parte 4: Enganchar L\u00ednea 6 (RT175 4\") en TC209 y Remachar Arriba",
+        "en": "Notch and fold RT175 at the ridge peak and lower eave per ASC Guide pp. 18-19. Hook RT175's bottom 1/2\" open hem snugly onto the TC209 cleat (zero fascia fasteners!) and drive 1/8\" painted black aluminum rivets VERTICALLY @ 12\" O.C. through top leg -> butyl tape -> AT004 (~7/slope = 14 total; Fastener #4 black lap screws also approved here since invisible from ground!).",
+        "es": "Hacer cortes de pico y alero en RT175 (Manual ASC pp. 18-19). Enganchar abajo en TC209 (\u00a1cero tornillos en la fascia!) y remachar arriba cada 12\" atravesando butilo y AT004 (14 total).",
+        "meas_en": "Brush EVERY metal shaving off both 8.5/12 roof slopes immediately after drilling (TB #37)!",
+        "meas_es": "\u00a1Cepillar TODAS las virutas met\u00e1licas de ambas pendientes de techo al terminar (TB #37)!",
+        "pdf": "ds10_gable"
+      }
+    ]
+  },
+  {
+    "id": "roof_eave",
+    "tab_en": "6 \u00b7 Full Roof & Eave",
+    "tab_es": "6 \u00b7 Techo y Alero",
+    "loc_en": "Full Symmetrical 8.5/12 Roof (10'-8\" Span, 6'-10\" Slopes, 12'-4\" Ridge) & South/North Flush Eaves",
+    "loc_es": "Techo Sim\u00e9trico Completo 8.5/12 (Ancho 10'-8\", Pendientes 6'-10\", Cumbrera 12'-4\") y Aleros",
+    "bsci_en": "Building Science Roof & Eave Proof (CDs A6.1 Det. 1 & 3 + AEP DS-03/DS-05): Because Straight Fab's waterfall kneecaps NEVER arrived & AEP warns waterfall fails in snow/ice, Plan A builds YOUR OWN CDs A6.1 Detail 3 Flush Eave! Roof panels expand freely down over E41 (DS-05 hem), your 4 spare TC209 cleats hide all eave fascia screws, and DS-13 ridge locks the peak watertight.",
+    "bsci_es": "Prueba de Techo y Alero (Plano A6.1 Det. 1 y 3 + AEP DS-03/DS-05): Como nunca llegaron las rodilleras y AEP proh\u00edbe cascada con nieve, Plan A sigue su Plano A6.1 Detalle 3 (Alero Limpio). Las l\u00e1minas de 15-18' se cortan en Muro + Techo con fijaci\u00f3n oculta en TC209 + E41 + gancho DS-05.",
+    "hasModeSwitch": true,
+    "cams": {
+      "iso": {
+        "yaw": 42,
+        "pitch": 18,
+        "zoom": 0.68,
+        "focus": [
+          0.0,
+          0.4,
+          -5.63
+        ],
+        "ortho": false
+      },
+      "top": {
+        "yaw": 0,
+        "pitch": 90,
+        "zoom": 0.64,
+        "focus": [
+          0.0,
+          0.0,
+          -5.63
+        ],
+        "ortho": true
+      },
+      "side": {
+        "yaw": 90,
+        "pitch": 0,
+        "zoom": 0.66,
+        "focus": [
+          0.0,
+          0.4,
+          -5.63
+        ],
+        "ortho": true
+      }
+    },
+    "bom": [
+      {
+        "item": "ORDER: E41 Flush Eave Drip (8.5/12 = 54.7 deg)",
+        "item_es": "PEDIR: Botaguas Alero E41 (8.5/12 = 54.7\u00b0)",
+        "ref": "Fast Order (Replaces Kneecaps!)",
+        "qty": "3 pcs x 10' (30 LF covers BOTH 12'-4\" N/S eaves)",
+        "qty_es": "3 pzas x 10' (30 pies cubren ambos aleros Sur y Norte)",
+        "st": "miss"
+      },
+      {
+        "item": "Inv #4823 Line 7 (TC209 Cleat - 4 SPARE!)",
+        "item_es": "Factura #4823 L\u00ednea 7 (4 Cleats TC209 Sobrantes)",
+        "ref": "Already On Site!",
+        "qty": "3 pcs of your 4 spare sticks (25 LF N/S eaves)",
+        "qty_es": "3 de sus 4 piezas sobrantes (25 pies en aleros N/S)",
+        "st": "ok"
+      },
+      {
+        "item": "Inv #4823 Line 3 (ZC219) + Line 1 (RH162)",
+        "item_es": "L\u00ednea 3 (ZC219) + L\u00ednea 1 (Caballete RH162)",
+        "ref": "Ridge (12'-4\" w/ 6\" lap)",
+        "qty": "25 LF ZC219 + 2 pcs RH162 (109.38\u00b0 peak) + 50 LF butyl",
+        "qty_es": "25' ZC219 + 2 pzas RH162 (109.38\u00b0) + 50' cinta butilo",
+        "st": "ok"
+      },
+      {
+        "item": "CRITICAL CHECK: Roof Clips + Plates + Long #14!",
+        "item_es": "REVISI\u00d3N CR\u00cdTICA: Clips Techo + Placas + #14 Largos",
+        "ref": "DS-02 + Fastener #6 (p. 10)",
+        "qty": "64 clips + 64 plates + 232x #14x3-3/4\"+ screws (order 250!)",
+        "qty_es": "64 clips + 64 placas + 232 tornillos largos #14 (pedir 250)",
+        "st": "tight"
+      },
+      {
+        "item": "Ridge Fasteners (Fastener #2 or #4)",
+        "item_es": "Remaches Cumbrera (#2 o Lap #4)",
+        "ref": "1/8\" Alum Rivets OR #4 Lap",
+        "qty": "26x black alum rivets @ 12\" OC (or 1/4\"-14x7/8\" black lap screws)",
+        "qty_es": "26 remaches alum. negro 1/8\" c/12\" (o tornillo lap #4)",
+        "st": "ok"
+      }
+    ],
+    "steps": [
+      {
+        "title_en": "Step 0 \u00b7 True 1:1 Roof & Wall Section (CDs A6.1 Det. 1 & 3)",
+        "title_es": "Paso 0 \u00b7 Corte Real 1:1 de Techo y Muro (Plano A6.1 Det. 1 y 3)",
+        "en": "Full proportional 10'-8\" (128\") concrete shed + 3\" HITCH walls each side (134\" outer face, 67\" half-span), rising 7'-9\" to eaves, meeting the 8.5/12 roof (20ga Vulcraft steel B-deck -> 1.5\" Rockwool Toprock DD -> 1/2\" Securock -> WIP 300HT) rising 3'-11.5\" vertically (6'-10.1\" exact slope!) to the 11'-8\" peak! Cut 15'-18' panels into Wall (~7'-9\") + Roof (~7'-1\" incl. overhang & hem) = 14'-10\".",
+        "es": "Corte proporcional 1:1 de 10'-8\" + 3\" HITCH por lado (67\" medio claro), con techo 8.5/12 (deck acero 20ga + 1.5\" Rockwool + 1/2\" Securock + membrana) subiendo 3'-11.5\" vertical (pendiente exacta 6'-10.1\"!). Cortar l\u00e1minas 15'-18' en Muro (~7'-9\") + Techo (~7'-1\" con vuelo y doblez) = 14'-10\".",
+        "meas_en": "CRITICAL SCREW CHECK (CDs A6.1 Det. 1 + ASC Fastener #6): Roof sits over 2.0\" rigid insulation + coverboard -> MUST use DS-02 Bearing Plates + 232x #14 x 3-3/4\" (or 4-1/2\") Dekfast screws (128 clips + 64 ridge + 26 E41 + 14 gable PR138 -> order 250!) penetrating min. 3/8\" past 20ga B-deck!",
+        "meas_es": "REVISI\u00d3N CR\u00cdTICA DE TORNILLOS DE TECHO: Por las 2.0\" de aislamiento + Securock, usar Placas de Apoyo DS-02 + 232 tornillos largos #14 x 3-3/4\" o 4-1/2\" (128 clips + 64 cumbrera + 26 E41 + 14 PR138 -> pedir caja de 250) penetrando m\u00edn. 3/8\" el deck acero 20ga.",
+        "pdf": "cds_a6_1"
+      },
+      {
+        "title_en": "Step 1 \u00b7 South & North Wall Panels + Spare Line 7 (TC209) Eave Cleats",
+        "title_es": "Paso 1 \u00b7 L\u00e1minas Muros Sur/Norte + Cleats Sobrantes L\u00ednea 7 (TC209)",
+        "en": "Hang cut South & North wall panels (~7'-9\" tall, stopping 1/2\" below eave line) with 58x DS-02 concealed clips (2x #10-16x1\" ZAC screws/clip). Then screw 3 of your 4 SPARE NW Metal Line 7 (TC209) cleats horizontally along both South & North eave fascias @ 12\" O.C. (~26 ZAC screws total) for 100% concealed eave fastening!",
+        "es": "Colgar l\u00e1minas de muros Sur y Norte (~7'-9\" alto, parando 1/2\" bajo el alero) con 58 clips ocultos DS-02. Atornillar 3 de sus 4 cleats SOBRANTES L\u00ednea 7 (TC209) en ambas fascias cada 12\" (\u00a1cero tornillos visibles!).",
+        "meas_en": "South & North wall seams run West -> East every 18\": 0\", 18\", 36\" (exact ED02 West jamb), 54\", 72\", 90\", 108\" (exact ED02 East jamb), 126\", 144\".",
+        "meas_es": "Juntas Sur/Norte corren Oeste -> Este cada 18\", cayendo exactas en ambas jambas de las Puertas Francesas Sur (36\" y 108\").",
+        "pdf": "asc_e41"
+      },
+      {
+        "title_en": "Step 2 \u00b7 Hook 8.5/12 (54.7\u00b0) E41 Flush Eave Drip Onto TC209 Cleats",
+        "title_es": "Paso 2 \u00b7 Enganchar Botaguas Alero E41 (8.5/12 \u00b7 54.7\u00b0) en Cleats TC209",
+        "en": "Hook the bottom open hem of your 8.5/12 (54.7\u00b0) E41 Eave Drip (3 pcs quick-ordered w/ W01 jamb returns) tightly onto the TC209 cleats on BOTH South & North eaves (projecting ~1-1/2\" cleanly past the wall ribs per CDs A6.1 Detail 3). Fasten top roof flange @ 12\" O.C. over underlayment (~26 long #14 screws) and lap joints 3\" in sealant!",
+        "es": "Enganchar abajo el botaguas E41 (doblado a 54.7\u00b0, pedir 3 pzas) en los cleats TC209 de ambos aleros Sur y Norte (sobresaliendo ~1-1/2\" sobre el muro seg\u00fan A6.1 Detalle 3). Fijar pesta\u00f1a superior al techo cada 12\" con 26 tornillos largos #14.",
+        "meas_en": "Exact E41 bend angle for 8.5/12 pitch = 54.7 deg acute (ASC p. 12 Table: 8:12 = 56 deg, 9:12 = 53 deg). ZERO exposed fascia screws!",
+        "meas_es": "\u00c1ngulo exacto E41 para pendiente 8.5/12 = 54.7\u00b0 (Tabla ASC p. 12). \u00a1CERO tornillos visibles en la fascia!",
+        "pdf": "asc_e41"
+      },
+      {
+        "title_en": "Step 3 \u00b7 Roof Panels w/ DS-05 1-1/8\" Eave Hem + DS-02 Clips & Bearing Plates",
+        "title_es": "Paso 3 \u00b7 L\u00e1minas de Techo con Gancho DS-05 (1-1/8\") + Clips y Placas",
+        "en": "Field-verify exact ridge-to-eave tape length (~82.1\" slope + 1-1/2\" E41 overhang + 1-1/8\" hem = ~85\" / 7'-1\" cut). Notch both ribs 1-1/8\" w/ snips and bend flat tab 180\u00b0 under w/ hand seamer (DS-05). Hook over E41 leaving 1/8\" thermal gap! Apply 3/8\" butyl on male rib ends, fasten 4x DS-02 clips + Bearing Plates per seam (8\", 30\", 52\", 70\" up slope w/ #14x3-3/4\"+ screws), and snap eave-to-ridge!",
+        "es": "Verificar medida exacta con cinta (~82.1\" pendiente + 1-1/2\" vuelo + 1-1/8\" doblez = ~85\" / 7'-1\" corte). Cortar muesca 1-1/8\" y doblar pesta\u00f1a 180\u00b0 abajo (DS-05). Enganchar en E41 dejando 1/8\" t\u00e9rmico. Poner butilo 3/8\", fijar 4 clips DS-02 + Placas de Apoyo por junta (a 8\", 30\", 52\" y 70\") con tornillos largos #14 y trabar de alero a cumbrera.",
+        "meas_en": "Roof clip spacing along 82.1\" (6'-10.1\") slope: 4 clips/seam @ 8\", 30\", 52\", 70\" from eave x 8 seams x 2 slopes = 64 roof clips + 64 bearing plates (128x #14 screws).",
+        "meas_es": "Clips en pendiente de 82.1\" (6'-10.1\"): 4 por junta a 8\", 30\", 52\" y 70\" x 8 juntas x 2 aguas = 64 clips + 64 placas de apoyo (128 tornillos #14).",
+        "pdf": "ds05_hem"
+      },
+      {
+        "title_en": "Step 4 \u00b7 Standard DS-13 Fixed Ridge: Line 3 (ZC219) + Line 1 (RH162 109.38\u00b0)",
+        "title_es": "Paso 4 \u00b7 Cumbrera Est\u00e1ndar DS-13: L\u00ednea 3 (ZC219) + L\u00ednea 1 (RH162 109.38\u00b0)",
+        "en": "Because the roof panels float freely at the E41 eave hem, install a rock-solid STANDARD FIXED RIDGE (DS-13 p. 17 - NO floating ridge complexity!): Lay 3/16\"x7/8\" butyl on both slopes, set Line 3 (ZC219) between ribs (filling rib gaps w/ non-skinning butyl), pin 4 long #14 screws/panel into roof deck (64 total), lay top butyl, lap 2x Line 1 (RH162, 109.38\u00b0) by 6\", and pull 1/8\" black aluminum rivets @ 12\" O.C. (26 total - or Fastener #4 black lap screws!).",
+        "es": "Como las l\u00e1minas dilatan libremente hacia el alero E41, instalar CUMBRERA FIJA EST\u00c1NDAR (DS-13 p. 17): cinta butilo en ambas pendientes, L\u00ednea 3 (ZC219) entre costillas sellando huecos con butilo, 4 tornillos largos #14 por l\u00e1mina al deck (64 total), butilo arriba, traslapar 6\" las 2x L\u00ednea 1 (RH162 a 109.38\u00b0) y remachar cada 12\" (o tornillos lap #4 negros).",
+        "meas_en": "Verify RH162 peak angle is 109.38\u00b0 (8.5/12) before hoisting! Brush ALL drill shavings off roof, ridge, & eaves daily (TB #37). Toggle top-right button to compare Blocked Waterfall mode.",
+        "meas_es": "Confirmar \u00e1ngulo 109.38\u00b0 de RH162 antes de subir. \u00a1Cepillar TODAS las virutas del techo al terminar cada d\u00eda (TB #37)!",
+        "pdf": "ds13_ridge"
+      }
+    ]
+  }
+];
+
+    const MAT = {
+      CONCRETE: [118, 128, 142],
+      INSUL:    [154, 144, 108],
+      ROOFINS:  [164, 150, 110],
+      DECK:     [134, 144, 158],
+      GIRT:     [188, 200, 214],
+      HITCH:    [96, 108, 124],
+      BLACK:    [46, 54, 66],
+      BLACK2:   [62, 72, 88],
+      PRIMER:   [142, 154, 168],
+      ZSTEEL:   [92, 126, 162],
+      BUTYL:    [234, 154, 24],
+      CLIP:     [222, 178, 36],
+      PLATE:    [168, 180, 194],
+      VENT:     [140, 154, 170],
+      FRAME:    [26, 31, 40],
+      GLASS:    [58, 146, 198],
+      MISS:     [220, 76, 76],
+      SLIM:     [46, 154, 212],
+      ORIGAMI:  [72, 84, 104],
+      EAVE_E41: [66, 142, 208],
+      AT004:    [78, 134, 196],
+      TC209:    [152, 168, 186],
+      SCREW:    [56, 189, 248],
+      SCREW_OLD:[124, 142, 164],
+      RIVET:    [244, 114, 114],
+      RIVET_OLD:[196, 94, 94]
+    };
+
+    const PART_LABELS = {
+      concrete_wall: '6" Concrete + 2" Rockwool Wall',
+      hitch_girt: 'Longboard HITCH + Horizontal/Sloped Metal Girts',
+      aep_panel: 'AEP 18" Design Span hp Panel (24ga Matte Black)',
+      aep_clip: 'AEP 18ga Concealed Clip (DS-02) + 2x ZAC Screws',
+      bearing_plate: 'DS-02 Bearing Plate + #14 x 3-3/4"+ Roof Screw',
+      slim_corner: 'Option A: Slim 2"x2" Zero-Rivet Corner (Custom 2 pcs)',
+      origami_corner: 'Option B: Shop-Bent 90° Folded Corner Panel (0" Trim)',
+      butyl_tape: '3/16" x 7/8" Continuous Butyl Mastic Tape',
+      line3_zc219: 'NW Metal Inv #4823 Line 3 · ZC219 Zee Closure',
+      line5_oc111: 'NW Metal Inv #4823 Line 5 · OC111 (4"x4" Cap)',
+      vent_strip: '3" Perforated Rainscreen Bug/Vent Closure (CDs A6.0)',
+      line2_df030: 'NW Metal Inv #4823 Line 2 · DF030 Base/Head Drip',
+      w01_frame: 'Shed Window (W01 - West Wall, 4\'x7\' Luxeview)',
+      w01_jamb_miss: 'MISSING: Deep Black Alum Jamb Return (Order 4 pcs)',
+      line7_tc209: 'NW Metal Inv #4823 Line 7 · TC209 Concealed Cleat',
+      line8_pr138: 'NW Metal Inv #4823 Line 8 · PR138 (1-3/4" Receiver)',
+      line4_at004: 'NW Metal Inv #4823 Line 4 · AT004 (1-3/4" Angle)',
+      line6_rt175: 'NW Metal Inv #4823 Line 6 · RT175 (4" Gable Trim)',
+      eave_e41: 'ORDER: E41 (8.5/12 = 54.7°) Flush Eave Drip (3 pcs)',
+      eave_hem: 'AEP DS-05 Field-Hemmed (1-1/8") Roof Eave Hook',
+      line1_rh162: 'NW Metal Inv #4823 Line 1 · RH162 (109.38° Ridge)',
+      kneecap: 'BLOCKED: Waterfall Kneecap (Never Shipped!)'
+    };
+
+    const state = {
+      stIdx: 1,            // Start on Station 1 (SW/NW Corners) so Elseo/Jehnean see the Zero-Rivet vs OC111 & clips immediately!
+      stepIdx: 2,          // Step 2: Shows REAL DS-02 18ga concealed clips + ZAC screws!
+      cornerMode: 'slim',  // 'slim' (Zero-Rivet 2"x2") | 'origami' (Zero-Trim Folded) | 'oc111' (Existing 4"x4")
+      roofMode: 'flush',   // 'flush' (Plan A: No Kneecaps!) | 'waterfall' (Blocked)
+      lang: 'both',
+      viewMode: 'iso',
+      explode: 0.0,
+      drawerOpen: true,
+      hoveredPart: null,
+      measureOn: false,
+      measPts: [],
+      hoverSnap: null,
+      cam: { yaw: 38, pitch: 18, zoom: 0.96, focus: [-0.3, 0.0, -0.4], panX: 0, panY: 0, ortho: false },
+      targetCam: null,
+      animT: 1.0,
+      animPlaying: false
+    };
+
+    const canvas = document.getElementById('view3d');
+    const ctx = canvas.getContext('2d');
+    const hoverTip = document.getElementById('hoverTip');
+
+    const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const dot   = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const norm  = (a) => { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+    const easeOut = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+
+    // Dynamic scale factor per station (Full Shed & Proportional Full Roof use 0.075; tight cutaways use 0.27!)
+    function getSC() {
+      const id = STATIONS[state.stIdx].id;
+      if (id === 'overview') return 0.072;
+      if (id === 'roof_eave') return 0.088;
+      return 0.27;
+    }
+    const pt = (x, y, z) => { const s = getSC(); return [x * s, z * s, -y * s]; };
+
+    function slideOf(stepReq, dist) {
+      const e = state.explode * dist * 0.85;
+      if (state.stepIdx === stepReq) return (1 - easeOut(state.animT / 0.55)) * dist + e;
+      return e;
+    }
+    function fastSlideOf(stepReq) {
+      if (state.stepIdx !== stepReq) return 0;
+      if (state.animT < 0.42) return -1;
+      return (1 - easeOut((state.animT - 0.42) / 0.45)) * 2.4;
+    }
+
+    // Subdivided closed 3D box (outward winding)
+    function addBox(faces, snaps, x0, y0, z0, x1, y1, z1, rgb, partId, maxCell = 3.2, zTopFn = null) {
+      const topZ = (x, y) => zTopFn ? zTopFn(x, y) : z1;
+      const nx = Math.max(1, Math.ceil(Math.abs(x1 - x0) / maxCell));
+      const ny = Math.max(1, Math.ceil(Math.abs(y1 - y0) / maxCell));
+      const maxTop = Math.max(topZ(x0,y0), topZ(x1,y0), topZ(x1,y1), topZ(x0,y1));
+      const nz = Math.max(1, Math.ceil(Math.abs(maxTop - z0) / maxCell));
+      for (let ix = 0; ix < nx; ix++) {
+        const xa = x0 + (x1-x0)*(ix/nx), xb = x0 + (x1-x0)*((ix+1)/nx);
+        for (let iy = 0; iy < ny; iy++) {
+          const ya = y0 + (y1-y0)*(iy/ny), yb = y0 + (y1-y0)*((iy+1)/ny);
+          faces.push({ pts: [pt(xa,ya,topZ(xa,ya)), pt(xb,ya,topZ(xb,ya)), pt(xb,yb,topZ(xb,yb)), pt(xa,yb,topZ(xa,yb))], rgb, partId, cull: true });
+          faces.push({ pts: [pt(xa,yb,z0), pt(xb,yb,z0), pt(xb,ya,z0), pt(xa,ya,z0)], rgb, partId, cull: true });
+        }
+      }
+      for (let ix = 0; ix < nx; ix++) {
+        const xa = x0 + (x1-x0)*(ix/nx), xb = x0 + (x1-x0)*((ix+1)/nx);
+        for (let iz = 0; iz < nz; iz++) {
+          const f0 = iz/nz, f1 = (iz+1)/nz;
+          faces.push({ pts: [pt(xa,y0,z0+(topZ(xa,y0)-z0)*f0), pt(xb,y0,z0+(topZ(xb,y0)-z0)*f0), pt(xb,y0,z0+(topZ(xb,y0)-z0)*f1), pt(xa,y0,z0+(topZ(xa,y0)-z0)*f1)], rgb, partId, cull: true });
+          faces.push({ pts: [pt(xb,y1,z0+(topZ(xb,y1)-z0)*f0), pt(xa,y1,z0+(topZ(xa,y1)-z0)*f0), pt(xa,y1,z0+(topZ(xa,y1)-z0)*f1), pt(xb,y1,z0+(topZ(xb,y1)-z0)*f1)], rgb, partId, cull: true });
+        }
+      }
+      for (let iy = 0; iy < ny; iy++) {
+        const ya = y0 + (y1-y0)*(iy/ny), yb = y0 + (y1-y0)*((iy+1)/ny);
+        for (let iz = 0; iz < nz; iz++) {
+          const f0 = iz/nz, f1 = (iz+1)/nz;
+          faces.push({ pts: [pt(x0,yb,z0+(topZ(x0,yb)-z0)*f0), pt(x0,ya,z0+(topZ(x0,ya)-z0)*f0), pt(x0,ya,z0+(topZ(x0,ya)-z0)*f1), pt(x0,yb,z0+(topZ(x0,yb)-z0)*f1)], rgb, partId, cull: true });
+          faces.push({ pts: [pt(x1,ya,z0+(topZ(x1,ya)-z0)*f0), pt(x1,yb,z0+(topZ(x1,yb)-z0)*f0), pt(x1,yb,z0+(topZ(x1,yb)-z0)*f1), pt(x1,ya,z0+(topZ(x1,ya)-z0)*f1)], rgb, partId, cull: true });
+        }
+      }
+      if (snaps) {
+        const corners = [
+          [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+          [x0, y0, topZ(x0, y0)], [x1, y0, topZ(x1, y0)], [x1, y1, topZ(x1, y1)], [x0, y1, topZ(x0, y1)]
+        ];
+        for (const c of corners) snaps.push({ pIn: c, name: partId });
+      }
+    }
+
+    function addVertSheet(faces, snaps, ptsXY, z0, z1, rgbF, rgbB, partId, thick = 0.11, cSide = 1, maxCell = 2.8, zTopFn = null) {
+      const n = ptsXY.length, half = thick * 0.5;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        let nx, ny;
+        if (i === 0) { const dx=ptsXY[1][0]-ptsXY[0][0], dy=ptsXY[1][1]-ptsXY[0][1], L=Math.hypot(dx,dy)||1; nx=(-dy/L)*cSide; ny=(dx/L)*cSide; }
+        else if (i === n-1) { const dx=ptsXY[i][0]-ptsXY[i-1][0], dy=ptsXY[i][1]-ptsXY[i-1][1], L=Math.hypot(dx,dy)||1; nx=(-dy/L)*cSide; ny=(dx/L)*cSide; }
+        else {
+          const dx1=ptsXY[i][0]-ptsXY[i-1][0], dy1=ptsXY[i][1]-ptsXY[i-1][1], L1=Math.hypot(dx1,dy1)||1;
+          const dx2=ptsXY[i+1][0]-ptsXY[i][0], dy2=ptsXY[i+1][1]-ptsXY[i][1], L2=Math.hypot(dx2,dy2)||1;
+          const n1x=(-dy1/L1)*cSide, n1y=(dx1/L1)*cSide, n2x=(-dy2/L2)*cSide, n2y=(dx2/L2)*cSide;
+          const bx=n1x+n2x, by=n1y+n2y, bL=Math.hypot(bx,by)||1;
+          const sc=Math.min(1.45, 1.0/Math.max(0.55, (bx/bL)*n1x+(by/bL)*n1y));
+          nx=(bx/bL)*sc; ny=(by/bL)*sc;
+        }
+        fr.push([ptsXY[i][0]+nx*half, ptsXY[i][1]+ny*half]);
+        bk.push([ptsXY[i][0]-nx*half, ptsXY[i][1]-ny*half]);
+      }
+      for (let i = 0; i < n-1; i++) {
+        const segL = Math.hypot(fr[i+1][0]-fr[i][0], fr[i+1][1]-fr[i][1]);
+        const ns = Math.max(1, Math.ceil(segL / maxCell));
+        for (let k = 0; k < ns; k++) {
+          const t0=k/ns, t1=(k+1)/ns;
+          const fxA=fr[i][0]+(fr[i+1][0]-fr[i][0])*t0, fyA=fr[i][1]+(fr[i+1][1]-fr[i][1])*t0;
+          const fxB=fr[i][0]+(fr[i+1][0]-fr[i][0])*t1, fyB=fr[i][1]+(fr[i+1][1]-fr[i][1])*t1;
+          const bxA=bk[i][0]+(bk[i+1][0]-bk[i][0])*t0, byA=bk[i][1]+(bk[i+1][1]-bk[i][1])*t0;
+          const bxB=bk[i][0]+(bk[i+1][0]-bk[i][0])*t1, byB=bk[i][1]+(bk[i+1][1]-bk[i][1])*t1;
+          const ztA = zTopFn ? zTopFn(fxA, fyA) : z1;
+          const ztB = zTopFn ? zTopFn(fxB, fyB) : z1;
+          const nz = Math.max(1, Math.ceil((Math.max(ztA, ztB) - z0) / maxCell));
+          for (let iz = 0; iz < nz; iz++) {
+            const f0=iz/nz, f1=(iz+1)/nz;
+            const pF0=pt(fxA,fyA,z0+(ztA-z0)*f0), pF1=pt(fxB,fyB,z0+(ztB-z0)*f0), pF2=pt(fxB,fyB,z0+(ztB-z0)*f1), pF3=pt(fxA,fyA,z0+(ztA-z0)*f1);
+            const pB0=pt(bxA,byA,z0+(ztA-z0)*f0), pB1=pt(bxB,byB,z0+(ztB-z0)*f0), pB2=pt(bxB,byB,z0+(ztB-z0)*f1), pB3=pt(bxA,byA,z0+(ztA-z0)*f1);
+            // Outward-facing winding matches cSide: when cSide=+1, [pF0,pF3,pF2,pF1] faces outward; when cSide=-1, [pF0,pF1,pF2,pF3] faces outward!
+            faces.push({ pts: cSide > 0 ? [pF0,pF3,pF2,pF1] : [pF0,pF1,pF2,pF3], rgb: rgbF, partId, cull: true });
+            faces.push({ pts: cSide > 0 ? [pB0,pB1,pB2,pB3] : [pB0,pB3,pB2,pB1], rgb: rgbB, partId, cull: true });
+          }
+          faces.push({ pts: [pt(fxA,fyA,ztA), pt(fxB,fyB,ztB), pt(bxB,byB,ztB), pt(bxA,byA,ztA)], rgb: rgbF, partId, cutCap: true, cull: false });
+        }
+      }
+      if (snaps) {
+        for (let i = 0; i < n; i++) {
+          const zt = zTopFn ? zTopFn(fr[i][0], fr[i][1]) : z1;
+          snaps.push({ pIn: [fr[i][0], fr[i][1], z0], name: partId });
+          snaps.push({ pIn: [fr[i][0], fr[i][1], zt], name: partId });
+        }
+      }
+    }
+
+    function addSheetAlongY(faces, snaps, ptsXZ, y0, y1, rgbF, rgbB, partId, thick = 0.11, slope = 0, maxCell = 2.8, cSide = 1) {
+      const n = ptsXZ.length, half = thick * 0.5;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        let nx, nz;
+        if (i === 0) { const dx=ptsXZ[1][0]-ptsXZ[0][0], dz=ptsXZ[1][1]-ptsXZ[0][1], L=Math.hypot(dx,dz)||1; nx=(-dz/L)*cSide; nz=(dx/L)*cSide; }
+        else if (i === n-1) { const dx=ptsXZ[i][0]-ptsXZ[i-1][0], dz=ptsXZ[i][1]-ptsXZ[i-1][1], L=Math.hypot(dx,dz)||1; nx=(-dz/L)*cSide; nz=(dx/L)*cSide; }
+        else {
+          const dx1=ptsXZ[i][0]-ptsXZ[i-1][0], dz1=ptsXZ[i][1]-ptsXZ[i-1][1], L1=Math.hypot(dx1,dz1)||1;
+          const dx2=ptsXZ[i+1][0]-ptsXZ[i][0], dz2=ptsXZ[i+1][1]-ptsXZ[i][1], L2=Math.hypot(dx2,dz2)||1;
+          const n1x=(-dz1/L1)*cSide, n1z=(dx1/L1)*cSide, n2x=(-dz2/L2)*cSide, n2z=(dx2/L2)*cSide;
+          const bx=n1x+n2x, bz=n1z+n2z, bL=Math.hypot(bx,bz)||1;
+          const sc=Math.min(1.45, 1.0/Math.max(0.55, (bx/bL)*n1x+(bz/bL)*n1z));
+          nx=(bx/bL)*sc; nz=(bz/bL)*sc;
+        }
+        fr.push([ptsXZ[i][0]+nx*half, ptsXZ[i][1]+nz*half]);
+        bk.push([ptsXZ[i][0]-nx*half, ptsXZ[i][1]-nz*half]);
+      }
+      const ny = Math.max(1, Math.ceil((y1 - y0) / maxCell));
+      for (let i = 0; i < n-1; i++) {
+        const segL = Math.hypot(fr[i+1][0]-fr[i][0], fr[i+1][1]-fr[i][1]);
+        const ns = Math.max(1, Math.ceil(segL / maxCell));
+        for (let k = 0; k < ns; k++) {
+          const t0=k/ns, t1=(k+1)/ns;
+          const fxA=fr[i][0]+(fr[i+1][0]-fr[i][0])*t0, fzA=fr[i][1]+(fr[i+1][1]-fr[i][1])*t0;
+          const fxB=fr[i][0]+(fr[i+1][0]-fr[i][0])*t1, fzB=fr[i][1]+(fr[i+1][1]-fr[i][1])*t1;
+          const bxA=bk[i][0]+(bk[i+1][0]-bk[i][0])*t0, bzA=bk[i][1]+(bk[i+1][1]-bk[i][1])*t0;
+          const bxB=bk[i][0]+(bk[i+1][0]-bk[i][0])*t1, bzB=bk[i][1]+(bk[i+1][1]-bk[i][1])*t1;
+          for (let iy = 0; iy < ny; iy++) {
+            const ya=y0+(y1-y0)*(iy/ny), yb=y0+(y1-y0)*((iy+1)/ny);
+            const dza=(ya-y0)*slope, dzb=(yb-y0)*slope;
+            const pF0=pt(fxA,ya,fzA+dza), pF1=pt(fxB,ya,fzB+dza), pF2=pt(fxB,yb,fzB+dzb), pF3=pt(fxA,yb,fzA+dzb);
+            const pB0=pt(bxA,ya,bzA+dza), pB1=pt(bxB,ya,bzB+dza), pB2=pt(bxB,yb,bzB+dzb), pB3=pt(bxA,yb,bzA+dzb);
+            // Outward normal for ptsXZ extruded +Y: when cSide=+1, [pF0,pF1,pF2,pF3] faces outward!
+            faces.push({ pts: cSide > 0 ? [pF0,pF1,pF2,pF3] : [pF0,pF3,pF2,pF1], rgb: rgbF, partId, cull: true });
+            faces.push({ pts: cSide > 0 ? [pB0,pB3,pB2,pB1] : [pB0,pB1,pB2,pB3], rgb: rgbB, partId, cull: true });
+          }
+          faces.push({ pts: [pt(fxA,y0,fzA), pt(fxB,y0,fzB), pt(bxB,y0,bzB), pt(bxA,y0,bzA)], rgb: rgbF, partId, cutCap: true, cull: false });
+        }
+      }
+      if (snaps) {
+        for (let i = 0; i < n; i++) {
+          snaps.push({ pIn: [fr[i][0], y0, fr[i][1]], name: partId });
+          snaps.push({ pIn: [fr[i][0], y1, fr[i][1] + (y1 - y0) * slope], name: partId });
+        }
+      }
+    }
+
+    function addSheetAlongX(faces, snaps, ptsYZ, x0, x1, rgbF, rgbB, partId, thick = 0.11, maxCell = 4.0, cSide = 1) {
+      const n = ptsYZ.length, half = thick * 0.5;
+      const fr = [], bk = [];
+      for (let i = 0; i < n; i++) {
+        let ny, nz;
+        if (i === 0) { const dy=ptsYZ[1][0]-ptsYZ[0][0], dz=ptsYZ[1][1]-ptsYZ[0][1], L=Math.hypot(dy,dz)||1; ny=(-dz/L)*cSide; nz=(dy/L)*cSide; }
+        else if (i === n-1) { const dy=ptsYZ[i][0]-ptsYZ[i-1][0], dz=ptsYZ[i][1]-ptsYZ[i-1][1], L=Math.hypot(dy,dz)||1; ny=(-dz/L)*cSide; nz=(dy/L)*cSide; }
+        else {
+          const dy1=ptsYZ[i][0]-ptsYZ[i-1][0], dz1=ptsYZ[i][1]-ptsYZ[i-1][1], L1=Math.hypot(dy1,dz1)||1;
+          const dy2=ptsYZ[i+1][0]-ptsYZ[i][0], dz2=ptsYZ[i+1][1]-ptsYZ[i][1], L2=Math.hypot(dy2,dz2)||1;
+          const n1y=(-dz1/L1)*cSide, n1z=(dy1/L1)*cSide, n2y=(-dz2/L2)*cSide, n2z=(dy2/L2)*cSide;
+          const by=n1y+n2y, bz=n1z+n2z, bL=Math.hypot(by,bz)||1;
+          const sc=Math.min(1.45, 1.0/Math.max(0.55, (by/bL)*n1y+(bz/bL)*n1z));
+          ny=(by/bL)*sc; nz=(bz/bL)*sc;
+        }
+        fr.push([ptsYZ[i][0]+ny*half, ptsYZ[i][1]+nz*half]);
+        bk.push([ptsYZ[i][0]-ny*half, ptsYZ[i][1]-nz*half]);
+      }
+      const nx = Math.max(1, Math.ceil((x1 - x0) / maxCell));
+      for (let i = 0; i < n-1; i++) {
+        const segL = Math.hypot(fr[i+1][0]-fr[i][0], fr[i+1][1]-fr[i][1]);
+        const ns = Math.max(1, Math.ceil(segL / maxCell));
+        for (let k = 0; k < ns; k++) {
+          const t0=k/ns, t1=(k+1)/ns;
+          const fyA=fr[i][0]+(fr[i+1][0]-fr[i][0])*t0, fzA=fr[i][1]+(fr[i+1][1]-fr[i][1])*t0;
+          const fyB=fr[i][0]+(fr[i+1][0]-fr[i][0])*t1, fzB=fr[i][1]+(fr[i+1][1]-fr[i][1])*t1;
+          const byA=bk[i][0]+(bk[i+1][0]-bk[i][0])*t0, bzA=bk[i][1]+(bk[i+1][1]-bk[i][1])*t0;
+          const byB=bk[i][0]+(bk[i+1][0]-bk[i][0])*t1, bzB=bk[i][1]+(bk[i+1][1]-bk[i][1])*t1;
+          for (let ix = 0; ix < nx; ix++) {
+            const xa=x0+(x1-x0)*(ix/nx), xb=x0+(x1-x0)*((ix+1)/nx);
+            const pF0=pt(xa,fyA,fzA), pF1=pt(xa,fyB,fzB), pF2=pt(xb,fyB,fzB), pF3=pt(xb,fyA,fzA);
+            const pB0=pt(xa,byA,bzA), pB1=pt(xa,byB,bzB), pB2=pt(xb,byB,bzB), pB3=pt(xb,byA,bzA);
+            // Outward normal for ptsYZ extruded +X: when cSide=+1, [pF0,pF3,pF2,pF1] faces outward!
+            faces.push({ pts: cSide > 0 ? [pF0,pF3,pF2,pF1] : [pF0,pF1,pF2,pF3], rgb: rgbF, partId, cull: true });
+            faces.push({ pts: cSide > 0 ? [pB0,pB1,pB2,pB3] : [pB0,pB3,pB2,pB1], rgb: rgbB, partId, cull: true });
+          }
+          faces.push({ pts: [pt(x0,fyA,fzA), pt(x0,fyB,fzB), pt(x0,byB,bzB), pt(x0,byA,bzA)], rgb: rgbF, partId, cutCap: true, cull: false });
+        }
+      }
+      if (snaps) {
+        for (let i = 0; i < n; i++) {
+          snaps.push({ pIn: [x0, fr[i][0], fr[i][1]], name: partId });
+          snaps.push({ pIn: [x1, fr[i][0], fr[i][1]], name: partId });
+        }
+      }
+    }
+
+    // Sloped 3D box aligned to exact 8.5/12 roof pitch (for sloped Bearing Plates, DS-02 Roof Clips, and Waterfall Kneecaps!)
+    function addSlopedBox(faces, snaps, x0, x1, yRef, zRef, s0, s1, n0, n1, dirY, pitch, rgb, partId) {
+      const L = Math.hypot(1, pitch);
+      const tY = dirY / L, tZ = pitch / L;     // unit tangent going upslope
+      const nY = -dirY * pitch / L, nZ = 1 / L; // unit outward normal
+      const wp = (x, s, n) => [x, yRef + s * tY + n * nY, zRef + s * tZ + n * nZ];
+      const p = (x, s, n) => pt(...wp(x, s, n));
+      const c = [
+        p(x0,s0,n0), p(x1,s0,n0), p(x1,s1,n0), p(x0,s1,n0),
+        p(x0,s0,n1), p(x1,s0,n1), p(x1,s1,n1), p(x0,s1,n1)
+      ];
+      // Push all 6 faces with cull:false on tiny clips/plates for rock-solid visibility from every angle
+      faces.push({ pts: [c[4],c[5],c[6],c[7]], rgb, partId, cull: false });
+      faces.push({ pts: [c[0],c[3],c[2],c[1]], rgb, partId, cull: false });
+      faces.push({ pts: [c[0],c[1],c[5],c[4]], rgb, partId, cull: false });
+      faces.push({ pts: [c[2],c[3],c[7],c[6]], rgb, partId, cull: false });
+      faces.push({ pts: [c[3],c[0],c[4],c[7]], rgb, partId, cull: false });
+      faces.push({ pts: [c[1],c[2],c[6],c[5]], rgb, partId, cull: false });
+      if (snaps) {
+        snaps.push({ pIn: wp(x0, s0, n1), name: partId });
+        snaps.push({ pIn: wp(x1, s1, n1), name: partId });
+      }
+    }
+
+    function addFastener(faces, x, y, z, dir, kind, stepReq, partId, rScale = 1.0) {
+      const slide = fastSlideOf(stepReq);
+      if (slide < 0) return;
+      const isAct = (state.stepIdx === stepReq);
+      const d = norm(dir);
+      const tmp = Math.abs(d[2]) < 0.8 ? [0,0,1] : [1,0,0];
+      const u = norm(cross(tmp, d)), v = cross(d, u);
+      const hx = x - d[0]*slide, hy = y - d[1]*slide, hz = z - d[2]*slide;
+      const sides = 6;
+      function cyl(oX, oY, oZ, r, len, rgb) {
+        const r0 = [], r1 = [];
+        for (let i = 0; i < sides; i++) {
+          const a = (i/sides)*Math.PI*2, ca = Math.cos(a)*r, sa = Math.sin(a)*r;
+          const bx = oX+u[0]*ca+v[0]*sa, by = oY+u[1]*ca+v[1]*sa, bz = oZ+u[2]*ca+v[2]*sa;
+          r0.push(pt(bx, by, bz));
+          r1.push(pt(bx+d[0]*len, by+d[1]*len, bz+d[2]*len));
+        }
+        faces.push({ pts: [...r0].reverse(), rgb, partId, fast: true, cull: false });
+        faces.push({ pts: [...r1], rgb, partId, fast: true, cull: false });
+        for (let i = 0; i < sides; i++) {
+          const j = (i+1)%sides;
+          faces.push({ pts: [r0[i], r0[j], r1[j], r1[i]], rgb, partId, fast: true, cull: false });
+        }
+      }
+      if (kind === 'screw') {
+        const hd = isAct ? MAT.SCREW : MAT.SCREW_OLD;
+        cyl(hx - d[0]*0.14*rScale, hy - d[1]*0.14*rScale, hz - d[2]*0.14*rScale, 0.25*rScale, 0.14*rScale, hd);
+        if (slide > 0.04 || state.explode > 0.08) cyl(hx, hy, hz, 0.09*rScale, 1.0*rScale, MAT.SCREW_OLD);
+      } else {
+        const rv = isAct ? MAT.RIVET : MAT.RIVET_OLD;
+        cyl(hx - d[0]*0.14*rScale, hy - d[1]*0.14*rScale, hz - d[2]*0.14*rScale, 0.21*rScale, 0.14*rScale, rv);
+        if (slide > 0.04) cyl(hx - d[0]*0.9*rScale, hy - d[1]*0.9*rScale, hz - d[2]*0.9*rScale, 0.05*rScale, 0.8*rScale, MAT.GIRT);
+      }
+    }
+
+    // Helper: Add REAL 3D AEP 18ga Concealed Clip (DS-02) + 2x ZAC Pancake Screws on a vertical male rib!
+    function addDS02ClipWest(faces, snaps, wx, ribY, gz, stepReq, off = 0) {
+      addBox(faces, snaps, wx - 0.18 - off, ribY + 0.05, gz - 1.4, wx + 0.04 - off, ribY + 1.8, gz + 1.4, MAT.CLIP, 'aep_clip', 2.0);
+      addBox(faces, snaps, wx - 1.76 - off, ribY - 0.12, gz - 1.15, wx - 0.15 - off, ribY + 0.12, gz + 1.15, MAT.CLIP, 'aep_clip', 2.0);
+      addFastener(faces, wx - 0.22 - off, ribY + 1.0, gz - 0.72, [1, 0, 0], 'screw', stepReq, 'aep_clip');
+      addFastener(faces, wx - 0.22 - off, ribY + 1.0, gz + 0.72, [1, 0, 0], 'screw', stepReq, 'aep_clip');
+    }
+    function addDS02ClipSouth(faces, snaps, sy, ribX, gz, stepReq, off = 0) {
+      addBox(faces, snaps, ribX + 0.05, sy - 0.18 - off, gz - 1.4, ribX + 1.8, sy + 0.04 - off, gz + 1.4, MAT.CLIP, 'aep_clip', 2.0);
+      addBox(faces, snaps, ribX - 0.12, sy - 1.76 - off, gz - 1.15, ribX + 0.12, sy - 0.15 - off, gz + 1.15, MAT.CLIP, 'aep_clip', 2.0);
+      addFastener(faces, ribX + 1.0, sy - 0.22 - off, gz - 0.72, [0, 1, 0], 'screw', stepReq, 'aep_clip');
+      addFastener(faces, ribX + 1.0, sy - 0.22 - off, gz + 0.72, [0, 1, 0], 'screw', stepReq, 'aep_clip');
+    }
+
+    // =========================================================================
+    // BUILD THE ACTIVE 3D STATION SCENE
+    // =========================================================================
+    function buildScene() {
+      const faces = [], labels = [], dims = [], snaps = [];
+      const station = STATIONS[state.stIdx];
+      const st = state.stepIdx;
+      const ex = state.explode;
+      const PITCH = 8.5 / 12.0;
+
+      // -----------------------------------------------------------------------
+      // STATION 0: FULL SHED 10,000-FOOT ORIENTATION (TRUE 10'-8" x 12'-0" SCALE!)
+      // -----------------------------------------------------------------------
+      if (station.id === 'overview') {
+        const W = 128.0, PEAK = 64.0, EAVE = 93.0, SLEN = 144.0;
+        const gZ = (y) => EAVE + Math.max(0, PEAK - Math.abs(y - PEAK)) * PITCH;
+        const z0 = -48.0; // shift vertical origin so centered!
+        const gZb = (y) => gZ(y) + z0;
+        const C0 = 10.0; // tight uniform subdivision kills all substrate-through-panel bleed!
+
+        // Concrete West Gable w/ TRUE cutout for Shed Window (W01: Y=22..70, Z=0..84)
+        addBox(faces, snaps, 0, 0, z0, 6, 22, 100, MAT.CONCRETE, 'concrete_wall', C0, (x,y)=>gZb(y));
+        addBox(faces, snaps, 0, 22, z0+84, 6, PEAK, 100, MAT.CONCRETE, 'concrete_wall', C0, (x,y)=>gZb(y));
+        addBox(faces, snaps, 0, PEAK, z0+84, 6, 70, 100, MAT.CONCRETE, 'concrete_wall', C0, (x,y)=>gZb(y));
+        addBox(faces, snaps, 0, 70, z0, 6, W-6, 100, MAT.CONCRETE, 'concrete_wall', C0, (x,y)=>gZb(y));
+        // Concrete South Wall w/ TRUE cutout for Shed French Doors (ED02: X=36..108, Z=0..86)
+        addBox(faces, snaps, 6, 0, z0, 36, 6, z0+EAVE, MAT.CONCRETE, 'concrete_wall', C0);
+        addBox(faces, snaps, 36, 0, z0+86, 108, 6, z0+EAVE, MAT.CONCRETE, 'concrete_wall', C0);
+        addBox(faces, snaps, 108, 0, z0, SLEN, 6, z0+EAVE, MAT.CONCRETE, 'concrete_wall', C0);
+        // Concrete North Wall
+        addBox(faces, snaps, 0, W-6, z0, SLEN, W, z0+EAVE, MAT.CONCRETE, 'concrete_wall', C0);
+
+        // 2" Rockwool (West, South around ED02, AND North!)
+        addBox(faces, snaps, -2, -2, z0, 0, 22, 100, MAT.INSUL, 'concrete_wall', C0, (x,y)=>gZb(y)-0.8);
+        addBox(faces, snaps, -2, 22, z0+84, 0, PEAK, 100, MAT.INSUL, 'concrete_wall', C0, (x,y)=>gZb(y)-0.8);
+        addBox(faces, snaps, -2, PEAK, z0+84, 0, 70, 100, MAT.INSUL, 'concrete_wall', C0, (x,y)=>gZb(y)-0.8);
+        addBox(faces, snaps, -2, 70, z0, 0, W+2, 100, MAT.INSUL, 'concrete_wall', C0, (x,y)=>gZb(y)-0.8);
+        addBox(faces, snaps, 0, -2, z0, 36, 0, z0+EAVE-0.8, MAT.INSUL, 'concrete_wall', C0);
+        addBox(faces, snaps, 36, -2, z0+86, 108, 0, z0+EAVE-0.8, MAT.INSUL, 'concrete_wall', C0);
+        addBox(faces, snaps, 108, -2, z0, SLEN, 0, z0+EAVE-0.8, MAT.INSUL, 'concrete_wall', C0);
+        addBox(faces, snaps, 0, W, z0, SLEN, W+2, z0+EAVE-0.8, MAT.INSUL, 'concrete_wall', C0);
+
+        // Wrapped horizontal metal girts (cut cleanly at W01 on West AND at ED02 on South, plus North wall!)
+        for (const gz of [3.5, 25.5, 47.5, 69.5, 91.5]) {
+          if (gz < 84) {
+            addBox(faces, snaps, -3, -3, z0+gz-0.8, -2.05, 22, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+            addBox(faces, snaps, -3, 70, z0+gz-0.8, -2.05, W+3, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+          } else {
+            addBox(faces, snaps, -3, -3, z0+gz-0.8, -2.05, W+3, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+          }
+          if (gz < 86) {
+            addBox(faces, snaps, -2.05, -3, z0+gz-0.8, 36, -2.05, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+            addBox(faces, snaps, 108, -3, z0+gz-0.8, SLEN, -2.05, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+          } else {
+            addBox(faces, snaps, -2.05, -3, z0+gz-0.8, SLEN, -2.05, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+          }
+          addBox(faces, snaps, -2.05, W+2.05, z0+gz-0.8, SLEN, W+3, z0+gz+0.8, MAT.GIRT, 'hitch_girt', C0);
+        }
+        // Shed Window (W01 - West Wall) recessed frame + glass
+        addBox(faces, snaps, -0.2, 22.1, z0+0.2, 2.2, 23.9, z0+83.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, -0.2, 68.1, z0+0.2, 2.2, 69.9, z0+83.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, -0.2, 23.9, z0+82.1, 2.2, 68.1, z0+83.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, -0.2, 23.9, z0+45.5, 2.0, 68.1, z0+47.5, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, 0.7, 24.0, z0+2.0, 1.1, 68.0, z0+45.4, MAT.GLASS, 'w01_frame', 16);
+        addBox(faces, snaps, 0.7, 24.0, z0+47.6, 1.1, 68.0, z0+82.0, MAT.GLASS, 'w01_frame', 16);
+        // Shed French Doors (ED02 - South Wall, X=36..108, Z=0..86) recessed cleanly inside concrete opening!
+        addBox(faces, snaps, 36.1, -0.2, z0+0.2, 38.2, 2.2, z0+85.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, 105.8, -0.2, z0+0.2, 107.9, 2.2, z0+85.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, 71.0, -0.2, z0+0.2, 73.0, 2.2, z0+85.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, 38.2, -0.2, z0+83.8, 105.8, 2.2, z0+85.9, MAT.FRAME, 'w01_frame', 16);
+        addBox(faces, snaps, 38.2, 0.6, z0+2.0, 71.0, 1.1, z0+83.8, MAT.GLASS, 'w01_frame', 16);
+        addBox(faces, snaps, 73.0, 0.6, z0+2.0, 105.8, 1.1, z0+83.8, MAT.GLASS, 'w01_frame', 16);
+
+        // Step 1+: Full West Wall Panels W1..W8 (SW 0" -> NW 128"!) - cSide = +1 faces WEST (-X) outward!
+        if (st >= 1) {
+          const s1 = slideOf(1, 10.0);
+          const wx = -3.65 - s1;
+          const pans = [
+            [-2.8, 16, z0+0.3, MAT.BLACK], [16, 22, z0+0.3, MAT.BLACK2], [22, 34, z0+84.5, MAT.BLACK2],
+            [34, 52, z0+84.5, MAT.BLACK], [52, 70, z0+84.5, MAT.BLACK2], [70, 88, z0+0.3, MAT.BLACK],
+            [88, 106, z0+0.3, MAT.BLACK2], [106, 124, z0+0.3, MAT.BLACK], [124, 130.8, z0+0.3, MAT.BLACK2]
+          ];
+          for (const [ya, yb, zb, col] of pans) {
+            const pts = (ya < PEAK && yb > PEAK) ? [[wx, ya], [wx, PEAK], [wx, yb]] : [[wx, ya], [wx, yb]];
+            if (yb !== 22 && yb < 128) pts.push([wx - 1.75, yb], [wx - 1.75, yb + 0.35]);
+            addVertSheet(faces, snaps, pts, zb, 100, col, MAT.PRIMER, 'aep_panel', 0.25, 1, C0, (x,y)=>gZb(y)-0.2);
+          }
+          // Missing W01 jamb return highlights
+          addBox(faces, snaps, -3.55, 22.05, z0+0.3, -0.3, 22.65, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
+          addBox(faces, snaps, -3.55, 69.35, z0+0.3, -0.3, 69.95, z0+84, MAT.MISS, 'w01_jamb_miss', 14);
+        }
+
+        // Step 2+: South & North Walls + Plan A Flush Eave Symmetrical Roof + Gable + Ridge!
+        if (st >= 2) {
+          const s2 = slideOf(2, 12.0);
+          const sy = -3.65 - s2;
+          const ny = W + 3.65 + s2;
+          // South wall panels around ED02 French Doors (dx > 0 -> cSide = -1 faces SOUTH outward!)
+          addVertSheet(faces, snaps, [[-2.8, sy], [18, sy], [18, sy-1.75], [18.3, sy-1.75], [18.3, sy], [36, sy]], z0+0.3, z0+EAVE-0.5, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
+          addVertSheet(faces, snaps, [[36, sy], [108, sy]], z0+86.5, z0+EAVE-0.5, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
+          addVertSheet(faces, snaps, [[108, sy], [126, sy], [126, sy-1.75], [126.3, sy-1.75], [126.3, sy], [144, sy]], z0+0.3, z0+EAVE-0.5, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.25, -1, C0);
+          // North wall panels (dx > 0 -> cSide = +1 faces NORTH outward!)
+          addVertSheet(faces, snaps, [[-2.8, ny], [36, ny], [72, ny], [108, ny], [144, ny]], z0+0.3, z0+EAVE-0.5, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.25, 1, C0);
+          // Full 8.5/12 Symmetrical Roof (exact girt-to-ridge slope) + Plan A E41 Flush Eave Drip + DS-13 Ridge Cap
+          const rz = s2 * 0.6;
+          addSheetAlongX(faces, snaps, [[-5.0, z0+EAVE-1.4+rz], [PEAK, gZb(PEAK)+2.4+rz], [W+5.0, z0+EAVE-1.4+rz]], -3.8, SLEN+4, MAT.BLACK2, MAT.DECK, 'eave_hem', 0.55, 12, 1);
+          // E41 Flush Eave Drip highlight along BOTH eaves (cSide = -1 on South dz<0 faces SOUTH outward; cSide = +1 on North dz<0 faces NORTH outward!)
+          addSheetAlongX(faces, snaps, [[-5.0, z0+EAVE-1.4+rz], [-5.0, z0+EAVE-4.2+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.35, 12, -1);
+          addSheetAlongX(faces, snaps, [[W+5.0, z0+EAVE-1.4+rz], [W+5.0, z0+EAVE-4.2+rz]], -3.8, SLEN+4, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.35, 12, 1);
+          // Ridge Cap RH162
+          addSheetAlongX(faces, snaps, [[PEAK-5.5, gZb(PEAK)-1.2+rz], [PEAK, gZb(PEAK)+3.0+rz], [PEAK+5.5, gZb(PEAK)-1.2+rz]], -4.0, SLEN+4, MAT.BLACK, MAT.PRIMER, 'line1_rh162', 0.4, 12, 1);
+          // Slim Zero-Rivet SW & NW corner caps (2"x2" architectural faces!)
+          addBox(faces, snaps, -4.3, -4.3, z0+0.3, -2.3, -2.3, z0+EAVE-0.5, MAT.SLIM, 'slim_corner', 12);
+          addBox(faces, snaps, -4.3, W+2.3, z0+0.3, -2.3, W+4.3, z0+EAVE-0.5, MAT.SLIM, 'slim_corner', 12);
+        }
+
+        // Clear plain-English location labels (hide East Greenhouse pill in West Side view so it never overlaps W01!)
+        labels.push({ p: pt(-6, -4, z0-4), t: 'SW Corner (Start 0")' });
+        labels.push({ p: pt(-6, W+4, z0-4), t: 'NW Corner (128")' });
+        labels.push({ p: pt(-6, 46, z0+42), t: 'Shed Window (W01 · 4\'x7\')' });
+        if (!(state.cam.ortho && state.viewMode === 'side')) {
+          labels.push({ p: pt(72, -10, z0+42), t: 'Shed French Doors (ED02 · 6\')' });
+          labels.push({ p: pt(72, PEAK, gZb(PEAK)+9), t: 'Ridge (12\'-4" · 8.5/12)' });
+          labels.push({ p: pt(146, 64, z0+48), t: 'East -> BC Greenhouse (4" Overhang)' });
+        }
+        dims.push({ a: pt(-7, 0, z0-12), b: pt(-7, 16, z0-12), txt: 'W1 = 16"' });
+        dims.push({ a: pt(-7, 16, z0-12), b: pt(-7, 70, z0-12), txt: 'W2-W4 -> Exact 70" W01 Jamb' });
+        dims.push({ a: pt(-7, 70, z0-12), b: pt(-7, 128, z0-12), txt: 'W5-W8 (58")' });
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 1: SW & NW OUTSIDE CORNERS (3 REAL MODES + REAL DS-02 CLIPS!)
+      // -----------------------------------------------------------------------
+      else if (station.id === 'corner') {
+        const H = 20.0, gZs = [-5.5, 5.5];
+        // Concrete corner (0..11.5, 0..11.5) + 2" Rockwool (-2..0) + HITCH + Wrapped Horizontal Metal Girts (-3..-2)
+        addBox(faces, snaps, 0, 0, -H/2, 11.5, 11.5, H/2, MAT.CONCRETE, 'concrete_wall', 3.5);
+        addBox(faces, snaps, -2.0 - ex*0.2, -2.0 - ex*0.2, -H/2, 0, 11.5, H/2, MAT.INSUL, 'concrete_wall', 3.5);
+        addBox(faces, snaps, 0, -2.0 - ex*0.2, -H/2, 11.5, 0, H/2, MAT.INSUL, 'concrete_wall', 3.5);
+        for (const gz of gZs) {
+          addBox(faces, snaps, -2.05, 4.0, gz-0.65, 0.02, 5.2, gz+0.65, MAT.HITCH, 'hitch_girt', 2.0);
+          addBox(faces, snaps, 4.0, -2.05, gz-0.65, 5.2, 0.02, gz+0.65, MAT.HITCH, 'hitch_girt', 2.0);
+          addBox(faces, snaps, -3.0 - ex*0.4, -3.0 - ex*0.4, gz-0.85, -2.02 - ex*0.4, 11.5, gz+0.85, MAT.GIRT, 'hitch_girt', 3.0);
+          addBox(faces, snaps, -2.02 - ex*0.4, -3.0 - ex*0.4, gz-0.85, 11.5, -2.02 - ex*0.4, gz+0.85, MAT.GIRT, 'hitch_girt', 3.0);
+        }
+
+        // First standing seam ribs sit at Y = +6.5 (West) & X = +6.5 (South) so DS-02 clips & snapped Panel #2 are 100% visible!
+        const rPos = 6.5;
+
+        // === MODE A: SLIM 2"x2" ZERO-RIVET CONCEALED-FLANGE DOUBLE-J CORNER (RECOMMENDED MINIMALIST) ===
+        if (state.cornerMode === 'slim') {
+          if (st >= 1) {
+            const s1 = slideOf(1, 2.2);
+            // Real 5/8"-standoff double-J architectural corner:
+            // Back nail flanges sit flat on girts (-3.06), corner apex sits 5/8" proud (-3.68,-3.68),
+            // outer visible 2.0"x2.0" legs run to -1.68, creating open 5/8" pockets where flat panels tuck 1-3/8" deep!
+            const ax = -3.68 - s1, ay = -3.68 - s1;
+            // Concealed back nail flanges screwed to ALL horizontal girts (cSide=+1 faces SOUTH on dx<0 and WEST on dy>0!)
+            addVertSheet(faces, snaps, [[ax + 3.45, ay + 0.62], [ax + 0.62, ay + 0.62], [ax + 0.62, ay + 3.45]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_corner', 0.10, 1);
+            // Corner standoff core bridging back flanges to outer 2"x2" architectural apex (zero air gap!)
+            addBox(faces, snaps, ax + 0.04, ay + 0.04, -H/2, ax + 0.62, ay + 0.62, H/2, MAT.SLIM, 'slim_corner', 3.0);
+            // Outer 2.0" x 2.0" visible architectural corner face w/ crisp inward open-hem edges (cSide=+1 => MAT.SLIM faces OUTWARD on BOTH legs!)
+            const slimOuter = [
+              [ax + 2.00, ay + 0.14], [ax + 2.00, ay],
+              [ax, ay],
+              [ax, ay + 2.00], [ax + 0.14, ay + 2.00]
+            ];
+            addVertSheet(faces, snaps, slimOuter, -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_corner', 0.12, 1);
+            // Hidden #10-16 x 1" ZAC pancake screws right through concealed back flanges into ALL horizontal girts!
+            for (const gz of gZs) {
+              addFastener(faces, ax + 2.65, ay + 0.56, gz, [0, 1, 0], 'screw', 1, 'slim_corner');
+              addFastener(faces, ax + 0.56, ay + 2.65, gz, [1, 0, 0], 'screw', 1, 'slim_corner');
+            }
+            // Panel #1 on BOTH walls sliding 1-3/8" DEEP inside the open 5/8" double-J pockets (ending at first Male Clip Rib at rPos = 6.5!)
+            const pS = slideOf(1, 2.2);
+            const wx = -3.32 - pS, sy = -3.32 - pS;
+            // West Panel #1: dy > 0 -> cSide = +1 faces WEST (-X) outward!
+            addVertSheet(faces, snaps, [[wx, -3.02], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
+            // South Panel #1: dx > 0 -> cSide = -1 faces SOUTH (-Y) outward!
+            addVertSheet(faces, snaps, [[-3.02, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, -1);
+            if (st === 1) labels.push({ p: pt(ax - 0.6, ay - 0.6, H/2 + 1.0), t: 'Slim 2"x2" Corner (1-3/8" Lap · Hidden ZAC Screws · 0 Rivets!)' });
+          }
+          if (st >= 2) {
+            // STEP 2: REAL AEP 18ga Concealed Clips (DS-02) + 2x ZAC Pancake Screws on BOTH Panel #1 Male Ribs!
+            const cOff = slideOf(2, 2.8);
+            for (const gz of gZs) {
+              if (st < 3 || ex > 0.08) {
+                addDS02ClipWest(faces, snaps, -3.32, rPos, gz, 2, cOff);
+                addDS02ClipSouth(faces, snaps, -3.32, rPos, gz, 2, cOff);
+              }
+            }
+            if (st === 2) labels.push({ p: pt(-5.2 - cOff, rPos + 1.0, 5.5), t: 'DS-02 18ga Clip + 2x ZAC Screws/Girt' });
+          }
+          if (st >= 3) {
+            // STEP 3: Panel #2 on BOTH walls snapping over DS-02 clips (100% concealed!)
+            const s3 = slideOf(3, 3.8);
+            const wx = -3.32 - s3, sy = -3.32 - s3;
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, -1);
+            if (st >= 3) labels.push({ p: pt(-4.5, -4.5, H/2 + 1.0), t: 'DONE: Slim 2"x2" Corner · ZERO Exposed Rivets!' });
+          }
+        }
+
+        // === MODE B: TRUE FOLDED / ORIGAMI CORNER PANEL (A3.0/A3.1 ZERO TRIM, ZERO RIVETS!) ===
+        else if (state.cornerMode === 'origami') {
+          if (st >= 1) {
+            const s1 = slideOf(1, 2.0);
+            // Single 90-deg shop-braked panel wrapping seamlessly around SW corner (-3.26,-3.26) with Male Ribs at rPos on both walls!
+            const wx = -3.26 - s1, sy = -3.26 - s1;
+            const wrapProf = [
+              [rPos - 0.30, sy - 1.72], [rPos, sy - 1.72], [rPos, sy],
+              [wx, sy],
+              [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]
+            ];
+            addVertSheet(faces, snaps, wrapProf, -H/2, H/2, MAT.ORIGAMI, MAT.PRIMER, 'origami_corner', 0.12, 1);
+            addFastener(faces, wx - 0.1, 1.5, 5.5, [1, 0, 0], 'screw', 1, 'origami_corner');
+            if (st === 1) labels.push({ p: pt(wx - 0.5, sy - 0.5, H/2 + 1.0), t: 'Shop-Bent 90° Panel (0" Trim · Knife-Edge!)' });
+          }
+          if (st >= 2) {
+            const cOff = slideOf(2, 2.8);
+            for (const gz of gZs) {
+              if (st < 3 || ex > 0.08) {
+                addDS02ClipWest(faces, snaps, -3.26, rPos, gz, 2, cOff);
+                addDS02ClipSouth(faces, snaps, -3.26, rPos, gz, 2, cOff);
+              }
+            }
+            if (st === 2) labels.push({ p: pt(-5.2 - cOff, rPos + 1.0, 5.5), t: 'DS-02 18ga Clip + 2x ZAC Screws/Girt' });
+          }
+          if (st >= 3) {
+            const s3 = slideOf(3, 3.8);
+            const wx = -3.26 - s3, sy = -3.26 - s3;
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, -1);
+            labels.push({ p: pt(-4.2, -4.2, H/2 + 1.0), t: 'DONE: Knife-Edge Folded Corner (0 Trim · 0 Rivets!)' });
+          }
+        }
+
+        // === MODE C: EXISTING INV #4823 4"x4" OC111 + 2x ZC219 (WITH REAL DS-02 CLIPS!) ===
+        else {
+          if (st >= 1) {
+            const s1 = slideOf(1, 2.0);
+            const wx = -3.24 - s1, sy = -3.24 - s1;
+            addVertSheet(faces, snaps, [[wx, -2.96], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
+            addVertSheet(faces, snaps, [[-2.96, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, -1);
+            addFastener(faces, wx - 0.1, 1.0, 5.5, [1, 0, 0], 'screw', 1, 'aep_panel');
+            addFastener(faces, 1.0, sy - 0.1, 5.5, [0, 1, 0], 'screw', 1, 'aep_panel');
+          }
+          if (st >= 2) {
+            const cOff = slideOf(2, 2.8);
+            for (const gz of gZs) {
+              if (st < 3 || ex > 0.08) {
+                addDS02ClipWest(faces, snaps, -3.24, rPos, gz, 2, cOff);
+                addDS02ClipSouth(faces, snaps, -3.24, rPos, gz, 2, cOff);
+              }
+            }
+            if (st === 2) labels.push({ p: pt(-5.2 - cOff, rPos + 1.0, 5.5), t: 'DS-02 18ga Clip + 2x ZAC Screws/Girt' });
+          }
+          if (st >= 3) {
+            const s3 = slideOf(3, 3.8);
+            const wx = -3.24 - s3, sy = -3.24 - s3;
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, -1);
+          }
+          if (st >= 4) {
+            const s4 = slideOf(4, 4.6);
+            // Continuous 3/16"x7/8" butyl tape + 2x Line 3 (ZC219) + Line 5 (OC111 4"x4") + 1/8" painted alum rivets!
+            addBox(faces, snaps, -3.48 - s4*0.3, -2.75, -H/2+0.1, -3.30 - s4*0.3, -1.875, H/2-0.1, MAT.BUTYL, 'butyl_tape', 3.5);
+            addBox(faces, snaps, -2.75, -3.48 - s4*0.3, -H/2+0.1, -1.875, -3.30 - s4*0.3, H/2-0.1, MAT.BUTYL, 'butyl_tape', 3.5);
+            const wx = -3.52 - s4*0.6, sy = -3.52 - s4*0.6;
+            addVertSheet(faces, snaps, [[wx, -1.25], [wx, -2.75], [wx - 1.625, -2.75], [wx - 1.625, -4.25]], -H/2, H/2, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.11, -1);
+            addVertSheet(faces, snaps, [[-1.25, sy], [-2.75, sy], [-2.75, sy - 1.625], [-4.25, sy - 1.625]], -H/2, H/2, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.11, 1);
+            for (const gz of gZs) {
+              addFastener(faces, wx - 0.08, -2.0, gz, [1, 0, 0], 'screw', 4, 'line3_zc219');
+              addFastener(faces, -2.0, sy - 0.08, gz, [0, 1, 0], 'screw', 4, 'line3_zc219');
+            }
+            const ax = -5.22 - s4, ay = -5.22 - s4;
+            const oc = [[ax+3.5, ay+0.14], [ax+4.0, ay+0.14], [ax+4.0, ay], [ax, ay], [ax, ay+4.0], [ax+0.14, ay+4.0], [ax+0.14, ay+3.5]];
+            addVertSheet(faces, snaps, oc, -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'line5_oc111', 0.12, 1);
+            for (const rz of [-6.0, 0.0, 6.0]) {
+              addFastener(faces, ax + 1.35, ay - 0.08, rz, [0, 1, 0], 'rivet', 4, 'line5_oc111');
+              addFastener(faces, ax - 0.08, ay + 1.35, rz, [1, 0, 0], 'rivet', 4, 'line5_oc111');
+            }
+            labels.push({ p: pt(ax - 0.5, ay - 0.5, H/2 + 1.0), t: 'Existing L5 OC111 (4"x4") + L3 ZC219 + 1/8" Rivets' });
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 2: FIRST PANEL & 18ga CLIPS (SW CORNER 0" -> SHED WINDOW W01 22")
+      // -----------------------------------------------------------------------
+      else if (station.id === 'first_clip') {
+        // Outer girt SW corner is at Y = -3.0 -> 16.0" panel W1 ends at Y = 13.0 -> W01 South Jamb (22.0" from SW outer corner) is at Y = 19.0 (exact 6.0" past Seam #1!)
+        const H = 22.0, gZs = [-8.0, 0.0, 8.0];
+        addBox(faces, snaps, 0, 0, -H/2, 5.0, 19.0, H/2, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, -2.0, -2.0, -H/2, 0, 19.0, H/2, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -0.2, 19.0, -H/2, 2.2, 21.0, H/2, MAT.FRAME, 'w01_frame');
+        addBox(faces, snaps, 0.6, 21.0, -H/2 + 1, 1.0, 24.5, H/2 - 1, MAT.GLASS, 'w01_frame');
+        for (const gz of gZs) {
+          addBox(faces, snaps, -2.02, 4.0, gz-0.6, 0.02, 5.2, gz+0.6, MAT.HITCH, 'hitch_girt');
+          addBox(faces, snaps, -2.02, 14.0, gz-0.6, 0.02, 15.2, gz+0.6, MAT.HITCH, 'hitch_girt');
+          addBox(faces, snaps, -3.0, -3.0, gz-0.85, -2.02, 19.0, gz+0.85, MAT.GIRT, 'hitch_girt');
+        }
+        addBox(faces, snaps, -3.12, -3.0, -H/2, -3.05, -0.81, H/2, [56, 189, 248], 'line5_oc111');
+        dims.push({ a: pt(-3.5, -3.0, H/2+1.4), b: pt(-3.5, -0.81, H/2+1.4), txt: 'Corner Zone (2-3/16")' });
+        dims.push({ a: pt(-3.5, -3.0, H/2+3.4), b: pt(-3.5, 13.0, H/2+3.4), txt: 'W1 = 16.0" (1st Clip)' });
+        dims.push({ a: pt(-3.5, 13.0, H/2+1.4), b: pt(-3.5, 19.0, H/2+1.4), txt: '6.0" to W01 Jamb' });
+
+        if (st >= 1) {
+          const s1 = slideOf(1, 3.8);
+          const wx = -3.22 - s1;
+          addVertSheet(faces, snaps, [[wx, -3.0], [wx, 13.0], [wx - 1.72, 13.0], [wx - 1.72, 12.65], [wx - 1.45, 12.65]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          addFastener(faces, wx - 0.08, 0.0, 8.0, [1, 0, 0], 'screw', 1, 'aep_panel');
+          addFastener(faces, wx - 0.08, 7.0, 8.0, [1, 0, 0], 'screw', 1, 'aep_panel');
+        }
+        if (st >= 2) {
+          const s2 = slideOf(2, 3.0);
+          for (const gz of gZs) {
+            if (st < 3 || ex > 0.08) addDS02ClipWest(faces, snaps, -3.22, 13.0, gz, 2, s2);
+          }
+          if (st === 2) labels.push({ p: pt(-5.5 - s2, 14.2, 0.0), t: '5x AEP 18ga Clips + 10x ZAC Pancake Screws' });
+        }
+        if (st >= 3) {
+          const s3 = slideOf(3, 4.2);
+          const wx = -3.22 - s3;
+          addVertSheet(faces, snaps, [[wx - 1.45, 12.60], [wx - 1.84, 12.60], [wx - 1.84, 13.22], [wx, 13.22], [wx, 19.0]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          labels.push({ p: pt(wx - 2.0, 16.0, -2.0), t: 'W2 Snapped Bottom-to-Top (Clips Hidden!)' });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 3: WALL BASE CLOSURE (3" BUG VENT + LINE 2 DF030 + 1/4" WEEP)
+      // -----------------------------------------------------------------------
+      else if (station.id === 'base') {
+        const W = 16.0;
+        addBox(faces, snaps, 0, -W/2, -2.5, 6.0, W/2, 12.5, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, -2.0, -W/2, 0.0, 0, W/2, 12.5, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -2.02, -3.5, 2.8, 0.02, -2.3, 4.2, MAT.HITCH, 'hitch_girt');
+        addBox(faces, snaps, -2.02, 2.5, 2.8, 0.02, 3.7, 4.2, MAT.HITCH, 'hitch_girt');
+        addBox(faces, snaps, -3.0, -W/2, 2.65, -2.02, W/2, 4.35, MAT.GIRT, 'hitch_girt');
+        addBox(faces, snaps, -3.0, -W/2, 10.65, -2.02, W/2, 12.35, MAT.GIRT, 'hitch_girt');
+        dims.push({ a: pt(-3.0, -W/2 - 0.5, -1.6), b: pt(0.0, -W/2 - 0.5, -1.6), txt: '3.0" Vented Cavity' });
+        if (st >= 1) {
+          const s1 = slideOf(1, 2.8);
+          addBox(faces, snaps, -3.05, -W/2, -0.35 - s1, 0.0, W/2, -0.04 - s1, MAT.VENT, 'vent_strip');
+          if (st === 1) labels.push({ p: pt(-1.6, -W/2, -1.2 - s1), t: '3" Bug/Vent Base Closure (CDs A6.0)' });
+        }
+        if (st >= 2) {
+          const s2 = slideOf(2, 3.2);
+          const ox = -3.14 - s2;
+          // cSide = -1 faces WEST (-X) & UP (+Z) outward along top-to-bottom / east-to-west DF030 profile!
+          const dfProf = [[ox, 4.0], [ox, 0.0], [ox - 1.75, 0.0], [ox - 2.10, -0.35], [ox - 1.84, -0.10]];
+          addSheetAlongY(faces, snaps, dfProf, -W/2, W/2, MAT.BLACK, MAT.PRIMER, 'line2_df030', 0.11, 0, 2.6, -1);
+          for (const gy of [-5.5, 0.0, 5.5]) addFastener(faces, ox - 0.08, gy, 3.5, [1, 0, 0], 'screw', 2, 'line2_df030');
+          if (st === 2) labels.push({ p: pt(ox - 2.3, 0, 0.2), t: 'Inv #4823 L2: DF030 (Pancake @ 12" OC)' });
+        }
+        if (st >= 3) {
+          const s3 = slideOf(3, 3.5);
+          const wx = -3.32 - s3;
+          addVertSheet(faces, snaps, [[wx, -W/2], [wx, -1.5], [wx - 1.75, -1.5], [wx - 1.75, -1.25], [wx, -1.25], [wx, W/2]], 0.25 + s3*0.4, 12.5, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          if (ex > 0.08) addDS02ClipWest(faces, snaps, wx, -1.35, 3.5, 3, 0);
+          dims.push({ a: pt(wx - 2.4, 4.5, 0.0), b: pt(wx - 2.4, 4.5, 0.25), txt: '1/4" Weep Gap' });
+          labels.push({ p: pt(wx - 2.0, 2.0, 8.2), t: 'Standing Seam Panel (Floats 1/4" Up)' });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 4: SHED WINDOW (W01 - WEST WALL) HEAD & JAMB CUTAWAY (CDs A7.0)
+      // -----------------------------------------------------------------------
+      else if (station.id === 'window') {
+        addBox(faces, snaps, 0, -8.0, -10.0, 5.5, 0.0, 8.0, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, 0, 0.0, 0.0, 5.5, 10.0, 8.0, MAT.CONCRETE, 'concrete_wall');
+        addBox(faces, snaps, -2.0, -8.0, -10.0, 0.0, 0.0, 8.0, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -2.0, 0.0, 0.0, 0.0, 10.0, 8.0, MAT.INSUL, 'concrete_wall');
+        addBox(faces, snaps, -3.0, -8.0, -5.85, -2.02, 0.0, -4.15, MAT.GIRT, 'hitch_girt');
+        addBox(faces, snaps, -3.0, -8.0, 2.65, -2.02, 10.0, 4.35, MAT.GIRT, 'hitch_girt');
+        addBox(faces, snaps, -0.2, 0.05, -10.0, 2.2, 1.92, -0.05, MAT.FRAME, 'w01_frame');
+        addBox(faces, snaps, -0.2, 1.92, -1.92, 2.2, 10.0, -0.05, MAT.FRAME, 'w01_frame');
+        addBox(faces, snaps, 0.7, 1.95, -9.9, 1.1, 10.0, -1.95, MAT.GLASS, 'w01_frame');
+
+        if (st >= 1) {
+          const s1 = slideOf(1, 2.8);
+          const jrProf = [[-3.12 - s1, -0.8], [-3.12 - s1, 0.04], [-0.24 - s1, 0.04], [-0.24 - s1, 0.48]];
+          addVertSheet(faces, snaps, jrProf, -10.0, -0.04, MAT.MISS, MAT.MISS, 'w01_jamb_miss', 0.12, 1);
+          addFastener(faces, -3.20 - s1, -0.4, -5.0, [1, 0, 0], 'screw', 1, 'w01_jamb_miss');
+          if (st === 1) labels.push({ p: pt(-3.5 - s1, 0.5, -5.0), t: 'ORDER: Deep Black Alum Jamb Return (4 pcs)' });
+        }
+        if (st >= 2) {
+          const s2 = slideOf(2, 3.0);
+          const ox = -3.14 - s2;
+          const dfProf = [[ox, 4.0], [ox, 0.08], [ox - 1.75, 0.08], [ox - 2.10, -0.27], [ox - 1.84, -0.02]];
+          addSheetAlongY(faces, snaps, dfProf, -0.5, 10.0, MAT.BLACK, MAT.PRIMER, 'line2_df030', 0.11, 0, 2.6, -1);
+          for (const gy of [1.5, 6.5]) addFastener(faces, ox - 0.08, gy, 3.5, [1, 0, 0], 'screw', 2, 'line2_df030');
+          if (st === 2) labels.push({ p: pt(ox - 2.2, 5.0, 0.6), t: 'Inv #4823 L2: DF030 Head Drip + Membrane' });
+        }
+        if (st >= 3) {
+          const s3 = slideOf(3, 3.5);
+          const wx = -3.32 - s3;
+          addVertSheet(faces, snaps, [[wx, -8.0], [wx, -4.5], [wx - 1.75, -4.5], [wx - 1.75, -4.25], [wx, -4.25], [wx, 0.0]], -10.0, 8.0, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          addVertSheet(faces, snaps, [[wx, 0.0], [wx, 6.0], [wx - 1.75, 6.0], [wx - 1.75, 6.25], [wx, 6.25], [wx, 10.0]], 0.35, 8.0, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, 1);
+          if (ex > 0.08) addDS02ClipWest(faces, snaps, wx, 6.1, 3.5, 3, 0);
+          labels.push({ p: pt(wx - 2.0, -0.5, -2.5), t: '0" Overlap (Flush to W01 Reveal)' });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 5: WEST ROOF GABLE RAKE (DS-10 4-TRIM + SLOPED GABLE GIRTS)
+      // -----------------------------------------------------------------------
+      else if (station.id === 'gable') {
+        const L = 16.0, y0 = -L/2, y1 = L/2;
+        const zRoof = (y) => (y - y0) * PITCH;
+        addBox(faces, snaps, 0.0, y0, -8.0, 4.5, y1, 0.0, MAT.CONCRETE, 'concrete_wall', 2.4, (x, y) => zRoof(y) - 0.55);
+        addBox(faces, snaps, -2.0, y0, -8.0, 0.0, y1, 0.0, MAT.INSUL, 'concrete_wall', 2.4, (x, y) => zRoof(y) - 0.55);
+        // Sloped roof deck + insulation (top surface at z = 0.0, cleanly below PR138 & roof panel!)
+        addSheetAlongY(faces, snaps, [[-3.10, -0.45], [10.0, -0.45]], y0, y1, MAT.DECK, MAT.DECK, 'concrete_wall', 0.55, PITCH, 2.2, 1);
+        addBox(faces, snaps, -3.0, y0, -5.85, -2.02, y1, -4.15, MAT.GIRT, 'hitch_girt', 2.4);
+        addSheetAlongY(faces, snaps, [[-3.0, -1.25], [-2.02, -1.25]], y0, y1, MAT.GIRT, MAT.GIRT, 'hitch_girt', 1.30, PITCH, 2.2, 1);
+        addBox(faces, snaps, -3.32, y0, -8.0, -3.18, y1, 0.0, MAT.BLACK2, 'aep_panel', 2.4, (x, y) => zRoof(y) - 0.25);
+
+        if (st >= 1) {
+          const s1 = slideOf(1, 2.8);
+          const tx = -3.38 - s1;
+          // TC209 cleat sits neatly inside RT175's 4.0" fascia (z = -0.35..-1.55, kickout to -3.55 - ZERO protrusion past RT175 -3.72!)
+          addSheetAlongY(faces, snaps, [[tx, -0.35], [tx, -1.45], [tx - 0.22, -1.68]], y0, y1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.11, PITCH, 2.2, -1);
+          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, tx - 0.08, gy, zRoof(gy) - 0.85, [1, 0, 0], 'screw', 1, 'line7_tc209');
+          if (st === 1) labels.push({ p: pt(tx - 1.2, 0, zRoof(0) - 2.4), t: 'L7: TC209 Concealed Cleat (@ 12" OC)' });
+        }
+        if (st >= 2) {
+          const s2 = slideOf(2, 3.0);
+          const rz = 0.14 + s2;
+          // PR138 1-3/4" Galvanized Receiver (zinc steel both sides - no primer coat!)
+          const prProf = [[0.60, rz], [-3.18, rz], [-3.18, rz + 1.75], [-2.06, rz + 1.75], [-2.06, rz + 1.15]];
+          addSheetAlongY(faces, snaps, prProf, y0, y1, MAT.ZSTEEL, MAT.ZSTEEL, 'line8_pr138', 0.11, PITCH, 2.2, -1);
+          // Roof Panel sits cleanly at rz+0.32 ABOVE PR138 base & bends UP 1-1/2" at x=-2.45 RIGHT INSIDE PR138's pocket (-3.18..-2.06)!
+          // cSide = -1 on dx < 0 gives UP (+Z) outward normal for MAT.BLACK!
+          addSheetAlongY(faces, snaps, [[10.0, rz + 0.32], [-2.45, rz + 0.32], [-2.45, rz + 1.62]], y0, y1, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.11, PITCH, 2.0, -1);
+          addSheetAlongY(faces, snaps, [[-2.80, rz + 0.18], [-2.25, rz + 0.18]], y0, y1, MAT.BUTYL, MAT.BUTYL, 'butyl_tape', 0.16, PITCH, 2.2, 1);
+          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, -0.4, gy, zRoof(gy) + rz + 0.12, [0, 0, -1], 'screw', 2, 'line8_pr138');
+          if (st === 2) labels.push({ p: pt(-1.6, 0, zRoof(0) + rz + 2.5), t: 'L8: PR138 (#14 Long Screws) + 1-1/2" Panel Turn-Up' });
+        }
+        if (st >= 3) {
+          const s3 = slideOf(3, 3.2);
+          const az = 0.24 + s3;
+          // AT004 1-3/4" Angle Trim seats tightly against PR138's -2.06 lip (at x=-1.96) + top butyl tape!
+          const atProf = [[-1.96, az + 0.42], [-1.96, az + 1.96], [-0.46, az + 1.96]];
+          addSheetAlongY(faces, snaps, atProf, y0, y1, MAT.AT004, MAT.PRIMER, 'line4_at004', 0.11, PITCH, 2.2, 1);
+          addSheetAlongY(faces, snaps, [[-1.78, az + 2.10], [-0.90, az + 2.10]], y0, y1, MAT.BUTYL, MAT.BUTYL, 'butyl_tape', 0.16, PITCH, 2.2, 1);
+          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, -1.88, gy, zRoof(gy) + az + 1.45, [-1, 0, 0], 'rivet', 3, 'line4_at004');
+          if (st === 3) labels.push({ p: pt(-0.6, 0, zRoof(0) + az + 2.9), t: 'L4: AT004 (Horiz. Rivets) + Butyl' });
+        }
+        if (st >= 4) {
+          const s4 = slideOf(4, 3.8);
+          // Exact 4.0" top x 4.0" vertical fascia RT175 (Inv #4823 Line 6!), hooking bottom open hem cleanly onto TC209 (-3.55, -1.68)!
+          const gx = -3.72 - s4*0.5, gz = 2.42 + s4;
+          const rtProf = [[0.28, gz], [gx, gz], [gx, gz - 4.0], [gx + 0.36, gz - 4.22], [gx + 0.14, gz - 3.92]];
+          // cSide = -1 faces UP (+Z) on top leg and WEST (-X) on vertical 4" fascia!
+          addSheetAlongY(faces, snaps, rtProf, y0, y1, MAT.BLACK, MAT.PRIMER, 'line6_rt175', 0.12, PITCH, 2.2, -1);
+          for (const gy of [-4.5, 0.0, 4.5]) addFastener(faces, -1.30, gy, zRoof(gy) + gz + 0.1, [0, 0, -1], 'rivet', 4, 'line6_rt175');
+          labels.push({ p: pt(gx - 0.5, 0, zRoof(0) + gz + 1.2), t: 'L6: RT175 4"x4" (Hooks TC209 · 0 Fascia Screws!)' });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STATION 6: TRUE 1:1 PROPORTIONAL FULL ROOF & EAVE CROSS-SECTION!
+      //            (10'-8" Concrete Span + 3" HITCH each side = 67" half-span -> 82.1" / 6'-10.1" exact 8.5/12 slopes!)
+      // -----------------------------------------------------------------------
+      else if (station.id === 'roof_eave') {
+        const XW = 42.0; // 2.3 panel widths (36" + margins) so standing seams & clips are razor-clear!
+        const x0 = -XW/2, x1 = XW/2;
+        const SPAN = 128.0, PKY = 64.0;
+        const WALL_DROP = -42.0;
+        const L_SL = Math.hypot(1, PITCH);
+        const cosA = 1 / L_SL, sinA = PITCH / L_SL; // exact 35.31 deg (8.5/12)
+        // Roof WIP 300HT plane passes cleanly through outer girt line (Y=-3, Z=0) & (Y=131, Z=0) up to exact peak Z = 67 * PITCH = 47.46"!
+        const HALF_OUT = 67.0;
+        const PKZ = HALF_OUT * PITCH; // 47.458" exact vertical rise from outer girt eave!
+        const SLOPE_LEN = HALF_OUT / cosA; // 82.11" (6'-10.1") exact girt-to-ridge slope!
+        // Helper: point in (Y, Z) along South (dir=+1, ref=-3,0) or North (dir=-1, ref=131,0) roof plane at slope dist s and normal offset n
+        const rptS = (s, n) => [-3.0 + s * cosA - n * sinA, s * sinA + n * cosA];
+        const rptN = (s, n) => [131.0 - s * cosA + n * sinA, s * sinA + n * cosA];
+        const C6 = 7.5; // crisp uniform subdivision eliminates ALL underlayment/insulation bleed!
+
+        // TRUE 1:1 SOUTH & NORTH WALLS (6" Concrete + 2" Rockwool + Horizontal Metal Girts)
+        addBox(faces, snaps, x0, 0.0, WALL_DROP, x1, 6.0, -2.5, MAT.CONCRETE, 'concrete_wall', C6);
+        addBox(faces, snaps, x0, -2.0, WALL_DROP, x1, 0.0, -2.5, MAT.INSUL, 'concrete_wall', C6);
+        addBox(faces, snaps, x0, SPAN - 6.0, WALL_DROP, x1, SPAN, -2.5, MAT.CONCRETE, 'concrete_wall', C6);
+        addBox(faces, snaps, x0, SPAN, WALL_DROP, x1, SPAN + 2.0, -2.5, MAT.INSUL, 'concrete_wall', C6);
+        for (const gz of [-34.0, -14.0, -4.5]) {
+          addBox(faces, snaps, x0, -3.0, gz - 0.9, x1, -2.02, gz + 0.9, MAT.GIRT, 'hitch_girt', C6);
+          addBox(faces, snaps, x0, SPAN + 2.02, gz - 0.9, x1, SPAN + 3.0, gz + 0.9, MAT.GIRT, 'hitch_girt', C6);
+        }
+
+        // TRUE 1:1 EXACT 8.5/12 ROOF STRUCTURAL DECK + 2" RIGID INSULATION/SECUROCK BUILDUP (CDs A6.1 Det. 1!)
+        // 20ga Vulcraft steel B-deck (normal -4.4..-2.2) + 1.5" Rockwool Toprock DD & 1/2" Securock (normal -2.0..0.0)!
+        addSheetAlongX(faces, snaps, [rptS(0, -3.3), [PKY, PKZ - 3.3 / cosA], rptN(0, -3.3)], x0, x1, MAT.DECK, MAT.DECK, 'concrete_wall', 2.2, C6, 1);
+        addSheetAlongX(faces, snaps, [rptS(0, -1.0), [PKY, PKZ - 1.0 / cosA], rptN(0, -1.0)], x0, x1, MAT.ROOFINS, MAT.ROOFINS, 'concrete_wall', 2.0, C6, 1);
+
+        if (state.roofMode === 'flush') {
+          // ===== PLAN A (RECOMMENDED <2-WEEK PLAN): TRUE PROPORTIONAL FLUSH EAVE (ZERO KNEECAPS!) =====
+          if (st >= 1) {
+            const s1 = slideOf(1, 5.0);
+            // Cut South & North Wall Panels (~7'-9") stopping cleanly below eave line (South cSide=+1, North cSide=-1!)
+            addSheetAlongX(faces, snaps, [[-3.45 - s1, WALL_DROP], [-3.45 - s1, -1.6]], x0, x1, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, [[SPAN + 3.45 + s1, WALL_DROP], [SPAN + 3.45 + s1, -1.6]], x0, x1, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.22, C6, -1);
+            for (const rx of [-9.0, 9.0]) {
+              addBox(faces, snaps, rx - 0.3, -5.20 - s1, WALL_DROP, rx + 0.3, -3.45 - s1, -1.6, MAT.BLACK, 'aep_panel', 8);
+              addBox(faces, snaps, rx - 0.3, SPAN + 3.45 + s1, WALL_DROP, rx + 0.3, SPAN + 5.20 + s1, -1.6, MAT.BLACK, 'aep_panel', 8);
+            }
+            // Spare NW Metal Line 7 (TC209) Concealed Trim Cleats on BOTH South & North Eave Fascias!
+            addSheetAlongX(faces, snaps, [[-3.65 - s1, -1.3], [-3.65 - s1, -3.5], [-4.3 - s1, -4.1]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, -1);
+            addSheetAlongX(faces, snaps, [[SPAN + 3.65 + s1, -1.3], [SPAN + 3.65 + s1, -3.5], [SPAN + 4.3 + s1, -4.1]], x0, x1, MAT.TC209, MAT.PRIMER, 'line7_tc209', 0.20, C6, 1);
+            for (const fx of [-14, 0, 14]) {
+              addFastener(faces, fx, -3.8 - s1, -2.3, [0, 1, 0], 'screw', 1, 'line7_tc209', 2.2);
+              addFastener(faces, fx, SPAN + 3.8 + s1, -2.3, [0, -1, 0], 'screw', 1, 'line7_tc209', 2.2);
+            }
+            if (st === 1) labels.push({ p: pt(0, -7.5 - s1, -4.0), t: 'Spare L7: TC209 Eave Cleat (Concealed Fascia!)' });
+          }
+
+          if (st >= 2) {
+            const s2 = slideOf(2, 5.5);
+            // Exact 8.5/12 (54.7 deg acute) E41 Flush Eave Drip flush atop WIP 300HT (n = +0.25), projecting 1-1/2" past wall ribs & hooking TC209!
+            const dn = 0.25 + s2 * 0.45;
+            const sEaveLip = rptS(-3.2, dn), sRoofEnd = rptS(9.0, dn);
+            const nEaveLip = rptN(-3.2, dn), nRoofEnd = rptN(9.0, dn);
+            // South & North E41: exact crisp 54.7 deg acute ASC p. 12 profile (fascia face -> drip nose -> 8.5/12 roof flange, 100% EAVE_E41 outward!)
+            const e41S = [[-4.4 - s2*0.3, -4.5], sEaveLip, sRoofEnd];
+            const e41N = [nRoofEnd, nEaveLip, [SPAN + 4.4 + s2*0.3, -4.5]];
+            addSheetAlongX(faces, snaps, e41S, x0, x1, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.24, C6, 1);
+            addSheetAlongX(faces, snaps, e41N, x0, x1, MAT.EAVE_E41, MAT.PRIMER, 'eave_e41', 0.24, C6, 1);
+            // Bottom open hem hook onto TC209 (finished exterior fold)
+            addSheetAlongX(faces, snaps, [[-4.4 - s2*0.3, -4.5], [-3.3, -3.9]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
+            addSheetAlongX(faces, snaps, [[SPAN + 3.3, -3.9], [SPAN + 4.4 + s2*0.3, -4.5]], x0, x1, MAT.EAVE_E41, MAT.EAVE_E41, 'eave_e41', 0.20, C6, 1);
+            const sScr = rptS(5.0, dn + 0.25), nScr = rptN(5.0, dn + 0.25);
+            for (const fx of [-14, 0, 14]) {
+              addFastener(faces, fx, sScr[0], sScr[1], [0, sinA, -cosA], 'screw', 2, 'eave_e41', 2.2);
+              addFastener(faces, fx, nScr[0], nScr[1], [0, -sinA, -cosA], 'screw', 2, 'eave_e41', 2.2);
+            }
+            if (st === 2) labels.push({ p: pt(0, sEaveLip[0] - 2.5, sEaveLip[1] - 2.5), t: 'ORDER: E41 (8.5/12 = 54.7°) Eave Drip' });
+          }
+
+          if (st >= 3) {
+            const s3 = slideOf(3, 6.0);
+            // Full 6'-10.1" (82.1") Proportional Roof Panels + DS-05 1-1/8" Eave Hem hooked over E41 + Sloped DS-02 Bearing Plates & Clips!
+            const pn = 0.85 + s3 * 0.55; // pan clearly above n=0 underlayment & n=0.25 E41!
+            const sHemUnder = rptS(-2.0, pn - 0.65), sHemTip = rptS(-3.5, pn), sPeak = rptS(SLOPE_LEN - 0.8, pn);
+            const nPeak = rptN(SLOPE_LEN - 0.8, pn), nHemTip = rptN(-3.5, pn), nHemUnder = rptN(-2.0, pn - 0.65);
+            addSheetAlongX(faces, snaps, [sHemTip, sPeak], x0, x1, MAT.BLACK2, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
+            addSheetAlongX(faces, snaps, [nPeak, nHemTip], x0, x1, MAT.BLACK, MAT.PRIMER, 'eave_hem', 0.24, C6, 1);
+            // 180-deg folded DS-05 eave hem return (exterior Matte Black folded under E41!)
+            addSheetAlongX(faces, snaps, [sHemUnder, sHemTip], x0, x1, MAT.BLACK2, MAT.BLACK2, 'eave_hem', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, [nHemTip, nHemUnder], x0, x1, MAT.BLACK, MAT.BLACK, 'eave_hem', 0.22, C6, 1);
+            for (const rx of [-9.0, 9.0]) {
+              // Crisp 1-3/4" standing seam ribs along exact 8.5/12 slope (cSide=+1 outward!)
+              addSheetAlongX(faces, snaps, [rptS(-2.4, pn + 0.92), rptS(SLOPE_LEN - 0.8, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'eave_hem', 1.75, C6, 1);
+              addSheetAlongX(faces, snaps, [rptN(SLOPE_LEN - 0.8, pn + 0.92), rptN(-2.4, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'eave_hem', 1.75, C6, 1);
+              // TRUE SLOPED DS-02 Bearing Plates + Clips + #14 Long Screws on BOTH South & North slopes (4 per seam @ 8", 30", 52", 70"!)
+              // Shown cleanly on Step 3 (attachment step) or Explode (> 0.08); hidden inside closed Step 4 roof so ZERO bleed-through!
+              if (st === 3 || ex > 0.08) {
+                const liftN = (st === 3 ? pn + 0.18 : 0.12); // on Step 3 lift cleanly beside rib; on Explode sit flush atop WIP 300HT!
+                for (const ds of [8, 30, 52, 70]) {
+                  // South slope bearing plate + clip + #14 screw
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 3.4, -3.0, 0.0, ds - 2.0, ds + 2.0, liftN, liftN + 0.18, 1, PITCH, MAT.PLATE, 'bearing_plate');
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.5, -3.0, 0.0, ds - 1.5, ds + 1.5, liftN + 0.18, liftN + 0.42, 1, PITCH, MAT.CLIP, 'aep_clip');
+                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.52, -3.0, 0.0, ds - 1.4, ds + 1.4, liftN + 0.18, liftN + 1.85, 1, PITCH, MAT.CLIP, 'aep_clip');
+                  const spS = rptS(ds, liftN + 0.55);
+                  addFastener(faces, rx + 1.6, spS[0], spS[1], [0, sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
+                  // North slope bearing plate + clip + #14 screw
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 3.4, 131.0, 0.0, ds - 2.0, ds + 2.0, liftN, liftN + 0.18, -1, PITCH, MAT.PLATE, 'bearing_plate');
+                  addSlopedBox(faces, snaps, rx + 0.35, rx + 2.5, 131.0, 0.0, ds - 1.5, ds + 1.5, liftN + 0.18, liftN + 0.42, -1, PITCH, MAT.CLIP, 'aep_clip');
+                  addSlopedBox(faces, snaps, rx + 0.28, rx + 0.52, 131.0, 0.0, ds - 1.4, ds + 1.4, liftN + 0.18, liftN + 1.85, -1, PITCH, MAT.CLIP, 'aep_clip');
+                  const spN = rptN(ds, liftN + 0.55);
+                  addFastener(faces, rx + 1.6, spN[0], spN[1], [0, -sinA, -cosA], 'screw', 3, 'bearing_plate', 2.0);
+                }
+              }
+            }
+            if (st === 3) {
+              const lbP = rptS(38, pn + 5.0);
+              labels.push({ p: pt(9.0, lbP[0], lbP[1]), t: '4x DS-02 Clips + Bearing Plates + #14x3-3/4"+ Screws/Seam' });
+            }
+          }
+
+          if (st >= 4) {
+            const s4 = slideOf(4, 6.5);
+            // Standard DS-13 Fixed Ridge: True ZEE profile Line 3 (ZC219) + Butyl + Line 1 (RH162 109.38° Ridge Cap)!
+            const zn = 1.10 + s4 * 0.45;
+            // South Zee: lower flange downslope (s=73.5..76.0), vertical leg up 1-5/8" (n+1.65), upper flange upslope (s=76.0..78.5)!
+            const zcS = [rptS(SLOPE_LEN - 8.5, zn), rptS(SLOPE_LEN - 6.0, zn), rptS(SLOPE_LEN - 6.0, zn + 1.65), rptS(SLOPE_LEN - 3.5, zn + 1.65)];
+            const zcN = [rptN(SLOPE_LEN - 3.5, zn + 1.65), rptN(SLOPE_LEN - 6.0, zn + 1.65), rptN(SLOPE_LEN - 6.0, zn), rptN(SLOPE_LEN - 8.5, zn)];
+            addSheetAlongX(faces, snaps, zcS, x0, x1, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.22, C6, 1);
+            addSheetAlongX(faces, snaps, zcN, x0, x1, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.22, C6, 1);
+            // Ridge Cap RH162 (exact 8.5/12 = 109.38° included peak!)
+            const cn = 3.05 + s4 * 0.85;
+            const rhProf = [rptS(SLOPE_LEN - 9.0, cn), [PKY, PKZ + cn / cosA], rptN(SLOPE_LEN - 9.0, cn)];
+            addSheetAlongX(faces, snaps, rhProf, x0, x1, MAT.BLACK, MAT.PRIMER, 'line1_rh162', 0.28, C6, 1);
+            const rvS = rptS(SLOPE_LEN - 5.0, cn + 0.25), rvN = rptN(SLOPE_LEN - 5.0, cn + 0.25);
+            for (const rx of [-12, 0, 12]) {
+              addFastener(faces, rx, rvS[0], rvS[1], [0, sinA, -cosA], 'rivet', 4, 'line1_rh162', 2.2);
+              addFastener(faces, rx, rvN[0], rvN[1], [0, -sinA, -cosA], 'rivet', 4, 'line1_rh162', 2.2);
+            }
+            labels.push({ p: pt(0, PKY, PKZ + cn / cosA + 5.5), t: 'Standard DS-13 Ridge: L1 RH162 (109.38°) + L3 ZC219' });
+            labels.push({ p: pt(8, -10, -6), t: 'Plan A Flush Eave (CDs A6.1 · 0 Kneecaps!)' });
+          }
+          dims.push({ a: pt(x1 + 3, -3.0, 0), b: pt(x1 + 3, PKY, PKZ), txt: '6\'-10.1" Slope (8.5/12 · Cut ~7\'-1")' });
+          dims.push({ a: pt(x1 + 3, 0, WALL_DROP - 3), b: pt(x1 + 3, SPAN, WALL_DROP - 3), txt: '10\'-8" Concrete Span (11\'-2" Out Girts)' });
+        } else {
+          // ===== COMPARE MODE: BLOCKED WATERFALL (MISSING STRAIGHT FAB KNEECAPS ON BOTH EAVES!) =====
+          const pn = 0.85;
+          addSheetAlongX(faces, snaps, [[-3.45, WALL_DROP], rptS(0, pn), rptS(SLOPE_LEN - 0.8, pn)], x0, x1, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.24, C6, 1);
+          addSheetAlongX(faces, snaps, [rptN(SLOPE_LEN - 0.8, pn), rptN(0, pn), [SPAN + 3.45, WALL_DROP]], x0, x1, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.24, C6, 1);
+          for (const rx of [-9.0, 9.0]) {
+            // Vertical wall ribs on BOTH South & North eaves
+            addBox(faces, snaps, rx - 0.35, -5.20, WALL_DROP, rx + 0.35, -3.45, -1.0, MAT.BLACK, 'aep_panel', 8);
+            addBox(faces, snaps, rx - 0.35, SPAN + 3.45, WALL_DROP, rx + 0.35, SPAN + 5.20, -1.0, MAT.BLACK, 'aep_panel', 8);
+            // Roof ribs on BOTH South & North slopes
+            addSheetAlongX(faces, snaps, [rptS(1.0, pn + 0.92), rptS(SLOPE_LEN - 0.8, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'aep_panel', 1.75, C6, 1);
+            addSheetAlongX(faces, snaps, [rptN(SLOPE_LEN - 0.8, pn + 0.92), rptN(1.0, pn + 0.92)], rx - 0.35, rx + 0.35, MAT.BLACK, MAT.BLACK, 'aep_panel', 1.75, C6, 1);
+            // Missing Straight Fab kneecaps highlighted in red symmetrically on BOTH South AND North eaves!
+            addBox(faces, snaps, rx - 0.65, -5.45, -6.0, rx + 0.65, -3.25, 1.5, MAT.MISS, 'kneecap', 6);
+            addSlopedBox(faces, snaps, rx - 0.65, rx + 0.65, -3.0, 0.0, -0.5, 9.0, pn, pn + 2.1, 1, PITCH, MAT.MISS, 'kneecap');
+            addBox(faces, snaps, rx - 0.65, SPAN + 3.25, -6.0, rx + 0.65, SPAN + 5.45, 1.5, MAT.MISS, 'kneecap', 6);
+            addSlopedBox(faces, snaps, rx - 0.65, rx + 0.65, 131.0, 0.0, -0.5, 9.0, pn, pn + 2.1, -1, PITCH, MAT.MISS, 'kneecap');
+          }
+          addSheetAlongX(faces, snaps, [rptS(SLOPE_LEN - 9.0, 2.9), [PKY, PKZ + 2.9 / cosA], rptN(SLOPE_LEN - 9.0, 2.9)], x0, x1, MAT.BLACK, MAT.PRIMER, 'line1_rh162', 0.28, C6, 1);
+          labels.push({ p: pt(9, -6, 6), t: 'BLOCKED: Missing Kneecaps Both Eaves (Never Shipped + Snow Risk!)' });
+        }
+      }
+
+      return { faces, labels, dims, snaps };
+    }
+
+    // =========================================================================
+    // 3D RENDERER (TRUE ORTHOGRAPHIC + ZERO GIRT BLEED + INTERACTIVE HIT-TEST)
+    // =========================================================================
+    let lastDrawList = [], lastXform = null, lastSnaps = [];
+
+    function fmtFrac16(inches) {
+      const sign = inches < 0 ? '-' : '';
+      const a = Math.abs(inches), whole = Math.floor(a), sixt = Math.round((a - whole) * 16);
+      if (sixt === 16) return `${sign}${whole + 1}"`;
+      if (sixt === 0) return `${sign}${whole}"`;
+      let num = sixt, den = 16;
+      while (num % 2 === 0) { num /= 2; den /= 2; }
+      return whole > 0 ? `${sign}${whole}-${num}/${den}"` : `${sign}${num}/${den}"`;
+    }
+
+    function draw3D() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(240, Math.round(rect.width)), H = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)'; ctx.lineWidth = 1;
+      for (let x = (W/2) % 36; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (let y = (H/2) % 36; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+      const { faces, labels, dims, snaps } = buildScene();
+      const yr = state.cam.yaw * Math.PI / 180, pr = state.cam.pitch * Math.PI / 180;
+      const cy = Math.cos(yr), sy = Math.sin(yr), cp = Math.cos(pr), sp = Math.sin(pr);
+      const isOrtho = !!state.cam.ortho;
+      const fov = 95;
+      const scale = Math.min(W, H) * 0.082 * state.cam.zoom;
+      const cx = W * 0.5 + state.cam.panX, cyS = H * 0.53 + state.cam.panY;
+      const [fx, fy, fz] = state.cam.focus;
+
+      function xform(p) {
+        const px = p[0]-fx, py = p[1]-fy, pz = p[2]-fz;
+        const x1 = px*cy + pz*sy, z1 = -px*sy + pz*cy;
+        const y2 = py*cp - z1*sp, z2 = py*sp + z1*cp;
+        const persp = isOrtho ? 1.0 : (fov / Math.max(12, fov - z2));
+        return [cx + x1 * scale * persp, cyS - y2 * scale * persp, z2, x1, y2];
+      }
+      lastXform = xform;
+      lastSnaps = snaps;
+
+      const LAYER_BIAS = {
+        concrete_wall: 0.0, hitch_girt: 0.04, w01_frame: 0.06, vent_strip: 0.10,
+        line8_pr138: 0.36, aep_panel: 0.48, origami_corner: 0.49, w01_jamb_miss: 0.50,
+        line2_df030: 0.51, bearing_plate: 0.52, aep_clip: 0.54, butyl_tape: 0.55,
+        line3_zc219: 0.57, line7_tc209: 0.56, eave_e41: 0.58, line4_at004: 0.59,
+        eave_hem: 0.62, kneecap: 0.64, slim_corner: 0.66, line5_oc111: 0.66,
+        line6_rt175: 0.66, line1_rh162: 0.66
+      };
+      const isBig = (STATIONS[state.stIdx].id === 'overview' || STATIONS[state.stIdx].id === 'roof_eave');
+      const biasScale = isBig ? 0.55 : 1.0;
+
+      const L1 = norm([0.42, 0.76, 0.50]), L2 = norm([-0.55, -0.15, 0.82]);
+      const drawList = [];
+      for (const f of faces) {
+        const tp = f.pts.map(xform);
+        if (f.cull) {
+          const area2 = (tp[1][0]-tp[0][0])*(tp[2][1]-tp[0][1]) - (tp[1][1]-tp[0][1])*(tp[2][0]-tp[0][0]);
+          if (area2 > 0.01) continue;
+        }
+        const a = [tp[1][3]-tp[0][3], tp[1][4]-tp[0][4], tp[1][2]-tp[0][2]];
+        const b = [tp[2][3]-tp[0][3], tp[2][4]-tp[0][4], tp[2][2]-tp[0][2]];
+        const nrm = norm(cross(a, b));
+        const shade = 0.54 + 0.44 * Math.abs(dot(nrm, L1)) + 0.16 * Math.abs(dot(nrm, L2));
+        const avgZ = tp.reduce((s, p) => s + p[2], 0) / tp.length;
+        const sortZ = avgZ + (f.fast ? 0.76 * biasScale : (LAYER_BIAS[f.partId] || 0) * biasScale);
+        drawList.push({ tp, rgb: f.rgb, shade, avgZ, sortZ, partId: f.partId, cutCap: f.cutCap, fast: f.fast });
+      }
+      drawList.sort((a, b) => a.sortZ - b.sortZ);
+      lastDrawList = drawList;
+
+      for (const d of drawList) {
+        const isHov = (state.hoveredPart && d.partId === state.hoveredPart);
+        let r = Math.min(255, Math.round(d.rgb[0] * d.shade));
+        let g = Math.min(255, Math.round(d.rgb[1] * d.shade));
+        let b = Math.min(255, Math.round(d.rgb[2] * d.shade));
+        if (isHov) { r = Math.min(255, r + 28); g = Math.min(255, g + 36); b = Math.min(255, b + 46); }
+        ctx.beginPath();
+        ctx.moveTo(d.tp[0][0], d.tp[0][1]);
+        for (let i = 1; i < d.tp.length; i++) ctx.lineTo(d.tp[i][0], d.tp[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fill();
+        if (d.cutCap) {
+          ctx.strokeStyle = isHov ? '#38bdf8' : 'rgba(203,213,225,0.48)';
+          ctx.lineWidth = isHov ? 1.5 : 0.95; ctx.stroke();
+        } else if (d.fast) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.6; ctx.stroke();
+        } else {
+          ctx.strokeStyle = isHov ? 'rgba(56,189,248,0.55)' : `rgb(${r},${g},${b})`;
+          ctx.lineWidth = 0.65; ctx.stroke();
+        }
+      }
+
+      // Dimension lines
+      ctx.save();
+      for (const dm of dims) {
+        const pA = xform(dm.a), pB = xform(dm.b);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)'; ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(pA[0], pA[1], 3, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(pB[0], pB[1], 3, 0, Math.PI*2); ctx.fill();
+        const mx = (pA[0]+pB[0])/2, my = (pA[1]+pB[1])/2;
+        ctx.font = '600 10.5px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(dm.txt).width;
+        ctx.fillStyle = 'rgba(12, 16, 23, 0.92)';
+        ctx.beginPath(); ctx.roundRect(mx - tw/2 - 6, my - 10, tw + 12, 18, 6); ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#bae6fd'; ctx.textBaseline = 'middle'; ctx.fillText(dm.txt, mx - tw/2, my - 1);
+      }
+      ctx.restore();
+
+      // Clean monochrome callout pills
+      for (const lb of labels) {
+        const p = xform(lb.p);
+        ctx.font = '600 10.5px "Google Sans", system-ui, sans-serif';
+        const tw = ctx.measureText(lb.t).width;
+        const bx = Math.max(10, Math.min(W - tw - 22, p[0] - tw/2 - 7));
+        const by = Math.max(44, Math.min(H - 34, p[1] - 10));
+        ctx.fillStyle = 'rgba(19, 24, 34, 0.92)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(bx, by, tw + 14, 21, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f1f5f9'; ctx.textBaseline = 'middle'; ctx.fillText(lb.t, bx + 7, by + 10.5);
+      }
+
+      if (state.measureOn) {
+        if (state.hoverSnap) {
+          const sp = xform(pt(...state.hoverSnap.pIn));
+          ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(sp[0], sp[1], 7, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+        }
+        if (state.measPts.length >= 1) {
+          const pA = xform(pt(...state.measPts[0]));
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(pA[0], pA[1], 5, 0, Math.PI*2); ctx.fill();
+          if (state.measPts.length === 2) {
+            const pB = xform(pt(...state.measPts[1]));
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(pB[0], pB[1], 5, 0, Math.PI*2); ctx.fill();
+            ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke(); ctx.restore();
+            const [a, b] = state.measPts;
+            const dist = Math.hypot(b[0]-a[0], b[1]-a[1], b[2]-a[2]);
+            const mTxt = `${dist.toFixed(2)}" (${fmtFrac16(dist)})`;
+            const mx = (pA[0]+pB[0])/2, my = (pA[1]+pB[1])/2;
+            ctx.font = '700 11px ui-monospace, Menlo, monospace';
+            const tw = ctx.measureText(mTxt).width;
+            ctx.fillStyle = 'rgba(7, 25, 38, 0.94)';
+            ctx.beginPath(); ctx.roundRect(mx - tw/2 - 8, my - 11, tw + 16, 22, 7); ctx.fill();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = '#e0f2fe'; ctx.textBaseline = 'middle'; ctx.fillText(mTxt, mx - tw/2, my);
+          }
+        }
+      }
+    }
+
+    function pointInPoly(px, py, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-6) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function hitTestPart(mx, my) {
+      for (let i = lastDrawList.length - 1; i >= 0; i--) {
+        const d = lastDrawList[i];
+        if (d.partId && pointInPoly(mx, my, d.tp)) return d.partId;
+      }
+      return null;
+    }
+    // Magnetic 3D vertex snap (works cleanly on hover, touch tap, AND automated 2-point clicks!)
+    function findSnap(mx, my, maxRadius = 110) {
+      if (!lastXform || !lastSnaps.length) return null;
+      let best = null, bestD = maxRadius;
+      for (const s of lastSnaps) {
+        const p = lastXform(pt(...s.pIn));
+        const d = Math.hypot(p[0] - mx, p[1] - my);
+        if (d < bestD) { bestD = d; best = s; }
+      }
+      return best;
+    }
+
+    // =========================================================================
+    // UNIFIED MANUAL RENDERER (NO DECOUPLED TABS - EVERYTHING IN ONE FLOW!)
+    // =========================================================================
+    function openLightbox(pdfKey) {
+      const pdf = PDFS[pdfKey];
+      if (!pdf) return;
+      document.getElementById('lbImg').src = pdf.img;
+      const esShow = (state.lang !== 'en');
+      const lbSide = document.getElementById('lbSide');
+      lbSide.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div class="dr-kicker">${state.lang === 'es' ? 'Plano Oficial AEP / CDs' : 'Official Manual / Plano Oficial'}</div>
+            <div style="font-size:13px;font-weight:700;margin-top:2px;">${state.lang === 'es' ? pdf.title_es : pdf.title_en}</div>
+          </div>
+          <button class="dr-close" id="btnCloseLb">&times;</button>
+        </div>
+        ${esShow ? `
+          <div class="pdf-es-h" style="margin-top:4px;">Traducción al Español de Todas las Notas del Plano</div>
+          ${pdf.es_key.map(([enK, esV]) => `
+            <div class="card" style="padding:8px 10px;">
+              <div style="font-size:10px;color:var(--accent);font-weight:700;">${enK}</div>
+              <div style="font-size:11.5px;color:var(--ink);margin-top:2px;">${esV}</div>
+            </div>
+          `).join('')}
+        ` : `
+          <div class="pdf-es-h" style="margin-top:4px;">Key Manufacturer Callouts</div>
+          ${pdf.es_key.map(([enK, esV]) => `
+            <div class="card" style="padding:8px 10px;">
+              <div style="font-size:11px;color:var(--ink);font-weight:600;">${enK}</div>
+            </div>
+          `).join('')}
+        `}
+      `;
+      document.getElementById('btnCloseLb').onclick = () => document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function renderUI() {
+      const station = STATIONS[state.stIdx];
+      const stObj = station.steps[state.stepIdx];
+      const esOnly = (state.lang === 'es');
+      const showEN = (state.lang !== 'es');
+      const showES = (state.lang !== 'en');
+
+      // Station Tabs
+      const tabsEl = document.getElementById('stationTabs');
+      tabsEl.innerHTML = '';
+      STATIONS.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (idx === state.stIdx ? ' active' : '');
+        b.textContent = esOnly ? s.tab_es : s.tab_en;
+        b.onclick = () => selectStation(idx);
+        tabsEl.appendChild(b);
+      });
+
+      document.getElementById('langBoth').classList.toggle('active', state.lang === 'both');
+      document.getElementById('langEN').classList.toggle('active', state.lang === 'en');
+      document.getElementById('langES').classList.toggle('active', state.lang === 'es');
+      document.getElementById('vIso').classList.toggle('active', state.viewMode === 'iso');
+      document.getElementById('vTop').classList.toggle('active', state.viewMode === 'top');
+      document.getElementById('vSide').classList.toggle('active', state.viewMode === 'side');
+      document.getElementById('btnDrawer').classList.toggle('active', state.drawerOpen);
+      document.getElementById('drawer').classList.toggle('closed', !state.drawerOpen);
+      document.getElementById('btnMeas').classList.toggle('active', state.measureOn);
+      document.getElementById('measPill').classList.toggle('show', state.measureOn);
+
+      // Context Mode Switcher (Localized for ES!)
+      const mf = document.getElementById('modeFloat');
+      if (station.id === 'corner') {
+        mf.className = 'mode-float show';
+        mf.innerHTML = `
+          <button data-cm="slim" class="${state.cornerMode === 'slim' ? 'active' : ''}">${esOnly ? 'A · Slim 2"x2" Sin Remaches' : 'A · Zero-Rivet Slim 2"x2"'}</button>
+          <button data-cm="origami" class="${state.cornerMode === 'origami' ? 'active' : ''}">${esOnly ? 'B · Doblada Origami (0 Moldura)' : 'B · Folded Origami (0 Trim)'}</button>
+          <button data-cm="oc111" class="${state.cornerMode === 'oc111' ? 'active' : ''}">${esOnly ? 'C · Actual 4"x4" OC111' : 'C · Existing 4"x4" OC111'}</button>
+        `;
+        mf.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            state.cornerMode = btn.dataset.cm;
+            state.animT = 0; state.animPlaying = true;
+            renderUI(); draw3D();
+          };
+        });
+      } else if (station.id === 'roof_eave') {
+        mf.className = 'mode-float show';
+        mf.innerHTML = `
+          <button data-rm="flush" class="${state.roofMode === 'flush' ? 'active' : ''}">${esOnly ? 'Plan A · Alero Limpio (0 Rodilleras)' : 'Plan A · Flush Eave (0 Kneecaps)'}</button>
+          <button data-rm="waterfall" class="${state.roofMode === 'waterfall' ? 'active' : ''}">${esOnly ? 'Comparar · Cascada (Bloqueada)' : 'Compare · Waterfall (Blocked)'}</button>
+        `;
+        mf.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            state.roofMode = btn.dataset.rm;
+            renderUI(); draw3D();
+          };
+        });
+      } else {
+        mf.className = 'mode-float';
+        mf.innerHTML = '';
+      }
+
+      // Slim Bottom Action Strip
+      document.getElementById('stepCount').textContent = `${state.stepIdx + 1} / ${station.steps.length}`;
+      const bbEN = document.getElementById('bbEN'), bbES = document.getElementById('bbES');
+      bbEN.style.display = showEN ? '' : 'none';
+      bbES.style.display = showES ? '' : 'none';
+      bbEN.textContent = stObj.title_en;
+      bbES.textContent = stObj.title_es;
+      if (esOnly) { bbES.style.color = '#f1f5f9'; bbES.style.fontWeight = '600'; }
+      else { bbES.style.color = ''; bbES.style.fontWeight = ''; }
+
+      // UNIFIED RIGHT INSTALL MANUAL (Fully Localized for EN / ES / EN+ES!)
+      document.getElementById('drKicker').textContent = `${esOnly ? station.tab_es : station.tab_en} · ${esOnly ? 'Manual de Instalación Unificado' : 'Unified Install Manual'}`;
+      document.getElementById('drTitle').textContent = esOnly ? station.loc_es : station.loc_en;
+
+      const tagMap = esOnly
+        ? { ok: 'EN SITIO / OK', tight: 'REVISAR / VERIFICAR', miss: 'PEDIR / FALTA' }
+        : { ok: 'HAVE / OK', tight: 'WATCH / VERIFY', miss: 'ORDER / MISSING' };
+      const bomHtml = station.bom.map(b => `
+        <div class="bom-row">
+          <div class="bom-top">
+            <span class="bom-name">${esOnly ? (b.item_es || b.item) : b.item}</span>
+            <span class="tag ${b.st}">${tagMap[b.st]}</span>
+          </div>
+          <div class="bom-sub">${b.ref} · ${esOnly ? (b.qty_es || b.qty) : b.qty}</div>
+          ${(!esOnly && showES && b.qty_es) ? `<div class="bom-sub" style="color:var(--ink-3);">${b.qty_es}</div>` : ''}
+        </div>
+      `).join('');
+
+      const stepsHtml = station.steps.map((s, idx) => {
+        const isAct = (idx === state.stepIdx);
+        const pdfKey = (station.id === 'roof_eave' && state.roofMode === 'waterfall') ? 'asc_dspknee' : s.pdf;
+        const pdf = PDFS[pdfKey];
+        return `
+          <div class="step-card ${isAct ? 'active' : ''}" data-sidx="${idx}">
+            <div class="sc-title">${esOnly ? s.title_es : s.title_en}</div>
+            ${showEN ? `<div class="sc-body">${s.en}</div>` : ''}
+            ${showES ? `<div class="sc-body" style="${showEN ? 'color:var(--ink-2);font-size:11px;' : ''}">${s.es}</div>` : ''}
+            ${isAct ? `
+              <div class="sc-meas">
+                ${showEN ? `<div><strong>Measurements &amp; Fasteners:</strong> ${s.meas_en}</div>` : ''}
+                ${showES ? `<div class="${showEN ? 'es-sub' : ''}"><strong>Medidas y Fijación:</strong> ${s.meas_es}</div>` : ''}
+              </div>
+              ${pdf ? `
+                <div class="pdf-box">
+                  <div class="pdf-img-wrap" data-pdf="${pdfKey}">
+                    <img src="${pdf.img}" alt="${pdf.title_en}" />
+                  </div>
+                  <div class="pdf-meta">
+                    <span>${esOnly ? pdf.title_es : pdf.title_en}</span>
+                    <button class="btn" style="height:22px;font-size:10px;padding:0 8px;" data-pdf="${pdfKey}">${esOnly ? 'Ampliar' : 'Zoom'} &nearr;</button>
+                  </div>
+                  ${showES ? `
+                    <div class="pdf-es-key">
+                      <div class="pdf-es-h">Traducción al Español del Plano Oficial AEP / CDs</div>
+                      ${pdf.es_key.map(([enK, esV]) => `<div class="pdf-es-row"><b>${enK}:</b> ${esV}</div>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const body = document.getElementById('drBody');
+      body.innerHTML = `
+        <div>
+          <div class="sec-h"><span>${esOnly ? '1 · Orientación y Ciencia de Construcción' : '1 · Orientation &amp; Building Science'}</span></div>
+          <div class="card">
+            ${showEN ? `<div>${station.bsci_en}</div>` : ''}
+            ${showES ? `<span class="${showEN ? 'es-sub' : ''}">${station.bsci_es}</span>` : ''}
+          </div>
+        </div>
+        <div>
+          <div class="sec-h"><span>${esOnly ? '2 · Reunir Materiales Primero (Factura #4823)' : '2 · Gather Materials First (Inv #4823 &amp; Fastener Counts)'}</span><button class="btn" id="btnOpenInvInline" style="height:20px;font-size:9.5px;padding:0 7px;">${esOnly ? 'Ver Factura #4823' : 'Full Inv #4823'}</button></div>
+          <div class="bom-list">${bomHtml}</div>
+        </div>
+        <div>
+          <div class="sec-h"><span>${esOnly ? '3 · Procedimiento Paso a Paso + Manual Oficial AEP' : '3 · Step-by-Step Procedure + Official AEP Manual'}</span><span>${esOnly ? 'Clic en paso' : 'Click any step'}</span></div>
+          <div class="step-list">${stepsHtml}</div>
+        </div>
+        <div class="card" style="font-size:10.5px;color:var(--ink-2);">
+          <strong style="color:var(--ink);display:block;margin-bottom:3px;">${esOnly ? 'Documentación Oficial AEP Span Design Span hp' : 'Official AEP Span Design Span hp Resources'}</strong>
+          Design Span hp Install Guide (DS-01..DS-13) · ASC Design Span hp Fastener Table (p. 10) · AEP Tech Bulletins TB #17, #20, #36, #37 · Mykrogard CDs A2.0, A3.0, A3.1, A6.0, A6.1, A7.0.
+        </div>
+      `;
+
+      document.getElementById('btnOpenInvInline').onclick = () => document.getElementById('invModal').classList.add('open');
+      body.querySelectorAll('.step-card').forEach(el => {
+        el.onclick = (e) => {
+          if (e.target.closest('[data-pdf]')) return;
+          const idx = Number(el.dataset.sidx);
+          if (idx !== state.stepIdx) goStep(idx);
+        };
+      });
+      body.querySelectorAll('[data-pdf]').forEach(el => {
+        el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.pdf); };
+      });
+    }
+
+    // Build Master Inv #4823 Modal Table
+    const invTbody = document.getElementById('invTbody');
+    const stTag = { ok: '<span class="tag ok">HAVE</span>', tight: '<span class="tag tight">WATCH / OPT</span>', miss: '<span class="tag miss">ORDER</span>' };
+    for (const r of MASTER_INV) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${r.line}</strong></td><td><strong>${r.code}</strong><br><span style="font-family:monospace;font-size:10px;color:var(--ink-2);">${r.dims}</span></td><td>${r.have}<br><span style="color:var(--ink-2);">Need: ${r.need}</span></td><td>${r.loc}</td><td>${stTag[r.status]}</td>`;
+      tr.onclick = () => {
+        document.getElementById('invModal').classList.remove('open');
+        selectStation(r.station);
+      };
+      invTbody.appendChild(tr);
+    }
+
+    // CAMERA CONTROL: NEVER HIJACKS USER VIEW WHEN STEPPING!
+    function setView(mode) {
+      state.viewMode = mode;
+      const base = STATIONS[state.stIdx].cams[mode] || STATIONS[state.stIdx].cams.iso;
+      state.cam.ortho = !!base.ortho;
+      state.targetCam = { ...base, focus: [...base.focus], panX: 0, panY: 0 };
+      renderUI(); draw3D();
+    }
+
+    function selectStation(idx) {
+      state.stIdx = idx;
+      state.stepIdx = 0;
+      state.explode = 0;
+      document.getElementById('slExp').value = 0;
+      state.animT = 0; state.animPlaying = true;
+      setView('iso');
+    }
+
+    // Stepping Prev/Next animates the new step WITHOUT forcing or resetting your camera!
+    function goStep(sIdx) {
+      const station = STATIONS[state.stIdx];
+      state.stepIdx = Math.max(0, Math.min(station.steps.length - 1, sIdx));
+      state.animT = 0; state.animPlaying = true;
+      renderUI(); draw3D();
+    }
+
+    // Pointer Interactions (Orbit, Pan, Zoom, Hover Tooltip, Click -> Open Manual, Bulletproof 2-Point Measure)
+    let dragging = false, panning = false, moved = false, downX = 0, downY = 0, lastX = 0, lastY = 0;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', e => {
+      dragging = true; moved = false; panning = (e.button === 2 || e.shiftKey);
+      downX = e.clientX; downY = e.clientY;
+      lastX = e.clientX; lastY = e.clientY; state.targetCam = null;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
+        if (moved) {
+          if (panning) { state.cam.panX += dx; state.cam.panY += dy; }
+          else {
+            if (state.cam.ortho || state.viewMode !== 'iso') {
+              state.cam.ortho = false;
+              state.viewMode = 'iso';
+              document.getElementById('vIso').classList.add('active');
+              document.getElementById('vTop').classList.remove('active');
+              document.getElementById('vSide').classList.remove('active');
+            }
+            state.cam.yaw += dx * 0.55;
+            state.cam.pitch = Math.max(-85, Math.min(90, state.cam.pitch + dy * 0.48));
+          }
+          lastX = e.clientX; lastY = e.clientY; hoverTip.style.display = 'none'; draw3D();
+        }
+        return;
+      }
+      if (state.measureOn && lastXform) {
+        state.hoverSnap = findSnap(mx, my, 48);
+        canvas.style.cursor = state.hoverSnap ? 'crosshair' : 'crosshair';
+        hoverTip.style.display = 'none'; draw3D(); return;
+      }
+      const hit = hitTestPart(mx, my);
+      if (hit !== state.hoveredPart) { state.hoveredPart = hit; draw3D(); }
+      if (hit && PART_LABELS[hit]) {
+        canvas.style.cursor = 'pointer';
+        hoverTip.innerHTML = `<strong>${PART_LABELS[hit]}</strong><span class="ht-sub">Click to open manual</span>`;
+        hoverTip.style.display = 'block';
+        hoverTip.style.left = Math.min(rect.width - 310, mx + 14) + 'px';
+        hoverTip.style.top  = Math.max(10, my - 34) + 'px';
+      } else {
+        canvas.style.cursor = 'grab';
+        hoverTip.style.display = 'none';
+      }
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (state.hoveredPart) { state.hoveredPart = null; draw3D(); }
+      hoverTip.style.display = 'none';
+    });
+    canvas.addEventListener('pointerup', e => {
+      const isClick = !moved && !panning; dragging = false; panning = false;
+      if (!isClick) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (state.measureOn) {
+        const snap = findSnap(mx, my, 140);
+        if (snap) {
+          state.hoverSnap = snap;
+          if (state.measPts.length >= 2) state.measPts = [];
+          state.measPts.push([...snap.pIn]);
+          if (state.measPts.length === 1) {
+            document.getElementById('measTxt').textContent = state.lang === 'es'
+              ? 'Punto A fijado. Clic en Punto B...'
+              : 'Point A set. Click Point B...';
+          } else {
+            const [a, b] = state.measPts;
+            const dx = b[0]-a[0], dy = b[1]-a[1], dz = b[2]-a[2], dist = Math.hypot(dx, dy, dz);
+            document.getElementById('measTxt').textContent = `${dist.toFixed(2)}" (${fmtFrac16(dist)}) | dX ${fmtFrac16(dx)}, dY ${fmtFrac16(dy)}, dZ ${fmtFrac16(dz)}`;
+          }
+          draw3D();
+        }
+        return;
+      }
+      const hit = hitTestPart(mx, my);
+      if (hit) { state.drawerOpen = true; renderUI(); setTimeout(draw3D, 220); }
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault(); state.targetCam = null;
+      state.cam.zoom = Math.max(0.45, Math.min(4.5, state.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      draw3D();
+    }, { passive: false });
+
+    // Controls
+    document.getElementById('btnPrev').onclick = () => goStep(state.stepIdx - 1);
+    document.getElementById('btnNext').onclick = () => goStep(state.stepIdx + 1);
+    document.getElementById('vIso').onclick  = () => setView('iso');
+    document.getElementById('vTop').onclick  = () => setView('top');
+    document.getElementById('vSide').onclick = () => setView('side');
+
+    document.getElementById('langBoth').onclick = () => { state.lang = 'both'; renderUI(); };
+    document.getElementById('langEN').onclick   = () => { state.lang = 'en';   renderUI(); };
+    document.getElementById('langES').onclick   = () => { state.lang = 'es';   renderUI(); };
+
+    document.getElementById('btnDrawer').onclick = () => { state.drawerOpen = !state.drawerOpen; renderUI(); setTimeout(draw3D, 220); };
+    document.getElementById('btnCloseDrawer').onclick = () => { state.drawerOpen = false; renderUI(); setTimeout(draw3D, 220); };
+    document.getElementById('btnInv').onclick = () => document.getElementById('invModal').classList.add('open');
+    document.getElementById('btnCloseInv').onclick = () => document.getElementById('invModal').classList.remove('open');
+    document.getElementById('invModal').onclick = e => { if (e.target.id === 'invModal') e.target.classList.remove('open'); };
+    document.getElementById('btnRules').onclick = () => document.getElementById('rulesModal').classList.add('open');
+    document.getElementById('btnCloseRules').onclick = () => document.getElementById('rulesModal').classList.remove('open');
+    document.getElementById('rulesModal').onclick = e => { if (e.target.id === 'rulesModal') e.target.classList.remove('open'); };
+    document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('open'); };
+
+    document.getElementById('slExp').oninput = e => { state.explode = Number(e.target.value) / 100; draw3D(); };
+    document.getElementById('btnReplay').onclick = () => { state.animT = 0; state.animPlaying = true; draw3D(); };
+    document.getElementById('btnMeas').onclick = () => {
+      state.measureOn = !state.measureOn;
+      if (!state.measureOn) { state.measPts = []; state.hoverSnap = null; }
+      else {
+        state.measPts = [];
+        document.getElementById('measTxt').textContent = state.lang === 'es'
+          ? 'Clic en 2 esquinas para medir (1/16")'
+          : 'Click 2 corners to measure (1/16")';
+      }
+      renderUI(); draw3D();
+    };
+    document.getElementById('btnMeasClear').onclick = () => {
+      state.measPts = [];
+      document.getElementById('measTxt').textContent = state.lang === 'es'
+        ? 'Clic en 2 esquinas para medir (1/16")'
+        : 'Click 2 corners to measure (1/16")';
+      draw3D();
+    };
+    document.getElementById('btnZIn').onclick    = () => { state.targetCam = null; state.cam.zoom = Math.min(4.5, state.cam.zoom * 1.18); draw3D(); };
+    document.getElementById('btnZOut').onclick   = () => { state.targetCam = null; state.cam.zoom = Math.max(0.45, state.cam.zoom * 0.84); draw3D(); };
+    document.getElementById('btnZReset').onclick = () => setView(state.viewMode);
+
+    document.getElementById('btnFull').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    window.addEventListener('resize', draw3D);
+    document.addEventListener('fullscreenchange', () => setTimeout(draw3D, 60));
+    new ResizeObserver(draw3D).observe(document.documentElement);
+    new ResizeObserver(draw3D).observe(document.getElementById('stage'));
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      let dirty = false;
+      if (state.targetCam) {
+        const k = Math.min(1, dt * 9.0);
+        state.cam.yaw += (state.targetCam.yaw - state.cam.yaw) * k;
+        state.cam.pitch += (state.targetCam.pitch - state.cam.pitch) * k;
+        state.cam.zoom += (state.targetCam.zoom - state.cam.zoom) * k;
+        state.cam.panX += (state.targetCam.panX - state.cam.panX) * k;
+        state.cam.panY += (state.targetCam.panY - state.cam.panY) * k;
+        for (let i = 0; i < 3; i++) state.cam.focus[i] += (state.targetCam.focus[i] - state.cam.focus[i]) * k;
+        dirty = true;
+        const fDiff = Math.hypot(
+          state.cam.focus[0] - state.targetCam.focus[0],
+          state.cam.focus[1] - state.targetCam.focus[1],
+          state.cam.focus[2] - state.targetCam.focus[2]
+        );
+        if (Math.abs(state.cam.yaw - state.targetCam.yaw) < 0.12 &&
+            Math.abs(state.cam.pitch - state.targetCam.pitch) < 0.12 &&
+            Math.abs(state.cam.zoom - state.targetCam.zoom) < 0.005 &&
+            Math.abs(state.cam.panX - state.targetCam.panX) < 0.5 &&
+            Math.abs(state.cam.panY - state.targetCam.panY) < 0.5 &&
+            fDiff < 0.01) {
+          state.cam.yaw = state.targetCam.yaw; state.cam.pitch = state.targetCam.pitch;
+          state.cam.zoom = state.targetCam.zoom; state.cam.panX = state.targetCam.panX;
+          state.cam.panY = state.targetCam.panY; state.cam.focus = [...state.targetCam.focus];
+          state.cam.ortho = !!state.targetCam.ortho; state.targetCam = null;
+        }
+      }
+      if (state.animPlaying && state.animT < 1.0) {
+        state.animT = Math.min(1.0, state.animT + dt * 0.52);
+        dirty = true;
+      }
+      if (dirty) draw3D();
+      requestAnimationFrame(tick);
+    }
+
+    // Initialize on Station 1 (SW/NW Corners), Step 2 (showing Zero-Rivet Slim 2"x2" + real DS-02 clips & ZAC screws!)
+    renderUI();
+    draw3D();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

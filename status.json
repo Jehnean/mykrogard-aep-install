@@ -1,0 +1,55 @@
+{
+  "published_at_utc": "2026-11-28T16:33:22Z",
+  "published_at_local": "Nov 28, 2026 08:33:22 AM PST",
+  "conversation": {
+    "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
+    "run_state": "RUN_STATE_IDLE",
+    "conversation_updated_at": "2026-11-28T16:32:22.454395Z",
+    "gauntlet_state": "running",
+    "gauntlet_round": "2",
+    "gauntlet_verdict": "still_loses",
+    "gauntlet_next_action": "Await Round 2 Fresh Integration Browser Critic + Fresh Integration Code Critic verdicts, record rounds/round-2.yaml, and close or repair.",
+    "last_reply_at": "2026-11-28T16:32:13Z",
+    "gauntlet_terminal_state": "none",
+    "latest_round_file": "round-1.yaml"
+  },
+  "latest": {
+    "sha256": "f0466a363a670817713bb3710ded505d00c0be520140696e41b5edf22a9be760",
+    "short_sha": "f0466a363a",
+    "size_bytes": 196463,
+    "source_mtime_iso": "2026-11-28T16:31:22Z",
+    "source_mtime_local": "Nov 28, 2026 08:31 AM PST",
+    "manual_pages_count": 29
+  },
+  "last_finished": {
+    "sha256": "f0466a363a670817713bb3710ded505d00c0be520140696e41b5edf22a9be760",
+    "short_sha": "f0466a363a",
+    "size_bytes": 196463,
+    "source_mtime_iso": "2026-11-28T16:31:22Z",
+    "source_mtime_local": "Nov 28, 2026 08:31 AM PST",
+    "manual_pages_count": 29,
+    "label": "Completed Run (Round 2)"
+  },
+  "history": [
+    {
+      "sha256": "f0466a363a670817713bb3710ded505d00c0be520140696e41b5edf22a9be760",
+      "short_sha": "f0466a363a",
+      "label": "Completed Run (Round 2)",
+      "recorded_at": "2026-11-28T16:32:48Z",
+      "source_mtime_local": "Nov 28, 2026 08:31 AM PST"
+    },
+    {
+      "sha256": "c25226ddc91bb0ef81cd625bf05e9e1d446b4c964c88902b7fbd19ef0dc5d4c0",
+      "short_sha": "c25226ddc9",
+      "label": "R0 Pre-Repair Baseline",
+      "recorded_at": "2026-11-28T16:24:18Z",
+      "source_mtime_local": "Nov 28, 2026 07:59 AM PST"
+    }
+  ],
+  "counts": {
+    "docs": 7,
+    "legacy": 2,
+    "cad": 42,
+    "videos": 6
+  }
+}

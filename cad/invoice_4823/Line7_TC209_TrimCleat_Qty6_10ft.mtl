@@ -1,0 +1,22 @@
+# Mykrogard Construction - NW Metal Shop Invoice #4823 & AEP Span Materials
+newmtl AEP_Matte_Black_24ga
+Ka 0.036 0.042 0.048
+Kd 0.120 0.140 0.160
+Ks 0.15 0.15 0.15
+Ns 35.0
+d 1.0
+
+newmtl AEP_Clip_18ga_Galv
+Ka 0.228 0.234 0.243
+Kd 0.760 0.780 0.810
+Ks 0.15 0.15 0.15
+Ns 35.0
+d 1.0
+
+newmtl AEP_RibCover_Ref
+Ka 0.054 0.108 0.168
+Kd 0.180 0.360 0.560
+Ks 0.15 0.15 0.15
+Ns 35.0
+d 1.0
+

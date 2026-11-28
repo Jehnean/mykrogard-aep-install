@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEP Design Span hp 3D Flashing Viewer (Concrete + Longboard Hitch Girt System)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    .pill-scroll::-webkit-scrollbar { height: 4px; }
+    .pill-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    canvas { touch-action: none; cursor: grab; display: block; }
+    canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2">
+    <!-- Row 1: Mode Tabs + Camera Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+      <div id="modeTabs" class="inline-flex items-center gap-1 p-0.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] text-xs"></div>
+      <div class="flex items-center gap-1.5 text-xs">
+        <button id="btnIso" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Iso</button>
+        <button id="btnSection" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Profile</button>
+        <button id="btnTop" class="px-2 py-0.5 rounded-full border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Top</button>
+        <button id="btnExport" class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">Save PNG</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Part / Assembly Pills -->
+    <div id="itemPills" class="pill-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs"></div>
+
+    <!-- Main 3D Stage + Spec Rail -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+      <!-- 3D Viewport -->
+      <div class="md:col-span-8 relative rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 316px;">
+        <canvas id="viewport" style="width: 100%; height: 316px;"></canvas>
+        <!-- Top-left Title Overlay -->
+        <div class="pointer-events-none absolute top-2 left-2.5 flex items-center gap-1.5">
+          <span id="overlayBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+          <span id="overlayTitle" class="text-xs font-semibold text-[var(--foreground)]"></span>
+        </div>
+        <!-- Bottom-left Real Material Legend -->
+        <div class="pointer-events-none absolute bottom-2 left-2.5 flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] max-w-[66%]">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#262a30"></span>Matte Black</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#a4aebc"></span>Primer</span>
+          <span id="legendWall" class="hidden inline-flex items-center gap-2">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#8a919b"></span>Concrete</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#9c9472"></span>2" Insul</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)]" style="background:#c5ced8"></span>Hat/Girt</span>
+          </span>
+          <span id="legendButyl" class="hidden inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#f59e0b"></span>Butyl</span>
+          <span id="legendBox" class="hidden inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0ea5e9"></span>Box Option</span>
+        </div>
+        <!-- Bottom-right Explode Slider + Zoom -->
+        <div class="absolute bottom-2 right-2.5 flex items-center gap-2">
+          <label id="explodeWrap" class="hidden items-center gap-1.5 px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--background)] text-xs text-[var(--foreground)]">
+            <span class="text-[var(--muted-foreground)]">Explode</span>
+            <input id="explodeSlider" type="range" min="0" max="100" value="30" class="w-16 accent-[var(--primary)]" />
+          </label>
+          <div class="inline-flex items-center rounded-full border border-[var(--card-border)] bg-[var(--background)] text-xs overflow-hidden">
+            <button id="zoomOut" class="px-2 py-0.5 hover:bg-[var(--card)] text-[var(--foreground)]" title="Zoom out">-</button>
+            <button id="zoomIn" class="px-2 py-0.5 hover:bg-[var(--card)] text-[var(--foreground)] border-l border-[var(--card-border)]" title="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spec Panel -->
+      <div class="md:col-span-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-2.5 flex flex-col justify-between text-xs" style="height: 316px; overflow-y: auto;">
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+            <div>
+              <div id="specPart" class="font-semibold text-sm text-[var(--foreground)] leading-tight"></div>
+              <div id="specSub" class="text-[var(--muted-foreground)] mt-0.5"></div>
+            </div>
+            <span id="specQty" class="shrink-0 px-2 py-0.5 rounded-full border border-[var(--card-border)] font-mono text-[var(--foreground)]"></span>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2 py-1.5">
+            <div class="text-[var(--muted-foreground)]">Dimensions / Buildup</div>
+            <div id="specDims" class="font-mono font-medium text-[var(--foreground)] mt-0.5"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div>
+              <span class="font-semibold text-[var(--foreground)]">Use: </span>
+              <span id="specUse" class="text-[var(--muted-foreground)]"></span>
+            </div>
+            <div>
+              <span class="font-semibold text-[var(--foreground)]">Install: </span>
+              <span id="specInstall" class="text-[var(--muted-foreground)]"></span>
+            </div>
+            <div class="rounded-lg px-2 py-1.5 border border-[var(--warning)] text-[var(--foreground)]" style="background: color-mix(in srgb, var(--warning) 12%, transparent);">
+              <span class="font-semibold">Field Note: </span>
+              <span id="specWarn"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1.5 border-t border-[var(--card-border)] text-[var(--muted-foreground)] flex items-center justify-between">
+          <span>Drag to orbit 360°</span>
+          <span id="specSource" class="font-mono"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ZERO-DEPENDENCY 3D SHEET-METAL & RAINSCREEN WALL CAD ENGINE
+    // =========================================================================
+    const canvas = document.getElementById('viewport');
+    const ctx = canvas.getContext('2d');
+
+    const MODES = [
+      { id: 'box', label: 'Elseo "Box" vs. OC111' },
+      { id: 'assemblies', label: 'Concrete + Hitch Wall' },
+      { id: 'parts', label: '8 Invoiced Parts' }
+    ];
+
+    // Real architectural material colors (RGB)
+    const MAT = {
+      BLACK:    [38, 42, 48],     // 24ga AEP Matte Black Kynar
+      PRIMER:   [164, 174, 188],  // Unpainted back / primer gray
+      EDGE:     [198, 206, 216],  // Sheared metal edge
+      CONCRETE: [138, 145, 155],  // Poured concrete structural wall
+      INSUL:    [156, 148, 114],  // 2" rigid mineral wool / continuous insulation
+      HITCH:    [74, 82, 94],     // Longboard Hitch thermal-break clip body
+      HAT:      [198, 207, 218],  // 1" 16ga galvalume hat channel
+      GIRT:     [148, 165, 184],  // 3/4" Longboard metal girt (galvalume steel)
+      ZSTEEL:   [64, 76, 92],     // ZC219 Z-closure contrast steel
+      BUTYL:    [245, 158, 11],   // Continuous butyl mastic tape
+      BOX:      [14, 132, 194],   // Proposed custom Box flashing highlight
+      BOX_BACK: [142, 186, 212],  // Box flashing interior back face
+      FRAME:    [92, 98, 108],    // Dark anodized window/door frame
+      ROOFDECK: [158, 164, 172]   // Neutral roof deck / fascia
+    };
+
+    function getThemePalette() {
+      const style = getComputedStyle(document.documentElement);
+      const bg = style.getPropertyValue('--card').trim() || '#18181b';
+      const isLight = document.documentElement.classList.contains('light') ||
+                      (bg.startsWith('#') && parseInt(bg.slice(1,3), 16) > 160);
+      return { isLight };
+    }
+
+    const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const norm = (a) => { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+
+    // Extrude a 2D brake-formed sheet-metal polyline [[x,y], ...] along axis ('z','y','x')
+    function makeSheetMesh(pts2d, length, opts = {}) {
+      const {
+        thickness = 0.08,
+        colorSide = 1,
+        axis = 'z',
+        offset = [0, 0, 0],
+        segs = 5,
+        colorFront = MAT.BLACK,
+        colorBack = MAT.PRIMER,
+        colorEdge = MAT.EDGE,
+        wire = true
+      } = opts;
+
+      const n = pts2d.length;
+      const front2d = [], back2d = [];
+      const half = thickness * 0.5;
+
+      for (let i = 0; i < n; i++) {
+        let nx = 0, ny = 0;
+        if (i === 0) {
+          const dx = pts2d[1][0]-pts2d[0][0], dy = pts2d[1][1]-pts2d[0][1];
+          const L = Math.hypot(dx, dy) || 1;
+          nx = (-dy/L)*colorSide; ny = (dx/L)*colorSide;
+        } else if (i === n - 1) {
+          const dx = pts2d[i][0]-pts2d[i-1][0], dy = pts2d[i][1]-pts2d[i-1][1];
+          const L = Math.hypot(dx, dy) || 1;
+          nx = (-dy/L)*colorSide; ny = (dx/L)*colorSide;
+        } else {
+          const dx1 = pts2d[i][0]-pts2d[i-1][0], dy1 = pts2d[i][1]-pts2d[i-1][1];
+          const L1 = Math.hypot(dx1, dy1) || 1;
+          const n1x = (-dy1/L1)*colorSide, n1y = (dx1/L1)*colorSide;
+          const dx2 = pts2d[i+1][0]-pts2d[i][0], dy2 = pts2d[i+1][1]-pts2d[i][1];
+          const L2 = Math.hypot(dx2, dy2) || 1;
+          const n2x = (-dy2/L2)*colorSide, n2y = (dx2/L2)*colorSide;
+          let bx = n1x + n2x, by = n1y + n2y;
+          const bL = Math.hypot(bx, by);
+          if (bL < 0.05) { nx = n1x; ny = n1y; }
+          else {
+            bx /= bL; by /= bL;
+            const scale = Math.min(1.5, 1 / Math.max(0.55, bx*n1x + by*n1y));
+            nx = bx * scale; ny = by * scale;
+          }
+        }
+        front2d.push([pts2d[i][0] + nx*half, pts2d[i][1] + ny*half]);
+        back2d.push([pts2d[i][0] - nx*half, pts2d[i][1] - ny*half]);
+      }
+
+      function to3D(x2, y2, u) {
+        if (axis === 'z') return [x2 + offset[0], y2 + offset[1], u + offset[2]];
+        if (axis === 'y') return [x2 + offset[0], u + offset[1], y2 + offset[2]];
+        if (axis === 'x') return [u + offset[0], y2 + offset[1], x2 + offset[2]];
+        return [x2 + offset[0], y2 + offset[1], u + offset[2]];
+      }
+
+      const faces = [];
+      const u0 = -length / 2, du = length / segs;
+
+      for (let s = 0; s < segs; s++) {
+        const ua = u0 + s * du, ub = ua + du;
+        for (let i = 0; i < n - 1; i++) {
+          faces.push({
+            pts: [to3D(front2d[i][0],front2d[i][1],ua), to3D(front2d[i+1][0],front2d[i+1][1],ua),
+                  to3D(front2d[i+1][0],front2d[i+1][1],ub), to3D(front2d[i][0],front2d[i][1],ub)],
+            rgb: colorFront, wire, edge: false
+          });
+          faces.push({
+            pts: [to3D(back2d[i][0],back2d[i][1],ua), to3D(back2d[i][0],back2d[i][1],ub),
+                  to3D(back2d[i+1][0],back2d[i+1][1],ub), to3D(back2d[i+1][0],back2d[i+1][1],ua)],
+            rgb: colorBack, wire, edge: false
+          });
+        }
+        faces.push({
+          pts: [to3D(front2d[0][0],front2d[0][1],ua), to3D(front2d[0][0],front2d[0][1],ub),
+                to3D(back2d[0][0],back2d[0][1],ub), to3D(back2d[0][0],back2d[0][1],ua)],
+          rgb: colorEdge, wire: false, edge: true
+        });
+        faces.push({
+          pts: [to3D(front2d[n-1][0],front2d[n-1][1],ua), to3D(back2d[n-1][0],back2d[n-1][1],ua),
+                to3D(back2d[n-1][0],back2d[n-1][1],ub), to3D(front2d[n-1][0],front2d[n-1][1],ub)],
+          rgb: colorEdge, wire: false, edge: true
+        });
+      }
+      for (const uEnd of [u0, u0 + length]) {
+        for (let i = 0; i < n - 1; i++) {
+          faces.push({
+            pts: [to3D(front2d[i][0],front2d[i][1],uEnd), to3D(front2d[i+1][0],front2d[i+1][1],uEnd),
+                  to3D(back2d[i+1][0],back2d[i+1][1],uEnd), to3D(back2d[i][0],back2d[i][1],uEnd)],
+            rgb: colorEdge, wire: false, edge: true
+          });
+        }
+      }
+      return faces;
+    }
+
+    // Subdivided 3D box (prevents Z-sorting overlap on large walls)
+    function makeBox(x0, y0, z0, x1, y1, z1, rgb, wire = true, sub = 1) {
+      const faces = [];
+      const dx = (x1 - x0) / sub, dy = (y1 - y0) / sub, dz = (z1 - z0) / sub;
+      for (let ix = 0; ix < sub; ix++) {
+        for (let iy = 0; iy < sub; iy++) {
+          const xa = x0 + ix*dx, xb = xa + dx, ya = y0 + iy*dy, yb = ya + dy;
+          faces.push({ pts: [[xa,ya,z1],[xb,ya,z1],[xb,yb,z1],[xa,yb,z1]], rgb, wire });
+          faces.push({ pts: [[xb,ya,z0],[xa,ya,z0],[xa,yb,z0],[xb,yb,z0]], rgb, wire });
+        }
+      }
+      for (let iz = 0; iz < sub; iz++) {
+        for (let iy = 0; iy < sub; iy++) {
+          const za = z0 + iz*dz, zb = za + dz, ya = y0 + iy*dy, yb = ya + dy;
+          faces.push({ pts: [[x1,ya,zb],[x1,ya,za],[x1,yb,za],[x1,yb,zb]], rgb, wire });
+          faces.push({ pts: [[x0,ya,za],[x0,ya,zb],[x0,yb,zb],[x0,yb,za]], rgb, wire });
+        }
+      }
+      for (let ix = 0; ix < sub; ix++) {
+        for (let iz = 0; iz < sub; iz++) {
+          const xa = x0 + ix*dx, xb = xa + dx, za = z0 + iz*dz, zb = za + dz;
+          faces.push({ pts: [[xa,y1,zb],[xb,y1,zb],[xb,y1,za],[xa,y1,za]], rgb, wire });
+          faces.push({ pts: [[xa,y0,za],[xb,y0,za],[xb,y0,zb],[xa,y0,zb]], rgb, wire });
+        }
+      }
+      return faces;
+    }
+
+    function rotateYFaces(faces, deg) {
+      const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      return faces.map(f => ({
+        ...f,
+        pts: f.pts.map(p => [p[0]*c + p[2]*s, p[1], -p[0]*s + p[2]*c])
+      }));
+    }
+
+    function translateFaces(faces, dx, dy, dz) {
+      return faces.map(f => ({
+        ...f,
+        pts: f.pts.map(p => [p[0]+dx, p[1]+dy, p[2]+dz])
+      }));
+    }
+
+    // 18" Design Span hp 1-3/4" tall standing seam wall panel (flat pan at z=0, ribs to +1.75)
+    function makeStandingSeamWallPanel(width, height, opts = {}) {
+      const { ribs = [3.5], axis = 'y', offset = [0,0,0], colorFront = MAT.BLACK, colorBack = MAT.PRIMER } = opts;
+      const pts = [[0, 0]];
+      for (const rx of ribs) {
+        pts.push([rx - 0.12, 0], [rx - 0.12, 1.75], [rx + 0.18, 1.75], [rx + 0.18, 0]);
+      }
+      pts.push([width, 0]);
+      return makeSheetMesh(pts, height, { axis, offset, thickness: 0.08, colorSide: 1, segs: 4, colorFront, colorBack });
+    }
+
+    // Hat channel (1" deep omega track) + nested 3/4" Longboard metal girt rail
+    // Builds a horizontal rail along X (or Z when rotated), projecting outward in +Z from z=zBase to z=zBase+1.0
+    function makeHatAndGirtRail(len, yCenter, zBase, axis = 'x', xCenter = 0) {
+      const faces = [];
+      // 1" deep hat channel profile in (y, z) extruded along X:
+      // Wide flanges at z=0, 1" legs out to z=1.0, crown width 1.5"
+      // Using axis='x': x2 -> Z (depth), y2 -> Y (vertical), u -> X (length)
+      const hatPts = [
+        [0.0, -1.25], [0.0, -0.75], [1.0, -0.75], [1.0, 0.75], [0.0, 0.75], [0.0, 1.25]
+      ];
+      faces.push(...makeSheetMesh(hatPts, len, {
+        axis: 'x', offset: [xCenter, yCenter, zBase], thickness: 0.07,
+        colorSide: 1, segs: 3, colorFront: MAT.HAT, colorBack: MAT.HAT, colorEdge: MAT.EDGE
+      }));
+      // 3/4" Longboard metal girt nested inside/with the 1" hat channel (d = 0.25 to 1.00, crown at 1.0)
+      const girtPts = [
+        [0.25, -0.58], [0.25, -0.36], [0.96, -0.36], [0.96, 0.36], [0.25, 0.36], [0.25, 0.58]
+      ];
+      faces.push(...makeSheetMesh(girtPts, len, {
+        axis: 'x', offset: [xCenter, yCenter, zBase], thickness: 0.06,
+        colorSide: 1, segs: 3, colorFront: MAT.GIRT, colorBack: MAT.GIRT, colorEdge: MAT.EDGE
+      }));
+      return faces;
+    }
+
+    // Longboard Hitch Clip (thermal-break clip anchored to concrete at z=0, bridging 2" insulation to z=2.0)
+    function makeHitchClip(xPos, yPos, zConcrete) {
+      const faces = [];
+      // Base plate against concrete
+      faces.push(...makeBox(xPos - 0.55, yPos - 0.65, zConcrete, xPos + 0.55, yPos + 0.65, zConcrete + 0.22, MAT.HITCH, true));
+      // Standoff thermal-break bridge through 2" insulation
+      faces.push(...makeBox(xPos - 0.28, yPos - 0.42, zConcrete + 0.22, xPos + 0.28, yPos + 0.42, zConcrete + 2.02, MAT.HITCH, true));
+      // Outer clip saddle holding hat channel / girt
+      faces.push(...makeBox(xPos - 0.45, yPos - 0.68, zConcrete + 1.92, xPos + 0.45, yPos + 0.68, zConcrete + 2.12, MAT.HAT, true));
+      return faces;
+    }
+
+    // Complete Concrete + 2" Insulation + Hitch Clips + 1" Hat Channel / 3/4" Girts flat wall segment
+    // Wall spans X: [x0, x1], Y: [-H/2, H/2]. Concrete face is at Z=0, insulation 0..2.0, hat/girt 2.0..3.0
+    function makeFlatConcreteGirtWall(x0, x1, H, girtYs, e = 0) {
+      const faces = [];
+      const W = x1 - x0, xm = (x0 + x1) / 2;
+      // 1) Concrete structural wall (z = -2.0 .. 0)
+      faces.push(...makeBox(x0, -H/2, -2.0, x1, H/2, 0.0, MAT.CONCRETE, true, 2));
+      // 2) 2" Rigid Continuous Insulation (z = 0 .. 2.0)
+      faces.push(...makeBox(x0, -H/2, 0.05 + e*0.25, x1, H/2, 2.0 + e*0.25, MAT.INSUL, true, 2));
+      // 3) Longboard Hitch Clips spanning 0 .. 2.0 + Horizontal 1" Hat Channel & 3/4" Girts (z = 2.0 .. 3.0)
+      for (const gy of girtYs) {
+        faces.push(...makeHitchClip(x0 + W*0.25, gy, 0.02 + e*0.12));
+        faces.push(...makeHitchClip(x0 + W*0.75, gy, 0.02 + e*0.12));
+        faces.push(...makeHatAndGirtRail(W, gy, 2.04 + e*0.55, 'x', xm));
+      }
+      return faces;
+    }
+
+    // Complete 90-degree Outside Corner Wall (Concrete + 2" Insulation wrapping corner + Hitch Clips + 1" Hat + 3/4" Girts)
+    // Concrete corner is at (0, 0); insulation outer faces at x=+2.0 and z=+2.0; hat/girt outer plane at x=+3.0 and z=+3.0!
+    function makeCornerConcreteGirtWall(L, H, girtYs, e = 0) {
+      const faces = [];
+      // 1) Concrete corner core: X [-L, 0], Z [-L, 0]
+      faces.push(...makeBox(-L, -H/2, -L, 0, H/2, 0, MAT.CONCRETE, true, 2));
+      // 2) 2" Continuous Exterior Insulation wrapping BOTH faces around concrete corner to (+2.0, +2.0)
+      // Wall 1 insulation (Z: 0..2.0, X: -L..+2.0)
+      faces.push(...makeBox(-L, -H/2, 0.04 + e*0.15, 2.0 + e*0.15, H/2, 2.0 + e*0.15, MAT.INSUL, true, 2));
+      // Wall 2 insulation (X: 0..2.0, Z: -L..0)
+      faces.push(...makeBox(0.04 + e*0.15, -H/2, -L, 2.0 + e*0.15, H/2, 0.04 + e*0.15, MAT.INSUL, true, 1));
+
+      // 3) Hitch Clips + Horizontal 1" Hat Channels & 3/4" Girts on BOTH walls (outer girt plane = +3.0)
+      for (const gy of girtYs) {
+        // Wall 1 (facing +Z, spans X: -L .. +2.95)
+        faces.push(...makeHitchClip(-L + 1.8, gy, 0.02 + e*0.08));
+        faces.push(...makeHitchClip(-0.9, gy, 0.02 + e*0.08));
+        faces.push(...makeHatAndGirtRail(L + 2.95, gy, 2.04 + e*0.42, 'x', (-L + 2.95) / 2));
+
+        // Wall 2 (facing +X, rotated +90 around Y so +Z becomes +X and +X becomes -Z)
+        const c2 = [
+          ...makeHitchClip(L - 1.8, gy, 0.02 + e*0.08),
+          ...makeHitchClip(0.9, gy, 0.02 + e*0.08),
+          ...makeHatAndGirtRail(L + 2.95, gy, 2.04 + e*0.42, 'x', (L - 2.95) / 2)
+        ];
+        faces.push(...rotateYFaces(c2, 90));
+      }
+      // Vertical corner backing girt/angle at corner edge so ZC219 / Box corner has continuous steel vertically!
+      faces.push(...makeBox(2.25 + e*0.42, -H/2, 2.25 + e*0.42, 3.0 + e*0.42, H/2, 3.0 + e*0.42, MAT.GIRT, true, 1));
+      return faces;
+    }
+
+    // =========================================================================
+    // SHEET-METAL CROSS-SECTIONS (EXACT INVOICE #4823 & BOX DIMENSIONS)
+    // =========================================================================
+    const PROF = {
+      RH162: () => {
+        const ang = Math.atan2(8.5, 12); // 8.5/12 pitch = 35.31 deg (109.4 deg included peak)
+        const dx = 6 * Math.cos(ang), dy = -6 * Math.sin(ang);
+        const ux = Math.cos(ang), uy = Math.sin(ang);
+        const hx = -0.15 * Math.sin(ang), hy = -0.15 * Math.cos(ang);
+        return [
+          [-dx + 0.5*ux + hx, dy + 0.5*uy + hy], [-dx + hx*0.8, dy + hy*0.8], [-dx, dy],
+          [0, 0],
+          [dx, dy], [dx - hx*0.8, dy + hy*0.8], [dx - 0.5*ux - hx, dy + 0.5*uy + hy]
+        ];
+      },
+      DF030: () => {
+        const c = 0.7071;
+        const x2 = 1.75 + 0.5*c, y2 = -0.5*c;
+        return [
+          [0, 4.0], [0, 0], [1.75, 0], [x2, y2],
+          [x2 - 0.11*c, y2 - 0.11*c], [x2 - 0.375*c - 0.11*c, y2 + 0.375*c - 0.11*c]
+        ];
+      },
+      ZC219: () => [[-1.5, 0], [0, 0], [0, 1.625], [1.5, 1.625]],
+      AT005: () => [[-1.5, 1.75], [0, 1.75], [0, 0], [0.10, 0], [0.10, 0.5]],
+      OC111: () => [[-3.5,-0.10], [-4.0,-0.10], [-4.0,0], [0,0], [0,-4.0], [-0.10,-4.0], [-0.10,-3.5]],
+      RT175: () => {
+        const c = 0.7071, bx = 0.75*c, by = -0.75*c;
+        return [
+          [3.5, 3.86], [4.0, 3.86], [4.0, 4.0], [0, 4.0], [0, 0], [bx, by],
+          [bx + 0.11*c, by + 0.11*c], [bx - 0.5*c + 0.11*c, by + 0.5*c + 0.11*c]
+        ];
+      },
+      TC209: () => [[0, 1.5], [0, 0], [-0.625*0.7071, -0.625*0.7071]],
+      PR135: () => [[-3.5, 0.12], [-4.0, 0.12], [-4.0, 0], [0, 0], [0, 1.75], [-1.125, 1.75], [-1.125, 1.0]],
+      // True brake-formed 1-Piece Double-J Box Outside Corner (2" flange x 1-7/8" pocket x 1-1/2" J x 4" x 4")
+      BOX_CORNER_1PC: () => [
+        [-4.5, -1.875], [-2.5, -1.875], [-2.5, -0.10], [-4.0, -0.10], [-4.0, 0],
+        [0, 0],
+        [0, -4.0], [-0.10, -4.0], [-0.10, -2.5], [-1.875, -2.5], [-1.875, -4.5]
+      ],
+      BOX_J_JAMB: () => [[-2.0, 0], [0, 0], [0, 1.875], [-1.5, 1.875], [-1.5, 1.76], [-1.0, 1.76]],
+      BOX_TOP_U: () => [[0, 2.0], [0, 0], [1.875, 0], [1.875, -2.0], [1.76, -2.0], [1.76, -1.5]]
+    };
+
+    const CATALOG = {
+      box: [
+        {
+          id: 'b1', short: 'Box Corner vs OC111', badge: 'Elseo Check #1', title: '1-Pc Box Corner vs. Your OC111+ZC219',
+          qty: 'On Hitch Girts', dims: 'Concrete -> 2" Insul -> 1" Hat + 3/4" Girt -> Corner',
+          use: 'Shows Elseo\'s expected 1-pc Double-J Box Corner (cyan) vs. your OC111 + 2x ZC219 (black) over the real concrete + 2" insulation + Longboard Hitch girt buildup.',
+          install: 'Screw ZC219 (or box flange) into steel girts with #10-16 x 1" self-drilling pancake screws (NOT wood screws). Add a vertical corner girt/angle for continuous backing.',
+          warn: 'Both create the exact same 4"x4" boxed outer corner (~4-7/8" past concrete). You already own OC111 + ZC219.',
+          source: 'AEP p.3 + Longboard',
+          cam: { yaw: 34, pitch: 27, zoom: 0.56 },
+          explode: true,
+          showWall: true,
+          showBox: true,
+          showButyl: true,
+          build: (ex) => {
+            const H = 9.0, e = ex * 1.9, gy = [-2.6, 2.6];
+            let faces = [];
+
+            // LEFT: 1-Piece Box Outside Corner (cyan) on Concrete + 2" Insul + Hitch/Hat/Girt corner
+            const leftCorner = makeCornerConcreteGirtWall(3.6, H, gy, e * 0.45);
+            faces.push(...translateFaces(leftCorner, -6.2, 0, -0.5));
+            // 1-pc Box Corner sits at girt plane (+3.0, +3.0) -> outer apex at (+4.88, +4.88)
+            faces.push(...makeSheetMesh(PROF.BOX_CORNER_1PC(), H, {
+              axis: 'y', colorSide: 1, segs: 4,
+              offset: [-6.2 + 4.92 + e*0.75, 0, -0.5 + 4.92 + e*0.75],
+              colorFront: MAT.BOX, colorBack: MAT.BOX_BACK
+            }));
+
+            // RIGHT: Your OC111 + 2x ZC219 on Concrete + 2" Insul + Hitch/Hat/Girt corner
+            const rx = 3.2, rz = -0.5;
+            const rightCorner = makeCornerConcreteGirtWall(3.6, H, gy, e * 0.45);
+            faces.push(...translateFaces(rightCorner, rx, 0, rz));
+            // Butyl tape
+            faces.push(...makeBox(rx + 1.48, -H/2, rz + 3.06 + e*0.55, rx + 2.98, H/2, rz + 3.20 + e*0.55, MAT.BUTYL, false));
+            faces.push(...makeBox(rx + 3.06 + e*0.55, -H/2, rz + 1.48, rx + 3.20 + e*0.55, H/2, rz + 2.98, MAT.BUTYL, false));
+            // 2x ZC219
+            const z1 = [[-1.5,0],[0,0],[0,1.625],[1.5,1.625]];
+            faces.push(...makeSheetMesh(z1, H, { axis: 'y', colorSide: -1, segs: 3, offset: [rx + 3.0, 0, rz + 3.22 + e*0.8], colorFront: MAT.ZSTEEL }));
+            const z2 = [[0,-1.5],[0,0],[1.625,0],[1.625,1.5]];
+            faces.push(...makeSheetMesh(z2, H, { axis: 'y', colorSide: 1, segs: 3, offset: [rx + 3.22 + e*0.8, 0, rz + 3.0], colorFront: MAT.ZSTEEL }));
+            // OC111
+            faces.push(...makeSheetMesh(PROF.OC111(), H, { axis: 'y', colorSide: 1, segs: 4, offset: [rx + 4.95 + e*1.35, 0, rz + 4.95 + e*1.35] }));
+
+            return {
+              faces,
+              labels: [
+                { p: [-3.2 + e*0.75, 5.1, 4.5 + e*0.75], t: 'Elseo Expected: 1-Pc Box Corner' },
+                { p: [8.2 + e*1.35, 5.1, 4.5 + e*1.35], t: 'You Have: OC111 + ZC219' },
+                { p: [1.5, -5.0, -2.5], t: 'Concrete -> 2" Insul -> 1" Hat / 3/4" Girt' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'b2', short: 'Box Window/Door Jamb', badge: 'Elseo Check #2', title: '1-7/8" Deep Box Jamb on Concrete + Girt Wall',
+          qty: 'Need 4 pcs', dims: '2" flange x 1-7/8" box x 1-1/2" face (over 3" rainscreen)',
+          use: 'Frames West 4\' window and South 6\' French door jambs over the 3" concrete+insulation+girt rainscreen cavity.',
+          install: 'Window buck extends out to girt face (+3" from concrete). Fasten Box Jamb flange to steel girt/buck with #10-16 SD pancake screws; siding slides inside.',
+          warn: 'NOT on Invoice #4823. Order 4x 10\' Matte Black pieces if PR135\'s outside face is unpainted primer.',
+          source: 'Custom Order Spec',
+          cam: { yaw: -32, pitch: 22, zoom: 0.72 },
+          explode: true,
+          showWall: true,
+          showBox: true,
+          build: (ex) => {
+            const H = 9.5, e = ex * 2.0;
+            let faces = [];
+            // Concrete + 2" Insul + Hitch Clips + 1" Hat/3/4" Girt wall to the left of window opening (X: -6.5 .. 0)
+            faces.push(...makeFlatConcreteGirtWall(-6.5, 0.0, H, [-2.8, 2.8], e * 0.4));
+            // Insulated window jamb buck / dark metal window frame extending from concrete (z=0) out past girts (z=4.2)
+            faces.push(...makeBox(0.05, -H/2, -2.0, 2.0, H/2, 0.0, MAT.CONCRETE, true));
+            faces.push(...makeBox(0.05, -H/2, 0.0, 2.0, H/2, 4.9, MAT.FRAME, true));
+            // Vertical steel girt backing at window jamb (z = 2.04..3.0)
+            faces.push(...makeBox(-0.6, -H/2, 2.04 + e*0.25, 0.0, H/2, 3.0 + e*0.25, MAT.GIRT, true));
+            // 1-7/8" Deep Box J-Channel (cyan) mounted on steel girt face (z = 3.04)
+            faces.push(...makeSheetMesh(PROF.BOX_J_JAMB(), H, {
+              axis: 'y', colorSide: -1, segs: 4,
+              offset: [0.0, 0, 3.06 + e*0.65],
+              colorFront: MAT.BOX, colorBack: MAT.BOX_BACK
+            }));
+            // Standing seam siding panel sliding into box pocket
+            faces.push(...makeStandingSeamWallPanel(5.4, H, {
+              ribs: [1.4, 4.8],
+              offset: [-6.4 - e*0.75, 0, 3.16 + e*0.55]
+            }));
+
+            return {
+              faces,
+              labels: [
+                { p: [-0.8, 5.2, 5.0 + e*0.65], t: '1-7/8" Deep Box Jamb' },
+                { p: [1.1, 5.2, 3.5], t: 'Window Frame / Extended Buck' },
+                { p: [-5.1 - e*0.75, 5.2, 4.9 + e*0.55], t: '1-3/4" Siding Rib' },
+                { p: [-3.5, -5.2, 1.0], t: 'Concrete + 2" Insul + Hat/Girt' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'b3', short: 'Box Top / Eave Receiver', badge: 'Elseo Check #3', title: '1-7/8" Box U-Channel (Top of Girt Wall)',
+          qty: 'Need 4-6 pcs', dims: '2" back leg x 1-7/8" top x 2" drop face (open U-box)',
+          use: 'Caps the cut tops of vertical siding ribs under the North/South eaves (4 pcs) and West gable rake (2 pcs).',
+          install: 'Fasten 2" back flange to top horizontal steel girt with #10-16 SD pancake screws; 1-3/4" siding ribs slide straight up inside the open box.',
+          warn: 'Maintains rainscreen airflow at top of 1" hat / 3/4" girt cavity while hiding cut panel tops cleanly.',
+          source: 'Custom Order Spec',
+          cam: { yaw: -38, pitch: 20, zoom: 0.74 },
+          explode: true,
+          showWall: true,
+          showBox: true,
+          build: (ex) => {
+            const W = 9.0, e = ex * 2.0;
+            let faces = [];
+            // Rotate flat wall +90 deg so wall faces +X (Concrete X: -2..0, Insul 0..2, Hat/Girt 2..3)
+            const wallRaw = makeFlatConcreteGirtWall(-W/2, W/2, 8.2, [-2.4, 1.6], e * 0.35);
+            faces.push(...rotateYFaces(wallRaw, 90));
+            // Soffit / eave overhead above top of wall
+            faces.push(...makeBox(-2.0, 4.1, -W/2, 6.2, 4.8, W/2, MAT.ROOFDECK, true));
+            // Open 1-7/8" Box U-Channel at top of wall girt plane (x = 3.04)
+            faces.push(...makeSheetMesh(PROF.BOX_TOP_U(), W, {
+              axis: 'z', colorSide: 1, segs: 4,
+              offset: [3.08 + e*0.35, 3.98 + e*0.65, 0],
+              colorFront: MAT.BOX, colorBack: MAT.BOX_BACK
+            }));
+            // Vertical standing seam siding mounted on outer face of 3/4" girts (x = 3.16)
+            const panRaw = makeStandingSeamWallPanel(W, 6.6, { ribs: [2.0, 7.0], offset: [-W/2, 0.35 - e*0.5, 3.16 + e*0.5] });
+            faces.push(...rotateYFaces(panRaw, 90));
+
+            return {
+              faces,
+              labels: [
+                { p: [5.2 + e*0.35, 4.1 + e*0.65, 4.6], t: '1-7/8" Open Box Receiver' },
+                { p: [5.2 + e*0.5, -0.8 - e*0.5, 2.5], t: '1-3/4" Siding Ribs' },
+                { p: [1.0, -4.5, 4.6], t: 'Concrete -> 2" Insul -> Hat/Girt' }
+              ]
+            };
+          }
+        }
+      ],
+
+      assemblies: [
+        {
+          id: 'a1', short: 'Outside Corner (OC111+ZC219)', badge: 'Real Wall Buildup', title: 'Outside Corner on Concrete + Longboard Girts',
+          qty: 'Uses L3 + L5', dims: 'Concrete -> 2" Insul -> Hitch/Hat/Girt -> ZC219 + OC111',
+          use: 'Full AEP OC111 + ZC219 outside corner mapped onto your real concrete, 2" insulation, Hitch clip, 1" hat channel & 3/4" girt wall.',
+          install: '1) Run vertical corner girt/angle at corner (+3" from concrete). 2) End siding flat on girts. 3) Screw ZC219 w/ #10-16 x 1" SD pancake screws + butyl. 4) Rivet OC111 @ 12" O.C.',
+          warn: 'Use #10-16 STEEL self-drilling pancake screws (ASC Fastener #5) into the 16ga girts - NOT wood screws!',
+          source: 'AEP p.3 + ASC p.10',
+          cam: { yaw: 40, pitch: 26, zoom: 0.62 },
+          explode: true,
+          showWall: true,
+          showButyl: true,
+          build: (ex) => {
+            const H = 9.5, e = ex * 2.2, gy = [-2.8, 2.8];
+            let faces = [];
+            // Real concrete + 2" insulation + Hitch clips + 1" hat channels + 3/4" girts corner (outer girt plane = +3.0)
+            faces.push(...makeCornerConcreteGirtWall(5.2, H, gy, e * 0.4));
+
+            // Standing seam siding panels on BOTH walls mounted on girt plane (+3.04)
+            const wall1 = makeStandingSeamWallPanel(8.2, H, { ribs: [1.8], offset: [-5.2, 0, 3.08 + e*0.55] });
+            faces.push(...wall1);
+            const wall2raw = makeStandingSeamWallPanel(8.2, H, { ribs: [6.4], offset: [-3.0, 0, 3.08 + e*0.55] });
+            faces.push(...rotateYFaces(wall2raw, 90));
+
+            // Butyl tape under both ZC219 closures
+            faces.push(...makeBox(1.48, -H/2, 3.16 + e*0.75, 2.98, H/2, 3.30 + e*0.75, MAT.BUTYL, false));
+            faces.push(...makeBox(3.16 + e*0.75, -H/2, 1.48, 3.30 + e*0.75, H/2, 2.98, MAT.BUTYL, false));
+
+            // 2x ZC219 seated on corner flat pans + vertical corner girt backing
+            const z1 = [[-1.5,0],[0,0],[0,1.625],[1.5,1.625]];
+            faces.push(...makeSheetMesh(z1, H, { axis: 'y', colorSide: -1, segs: 4, offset: [3.0, 0, 3.30 + e*1.0], colorFront: MAT.ZSTEEL }));
+            const z2 = [[0,-1.5],[0,0],[1.625,0],[1.625,1.5]];
+            faces.push(...makeSheetMesh(z2, H, { axis: 'y', colorSide: 1, segs: 4, offset: [3.30 + e*1.0, 0, 3.0], colorFront: MAT.ZSTEEL }));
+
+            // OC111 wrapping outer corner at (+5.0, +5.0)
+            faces.push(...makeSheetMesh(PROF.OC111(), H, { axis: 'y', colorSide: 1, segs: 4, offset: [5.0 + e*1.55, 0, 5.0 + e*1.55] }));
+
+            return {
+              faces,
+              labels: [
+                { p: [5.1 + e*1.55, 5.2, 5.1 + e*1.55], t: 'OC111 (1/8" rivets @ 12")' },
+                { p: [3.4, 5.2, 4.9 + e*1.0], t: 'ZC219 (#10-16 SD steel screws)' },
+                { p: [-3.3, 5.2, 4.9 + e*0.55], t: '1-3/4" Siding Rib' },
+                { p: [-2.6, -5.2, -2.6], t: 'Concrete Core' },
+                { p: [-1.0, -5.2, 1.0], t: '2" Insul + Hitch/Girts' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'a2', short: 'Wall Base (DF030 + Cavity)', badge: 'Critical Rainscreen', title: 'DF030 Base Flashing on Concrete + Girt Wall',
+          qty: 'Uses L2', dims: 'Concrete -> 2" Insul -> 1" Hat/3/4" Girt -> DF030 (1-3/4")',
+          use: 'Shows where DF030 sits on your rainscreen wall: screwed to the bottom 3/4" metal girt (3" out from concrete), clearing the 1-3/4" siding ribs.',
+          install: 'Fasten DF030 4" back leg to bottom steel girt with #10-16 SD pancake screws @ 12" O.C. Float siding bottom 1/4" above shelf (pin panel at TOP only).',
+          warn: 'CHECK BOTTOM CAVITY! DF030 only spans the 1-3/4" siding. Add a 3"+ perforated bug/vent base strip to close the 2" insul + hat/girt gap back to concrete!',
+          source: 'AEP p.11 + Rainscreen',
+          cam: { yaw: -38, pitch: 20, zoom: 0.72 },
+          explode: true,
+          showWall: true,
+          build: (ex) => {
+            const W = 9.5, e = ex * 2.0;
+            let faces = [];
+            // Rotate flat concrete + 2" insul + hitch + hat/girt wall so outer face points +X
+            const wallRaw = makeFlatConcreteGirtWall(-W/2, W/2, 8.4, [-2.2, 1.8], e * 0.4);
+            faces.push(...rotateYFaces(wallRaw, 90));
+            // Perforated / rainscreen closure base strip hint under 2" insul + hat channel (0..3.0 at bottom y=-4.25)
+            faces.push(...makeBox(0.0, -4.32, -W/2, 3.04 + e*0.2, -4.18, W/2, MAT.HAT, true));
+            // DF030 attached to outer face of bottom horizontal girt (x = 3.06)
+            faces.push(...makeSheetMesh(PROF.DF030(), W, {
+              axis: 'z', colorSide: 1, segs: 4,
+              offset: [3.08 + e*0.65, -3.6, 0]
+            }));
+            // Vertical standing seam siding panel floating 1/4" above DF030 shelf
+            const panRaw = makeStandingSeamWallPanel(W, 7.2, { ribs: [2.0, 7.5], offset: [-W/2, 0.35 + e*0.4, 3.20 + e*1.05] });
+            faces.push(...rotateYFaces(panRaw, 90));
+
+            return {
+              faces,
+              labels: [
+                { p: [5.1 + e*1.05, 3.6, 2.8], t: '1-3/4" Siding Panel' },
+                { p: [5.2 + e*0.65, -4.0, 4.9], t: 'DF030 on Steel Girt' },
+                { p: [1.5, -4.9, 4.9], t: '3" Cavity: Add Vent/Bug Strip!' },
+                { p: [-1.0, 4.6, 0], t: 'Concrete + 2" Insul' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'a3', short: 'Roof Gable (4-Piece)', badge: 'Roof Rake Detail', title: '4-Piece Roof Gable Assembly',
+          qty: 'Uses L4+L6+L7+L8', dims: 'RT175 + TC209 + PR135 (1-3/4") + AT005',
+          use: 'Shows how the 4 gable trims Randi sent interlock on your roof rake edges (West gable + East roof edge).',
+          install: '1) Mount TC209 cleat on fascia + PR135 receiver on roof deck. 2) Bend cut roof panel edge into PR135. 3) Hook RT175 onto TC209 & rivet.',
+          warn: 'This 4-piece stack is for the ROOF rake edges. Use Explode slider to inspect TC209 cleat & butyl tape.',
+          source: 'AEP pp.7-10 / ASC p.17',
+          cam: { yaw: -42, pitch: 22, zoom: 0.85 },
+          explode: true,
+          showButyl: true,
+          build: (ex) => {
+            const L = 10, e = ex * 2.4;
+            let faces = [];
+            faces.push(...makeBox(0.3, -2.8, -L/2, 6.2, 0, L/2, MAT.ROOFDECK, true));
+            faces.push(...makeSheetMesh(PROF.TC209(), L, { colorSide: -1, segs: 4, offset: [0.22 - e*0.2, -2.0, 0], colorFront: MAT.GIRT }));
+            const prFlip = PROF.PR135().map(([x, y]) => [-x + 0.35, y + 0.08 + e*0.35]);
+            faces.push(...makeSheetMesh(prFlip, L, { colorSide: -1, segs: 4, colorFront: MAT.ZSTEEL }));
+            const panelEdge = [[6.2, 0.24], [1.65, 0.24], [1.65, 1.35]];
+            faces.push(...makeSheetMesh(panelEdge, L, { colorSide: -1, segs: 4, offset: [e*0.5, 0.08 + e*0.45, 0] }));
+            faces.push(...makeBox(0.45, 1.88 + e*0.7, -L/2, 1.35, 2.02 + e*0.7, L/2, MAT.BUTYL, false));
+            faces.push(...makeSheetMesh(PROF.RT175(), L, { colorSide: 1, segs: 4, offset: [0.05 - e*0.95, -2.0 + e*0.95, 0] }));
+
+            return {
+              faces,
+              labels: [
+                { p: [2.0 - e*0.95, 2.4 + e*0.95, 5.2], t: 'RT175 Gable Trim' },
+                { p: [-0.8 - e*0.2, -2.3, 5.2], t: 'TC209 Cleat' },
+                { p: [2.6, 0.8 + e*0.35, 5.2], t: 'PR135 Receiver (1-3/4")' },
+                { p: [5.4 + e*0.5, 0.7 + e*0.45, 5.2], t: 'Bent-Up Panel Edge' }
+              ]
+            };
+          }
+        }
+      ],
+
+      parts: [
+        {
+          id: 'p1', short: '1 · RH162 (8.5/12)', badge: 'Line 1 · Roof Ridge 8.5/12', title: 'RH162 Standard Ridge Cap (8.5/12 Pitch)',
+          qty: 'Qty 2', dims: '1/2" O.H. x 6" x 6" x 1/2" O.H. · 109.4° peak (8.5/12)',
+          use: 'Caps the 12\'-4" roof ridge peak across both 8.5/12 (35.3°) roof slopes. Not used on vertical siding walls.',
+          install: 'Fasten down into cut ZC219 Z-closures @ 12" O.C. using 1/4"-14 lap screws with washers; lap 2 pieces 6" with caulk + rivets.',
+          warn: 'Verify NW Metal Shop bent the center angle to 8.5/12 (109.4° included angle) before hoisting to the ridge.',
+          source: 'Invoice L1 / AEP p.5',
+          cam: { yaw: -35, pitch: 24, zoom: 1.05 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.RH162(), 11, { colorSide: 1, segs: 5, offset: [0, 1.2, 0] }),
+            labels: [
+              { p: [-3.0, 0.2, 5.7], t: '6" @ 8.5/12 (35.3°)' },
+              { p: [0.0, 1.8, 5.7], t: '109.4° Peak Angle' },
+              { p: [3.0, 0.2, 5.7], t: '6" @ 8.5/12 (35.3°)' }
+            ]
+          })
+        },
+        {
+          id: 'p2', short: '2 · DF030', badge: 'Line 2 · Wall Base / Head', title: 'DF030 Base & Head Drip',
+          qty: 'Qty 6', dims: '4" wall leg x 1-3/4" shelf x 1/2" (45°) x 3/8" O.H.',
+          use: 'Bottom base flashing on bottom 3/4" steel girt + head drip flashing above West window and South French doors.',
+          install: 'Screw 4" leg to 16ga steel girt @ 12" O.C. with #10-16 SD pancake screws; float siding bottom 1/4" above shelf.',
+          warn: '90-degree wall flashing - NOT sloped roof eave drip (E41). Pair with perforated bug/vent strip across the 3" concrete/insul/girt cavity.',
+          source: 'Invoice L2 / AEP p.11',
+          cam: { yaw: -38, pitch: 20, zoom: 1.35 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.DF030(), 10, { colorSide: 1, segs: 5, offset: [-0.8, -1.5, 0] }),
+            labels: [
+              { p: [-1.4, 0.8, 5.2], t: '4" back leg' },
+              { p: [0.1, -1.9, 5.2], t: '1-3/4" shelf' },
+              { p: [1.6, -2.3, 5.2], t: '1/2" @ 45° + 3/8" O.H.' }
+            ]
+          })
+        },
+        {
+          id: 'p3', short: '3 · ZC219', badge: 'Line 3 · Corners + Ridge', title: 'ZC219 Zee Closure',
+          qty: 'Qty 6', dims: '1-1/2" flange x 1-5/8" web x 1-1/2" flange (4-5/8")',
+          use: 'Hidden backing strip behind OC111 at both West wall corners, plus cut segments under RH162 at the roof ridge.',
+          install: 'Bed bottom leg in butyl tape, screw into steel girts @ 12" O.C. with #10-16 x 1" self-drilling pancake screws.',
+          warn: 'Quantity tight: 2 wall corners (4 runs) + 25 LF ridge need ~7 pcs. Measure corner heights before cutting.',
+          source: 'Invoice L3 / AEP p.6',
+          cam: { yaw: -35, pitch: 22, zoom: 1.6 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.ZC219(), 9, { colorSide: -1, segs: 5, offset: [0, -0.8, 0] }),
+            labels: [
+              { p: [-1.0, -1.25, 4.7], t: '1-1/2" base' },
+              { p: [-0.7, 0.0, 4.7], t: '1-5/8" (+1/8" tape = 1-3/4")' },
+              { p: [1.0, 1.25, 4.7], t: '1-1/2" top' }
+            ]
+          })
+        },
+        {
+          id: 'p4', short: '4 · AT004*', badge: 'Line 4 · Roof Gable DS-10', title: 'AT004 Angle Trim (Drawn as AT005)',
+          qty: 'Qty 6', dims: '1-1/2" leg x 1-3/4" leg x 1/2" C.H. (AT004 DSHP spec)',
+          use: 'ROOF GABLE trim (AEP Detail DS-10) paired with RT175 + TC209 + PR138 on 8.5/12 roof rakes; NOT for wall outside corners.',
+          install: 'Embed in 3/16" x 7/8" butyl tape along roof gable edge; fasten 1-1/2" flange @ 12" O.C.',
+          warn: 'Randi pasted AT005 (2" batten), but NW Metal Shop built AT004 (1-3/4"). 4 needed for roof; 2 spare.',
+          source: 'Invoice L4 / DS-10',
+          cam: { yaw: -36, pitch: 22, zoom: 1.65 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.AT005(), 9, { colorSide: -1, segs: 5, offset: [0.5, -0.8, 0] }),
+            labels: [
+              { p: [-0.5, 1.35, 4.7], t: '1-1/2"' },
+              { p: [1.1, 0.0, 4.7], t: '1-3/4"' },
+              { p: [1.1, -0.9, 4.7], t: '1/2" C.H.' }
+            ]
+          })
+        },
+        {
+          id: 'p5', short: '5 · OC111', badge: 'Line 5 · West Corners', title: 'OC111 Outside Corner',
+          qty: 'Qty 6', dims: '1/2" C.H. x 4" face x 4" face x 1/2" C.H. (9")',
+          use: 'Vertical outside corner cap for the NW and SW siding corners. Installed OVER ZC219 Z-closures.',
+          install: 'Wrap tightly over both vertical ZC219 outer flanges and fasten with 1/8" black stainless rivets @ 12" O.C.',
+          warn: 'Only 2 pieces needed for your 2 West corners (4 surplus pieces). Simple L-shape - needs ZC219 behind it.',
+          source: 'Invoice L5 / AEP p.2-3',
+          cam: { yaw: 42, pitch: 24, zoom: 1.25 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.OC111(), 10, { axis: 'y', colorSide: 1, segs: 5, offset: [1.5, 0, 1.5] }),
+            labels: [
+              { p: [-0.6, 5.4, 1.7], t: '4" face' },
+              { p: [1.9, 5.4, -0.6], t: '4" face' },
+              { p: [-2.6, 5.4, 1.0], t: '1/2" C.H.' }
+            ]
+          })
+        },
+        {
+          id: 'p6', short: '6 · RT175', badge: 'Line 6 · Roof Gable', title: 'RT175 Short Rake / Gable',
+          qty: 'Qty 6', dims: '4" top x 4" fascia x 3/4" (135°) x 1/2" O.H. hook',
+          use: 'Roof gable/rake edge trim along West gable slopes and East roof edge. Not a wall siding trim.',
+          install: 'Hook bottom 1/2" open hem onto TC209 cleat on fascia; bed top 4" leg in butyl tape over PR135 and rivet.',
+          warn: '4 pieces needed for roof (2 surplus). Check top 4" roof edge for 1/2" hem per AEP drawing p. 7.',
+          source: 'Invoice L6 / AEP p.7',
+          cam: { yaw: -38, pitch: 20, zoom: 1.25 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.RT175(), 10, { colorSide: 1, segs: 5, offset: [-1.5, -1.8, 0] }),
+            labels: [
+              { p: [0.5, 2.6, 5.2], t: '4" roof leg' },
+              { p: [-2.1, 0.2, 5.2], t: '4" fascia' },
+              { p: [-0.5, -2.7, 5.2], t: '3/4" @ 135° + 1/2" hook' }
+            ]
+          })
+        },
+        {
+          id: 'p7', short: '7 · TC209', badge: 'Line 7 · Fascia Cleat', title: 'TC209 Trim Cleat',
+          qty: 'Qty 6', dims: '1-1/2" mounting flange x 5/8" lip @ 135° (2-1/8")',
+          use: 'Concealed continuous cleat fastened to the gable fascia so RT175 hooks on with zero face screws.',
+          install: 'Fasten 1-1/2" flat leg to fascia @ 12" O.C. before hanging RT175.',
+          warn: 'Matches RT175 1-to-1 (4 needed for roof, 2 surplus).',
+          source: 'Invoice L7 / AEP p.8',
+          cam: { yaw: -35, pitch: 18, zoom: 2.1 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.TC209(), 8, { colorSide: -1, segs: 4, offset: [0.2, -0.5, 0] }),
+            labels: [
+              { p: [0.6, 0.5, 4.2], t: '1-1/2" flange' },
+              { p: [-0.7, -1.1, 4.2], t: '5/8" @ 135°' }
+            ]
+          })
+        },
+        {
+          id: 'p8', short: '8 · PR135*', badge: 'Line 8 · Resized Receiver', title: 'PR135 / PR138 Panel Receiver',
+          qty: 'Qty 6', dims: '3/4" lip x 1-1/8" face x 1-3/4" web x 4" base',
+          use: 'Under-gable receiver on roof; can work at vertical window/door jambs ONLY if outer 1-1/8" face is Matte Black.',
+          install: 'Screw 4" flange to substrate/girts @ 12" O.C.; bend cut panel edge up 3/4"-1" and tuck inside with butyl tape.',
+          warn: 'Check paint side! AEP draws color INSIDE pocket. 3/4" downturn leaves 1" gap - blocks 1-3/4" ribs at wall tops.',
+          source: 'Invoice L8 / AEP p.9',
+          cam: { yaw: -36, pitch: 20, zoom: 1.35 },
+          build: () => ({
+            faces: makeSheetMesh(PROF.PR135(), 10, { colorSide: 1, segs: 5, offset: [1.7, -0.8, 0] }),
+            labels: [
+              { p: [-0.3, -1.25, 5.2], t: '4" base flange' },
+              { p: [2.2, 0.1, 5.2], t: '1-3/4" web' },
+              { p: [1.1, 1.35, 5.2], t: '1-1/8" top' },
+              { p: [0.1, 0.35, 5.2], t: '3/4" lip (1" gap)' }
+            ]
+          })
+        }
+      ]
+    };
+
+    let state = { mode: 'assemblies', itemId: 'a1', yaw: 40, pitch: 26, zoom: 0.62, explode: 0.30 };
+
+    function getActiveItem() {
+      return CATALOG[state.mode].find(x => x.id === state.itemId) || CATALOG[state.mode][0];
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('modeTabs');
+      wrap.innerHTML = '';
+      for (const m of MODES) {
+        const b = document.createElement('button');
+        const active = state.mode === m.id;
+        b.className = 'px-2.5 py-1 rounded-full font-medium transition ' + (active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+        b.textContent = m.label;
+        b.onclick = () => {
+          state.mode = m.id;
+          state.itemId = CATALOG[m.id][0].id;
+          applyItemCamera();
+          renderTabs(); renderPills(); renderSpec(); draw();
+        };
+        wrap.appendChild(b);
+      }
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById('itemPills');
+      wrap.innerHTML = '';
+      for (const item of CATALOG[state.mode]) {
+        const b = document.createElement('button');
+        const active = state.itemId === item.id;
+        b.className = 'shrink-0 px-2.5 py-1 rounded-full border transition font-medium ' + (active
+          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+        b.textContent = item.short;
+        b.onclick = () => {
+          state.itemId = item.id;
+          applyItemCamera();
+          renderPills(); renderSpec(); draw();
+        };
+        wrap.appendChild(b);
+      }
+    }
+
+    function applyItemCamera() {
+      const item = getActiveItem();
+      state.yaw = item.cam.yaw;
+      state.pitch = item.cam.pitch;
+      state.zoom = item.cam.zoom;
+      const expWrap = document.getElementById('explodeWrap');
+      if (item.explode) { expWrap.classList.remove('hidden'); expWrap.classList.add('inline-flex'); }
+      else { expWrap.classList.add('hidden'); expWrap.classList.remove('inline-flex'); }
+      document.getElementById('legendWall').classList.toggle('hidden', !item.showWall);
+      document.getElementById('legendButyl').classList.toggle('hidden', !item.showButyl);
+      document.getElementById('legendBox').classList.toggle('hidden', !item.showBox);
+    }
+
+    function renderSpec() {
+      const item = getActiveItem();
+      document.getElementById('overlayBadge').textContent = item.badge;
+      document.getElementById('overlayTitle').textContent = item.title;
+      document.getElementById('specPart').textContent = item.title;
+      document.getElementById('specSub').textContent = item.badge;
+      document.getElementById('specQty').textContent = item.qty;
+      document.getElementById('specDims').textContent = item.dims;
+      document.getElementById('specUse').textContent = item.use;
+      document.getElementById('specInstall').textContent = item.install;
+      document.getElementById('specWarn').textContent = item.warn;
+      document.getElementById('specSource').textContent = item.source;
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(200, Math.round(rect.width));
+      const H = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr; canvas.height = H * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pal = getThemePalette();
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = pal.isLight ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.045)';
+      ctx.lineWidth = 1;
+      for (let x = (W/2)%24; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (let y = (H/2)%24; y < H; y += 24) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+      const item = getActiveItem();
+      const scene = item.build(item.explode ? state.explode : 0);
+
+      const yr = state.yaw * Math.PI / 180, pr = state.pitch * Math.PI / 180;
+      const cy = Math.cos(yr), sy = Math.sin(yr), cp = Math.cos(pr), sp = Math.sin(pr);
+      const fov = 56;
+      const scale = Math.min(W, H) * 0.072 * state.zoom;
+      const cx = W * 0.5, cyScreen = H * 0.51;
+
+      function xform(p) {
+        const x1 = p[0]*cy + p[2]*sy;
+        const z1 = -p[0]*sy + p[2]*cy;
+        const y2 = p[1]*cp - z1*sp;
+        const z2 = p[1]*sp + z1*cp;
+        const persp = fov / Math.max(12, fov - z2);
+        return [cx + x1 * scale * persp, cyScreen - y2 * scale * persp, z2, x1, y2];
+      }
+
+      const L1 = norm([0.45, 0.72, 0.52]);
+      const L2 = norm([-0.6, -0.2, 0.75]);
+
+      const drawList = [];
+      for (const f of scene.faces) {
+        const tp = f.pts.map(xform);
+        const a = [tp[1][3]-tp[0][3], tp[1][4]-tp[0][4], tp[1][2]-tp[0][2]];
+        const b = [tp[2][3]-tp[0][3], tp[2][4]-tp[0][4], tp[2][2]-tp[0][2]];
+        const nrm = norm(cross(a, b));
+        const shade = 0.44 + 0.46 * Math.abs(dot(nrm, L1)) + 0.18 * Math.abs(dot(nrm, L2));
+        const avgZ = tp.reduce((s, p) => s + p[2], 0) / tp.length;
+        drawList.push({ tp, rgb: f.rgb, shade, avgZ, wire: f.wire, edge: f.edge });
+      }
+      drawList.sort((a, b) => a.avgZ - b.avgZ);
+
+      for (const d of drawList) {
+        const r = Math.min(255, Math.round(d.rgb[0] * d.shade));
+        const g = Math.min(255, Math.round(d.rgb[1] * d.shade));
+        const b = Math.min(255, Math.round(d.rgb[2] * d.shade));
+        ctx.beginPath();
+        ctx.moveTo(d.tp[0][0], d.tp[0][1]);
+        for (let i = 1; i < d.tp.length; i++) ctx.lineTo(d.tp[i][0], d.tp[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        if (d.wire) {
+          ctx.strokeStyle = d.rgb[0] < 70 ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.20)';
+          ctx.lineWidth = 0.65; ctx.stroke();
+        } else if (d.edge) {
+          ctx.strokeStyle = pal.isLight ? 'rgba(15,23,42,0.38)' : 'rgba(255,255,255,0.35)';
+          ctx.lineWidth = 0.85; ctx.stroke();
+        }
+      }
+
+      ctx.font = '600 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+      for (const lb of scene.labels || []) {
+        const pt = xform(lb.p);
+        const lx = Math.max(8, Math.min(W - 8, pt[0]));
+        const ly = Math.max(30, Math.min(H - 34, pt[1]));
+        const tw = ctx.measureText(lb.t).width;
+        const bx = Math.max(6, Math.min(W - tw - 16, lx - tw/2 - 5));
+        const by = ly - 10;
+        ctx.fillStyle = pal.isLight ? 'rgba(255,255,255,0.90)' : 'rgba(20,23,28,0.88)';
+        ctx.strokeStyle = pal.isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1;
+        roundRect(ctx, bx, by, tw + 10, 18, 9);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = pal.isLight ? '#111827' : '#f3f4f6';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lb.t, bx + 5, by + 9.5);
+      }
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r);
+      c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+    }
+
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      state.yaw += (e.clientX - lastX) * 0.65;
+      state.pitch = Math.max(-85, Math.min(85, state.pitch + (e.clientY - lastY) * 0.55));
+      lastX = e.clientX; lastY = e.clientY; draw();
+    });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.35, Math.min(2.8, state.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      draw();
+    }, { passive: false });
+
+    document.getElementById('btnIso').onclick = () => { applyItemCamera(); draw(); };
+    document.getElementById('btnSection').onclick = () => {
+      const item = getActiveItem();
+      state.yaw = 0;
+      state.pitch = ['p5','a1','b1','b2'].includes(item.id) ? 85 : 0;
+      draw();
+    };
+    document.getElementById('btnTop').onclick = () => { state.yaw = 0; state.pitch = 85; draw(); };
+    document.getElementById('zoomIn').onclick = () => { state.zoom = Math.min(2.8, state.zoom * 1.15); draw(); };
+    document.getElementById('zoomOut').onclick = () => { state.zoom = Math.max(0.35, state.zoom * 0.85); draw(); };
+    document.getElementById('explodeSlider').oninput = (e) => { state.explode = Number(e.target.value) / 100; draw(); };
+
+    document.getElementById('btnExport').onclick = () => {
+      const item = getActiveItem();
+      const out = document.createElement('canvas');
+      out.width = canvas.width; out.height = canvas.height + 110;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff'; octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0);
+      octx.fillStyle = '#111827'; octx.fillRect(0, canvas.height, out.width, 110);
+      octx.fillStyle = '#ffffff'; octx.font = 'bold 24px ui-sans-serif, system-ui, sans-serif';
+      octx.fillText(`${item.title} (${item.badge} · ${item.qty})`, 24, canvas.height + 38);
+      octx.fillStyle = '#d1d5db'; octx.font = '18px ui-monospace, monospace';
+      octx.fillText(`Dims: ${item.dims}`, 24, canvas.height + 70);
+      octx.fillStyle = '#fbbf24'; octx.font = '16px ui-sans-serif, system-ui, sans-serif';
+      octx.fillText(`Note: ${item.warn.slice(0, 115)}`, 24, canvas.height + 96);
+      const a = document.createElement('a');
+      a.download = `${item.id}_${item.title.replace(/[^a-z0-9]+/gi, '_').toLowerCase()}.png`;
+      a.href = out.toDataURL('image/png'); a.click();
+    };
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+
+    applyItemCamera();
+    renderTabs();
+    renderPills();
+    renderSpec();
+    draw();
+  </script>
+</body>
+</html>

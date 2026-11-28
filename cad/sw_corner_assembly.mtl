@@ -1,0 +1,73 @@
+# Mykrogard SW Corner Siding + 8.5/12 Pitched Roof Materials
+newmtl Concrete_Gray
+Kd 0.550 0.580 0.620
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Insulation_2in
+Kd 0.620 0.590 0.450
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Hitch_Clip_Dark
+Kd 0.280 0.310 0.360
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Hat_Channel_Steel
+Kd 0.780 0.810 0.850
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Longboard_Girt
+Kd 0.600 0.660 0.730
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Vent_Strip_Steel
+Kd 0.700 0.740 0.780
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl AEP_Matte_Black
+Kd 0.140 0.160 0.180
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl DSHP_Clip_Galv
+Kd 0.860 0.660 0.220
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Butyl_Mastic_Tape
+Kd 0.950 0.620 0.080
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl ZC219_Steel
+Kd 0.320 0.380 0.460
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Roof_Deck_Gray
+Kd 0.640 0.660 0.690
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Top_Trim_Box
+Kd 0.100 0.520 0.760
+Ka 0.15 0.15 0.15
+Ks 0.25 0.25 0.25
+Ns 32
+
