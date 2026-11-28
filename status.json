@@ -1,14 +1,14 @@
 {
-  "published_at_utc": "2026-11-28T16:45:06Z",
-  "published_at_local": "Nov 28, 2026 08:45:06 AM PST",
+  "published_at_utc": "2026-11-28T16:45:42Z",
+  "published_at_local": "Nov 28, 2026 08:45:42 AM PST",
   "conversation": {
     "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
     "run_state": "RUN_STATE_RUNNING",
-    "conversation_updated_at": "2026-11-28T16:45:06.066487Z",
+    "conversation_updated_at": "2026-11-28T16:45:35.274602Z",
     "gauntlet_state": "running",
-    "gauntlet_round": "2",
+    "gauntlet_round": "3",
     "gauntlet_verdict": "still_loses",
-    "gauntlet_next_action": "Await Round 2 Fresh Integration Browser Critic + Fresh Integration Code Critic verdicts, record rounds/round-2.yaml, and close or repair.",
+    "gauntlet_next_action": "Await Round 3 Final Fresh Integration Critic verdict, log rounds/round-3.yaml & terminal.md, and deliver final handoff.",
     "last_reply_at": "2026-11-28T16:38:33Z",
     "gauntlet_terminal_state": "none",
     "latest_round_file": "round-2.yaml"
