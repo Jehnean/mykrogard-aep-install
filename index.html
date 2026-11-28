@@ -187,7 +187,7 @@
         </div>
       </div>
       <div class="status-bar">
-        <span id="runPill" class="pill running"><span class="dot"></span><span id="runPillText">Active Agent Run In Progress (Round 3)</span></span>
+        <span id="runPill" class="pill idle"><span class="dot"></span><span id="runPillText">All Runs Idle · Up To Date</span></span>
         <button id="btnCheckNow" class="btn ghost" style="height:30px;padding:0 12px;font-size:12px;">Refresh Status</button>
       </div>
     </header>
@@ -228,11 +228,11 @@
           <div class="meta-grid">
             <div>
               <div class="meta-k">Finished Build</div>
-              <div id="finTime" class="meta-v">Nov 28, 2026 09:09 AM PST</div>
+              <div id="finTime" class="meta-v">Nov 28, 2026 10:41 AM PST</div>
             </div>
             <div>
               <div class="meta-k">Snapshot Hash</div>
-              <div id="finSha" class="meta-v">0d9a34eab2 · Completed Run (Round 3)</div>
+              <div id="finSha" class="meta-v">253cf269c6 · Completed Run (Round 3)</div>
             </div>
           </div>
         </div>
@@ -965,14 +965,14 @@
     </section>
 
     <footer>
-      <span id="publishedAt">Portal built: Nov 28, 2026 10:41:21 AM PST</span>
+      <span id="publishedAt">Portal built: Nov 28, 2026 10:42:03 AM PST</span>
       <span>Tip: Share this portal link, or copy the direct /latest/ or /last-finished/ URL above.</span>
     </footer>
   </div>
 
   <script>
     const INITIAL_SHA = "253cf269c699032390566f67de629f7d3f1b3382a14103f7d41b860fb2706b25";
-    const INITIAL_FIN_SHA = "0d9a34eab20e529af7a8cfdbda1177b2b76e2006da1bf0e091a898b3726f9c3f";
+    const INITIAL_FIN_SHA = "253cf269c699032390566f67de629f7d3f1b3382a14103f7d41b860fb2706b25";
 
     function copyUrl(url, btn) {
       navigator.clipboard.writeText(url).then(() => {
