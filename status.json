@@ -1,6 +1,6 @@
 {
-  "published_at_utc": "2026-11-28T16:57:22Z",
-  "published_at_local": "Nov 28, 2026 08:57:22 AM PST",
+  "published_at_utc": "2026-11-28T17:01:42Z",
+  "published_at_local": "Nov 28, 2026 09:01:42 AM PST",
   "conversation": {
     "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
     "run_state": "RUN_STATE_IDLE",
@@ -14,23 +14,30 @@
     "latest_round_file": "round-2.yaml"
   },
   "latest": {
-    "sha256": "843105aff6d477df194c3ac3496701094f31985bbf3cca9020d6602e30ae25a5",
-    "short_sha": "843105aff6",
-    "size_bytes": 200116,
-    "source_mtime_iso": "2026-11-28T16:57:12Z",
-    "source_mtime_local": "Nov 28, 2026 08:57 AM PST",
+    "sha256": "40b4918689394ee5ee1ddfeef5d6f3b75eeb244e0a7155b8f4a071fe4c9aa39a",
+    "short_sha": "40b4918689",
+    "size_bytes": 200083,
+    "source_mtime_iso": "2026-11-28T17:01:38Z",
+    "source_mtime_local": "Nov 28, 2026 09:01 AM PST",
     "manual_pages_count": 29
   },
   "last_finished": {
-    "sha256": "843105aff6d477df194c3ac3496701094f31985bbf3cca9020d6602e30ae25a5",
-    "short_sha": "843105aff6",
-    "size_bytes": 200116,
-    "source_mtime_iso": "2026-11-28T16:57:12Z",
-    "source_mtime_local": "Nov 28, 2026 08:57 AM PST",
+    "sha256": "40b4918689394ee5ee1ddfeef5d6f3b75eeb244e0a7155b8f4a071fe4c9aa39a",
+    "short_sha": "40b4918689",
+    "size_bytes": 200083,
+    "source_mtime_iso": "2026-11-28T17:01:38Z",
+    "source_mtime_local": "Nov 28, 2026 09:01 AM PST",
     "manual_pages_count": 29,
     "label": "Completed Run (Round 3)"
   },
   "history": [
+    {
+      "sha256": "40b4918689394ee5ee1ddfeef5d6f3b75eeb244e0a7155b8f4a071fe4c9aa39a",
+      "short_sha": "40b4918689",
+      "label": "Completed Run (Round 3)",
+      "recorded_at": "2026-11-28T17:01:38Z",
+      "source_mtime_local": "Nov 28, 2026 09:01 AM PST"
+    },
     {
       "sha256": "843105aff6d477df194c3ac3496701094f31985bbf3cca9020d6602e30ae25a5",
       "short_sha": "843105aff6",
