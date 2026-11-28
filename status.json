@@ -1,17 +1,17 @@
 {
-  "published_at_utc": "2026-11-28T17:06:03Z",
-  "published_at_local": "Nov 28, 2026 09:06:03 AM PST",
+  "published_at_utc": "2026-11-28T17:07:22Z",
+  "published_at_local": "Nov 28, 2026 09:07:22 AM PST",
   "conversation": {
     "conversation_id": "4fc80f60-18b1-49a9-8877-2319501232f6",
-    "run_state": "RUN_STATE_IDLE",
-    "conversation_updated_at": "2026-11-28T16:45:43.447048Z",
-    "gauntlet_state": "running",
+    "run_state": "RUN_STATE_RUNNING",
+    "conversation_updated_at": "2026-11-28T17:07:18.744225Z",
+    "gauntlet_state": "terminal",
     "gauntlet_round": "3",
     "gauntlet_verdict": "still_loses",
-    "gauntlet_next_action": "Await Round 3 Final Fresh Integration Critic verdict, log rounds/round-3.yaml & terminal.md, and deliver final handoff.",
+    "gauntlet_next_action": "Open bounded gauntlet_run_02 on cbcfb55c to fix E41 roof-flange LAYER_BIAS/subdivision and achieve 9/9 admitted_pass.",
     "last_reply_at": "2026-11-28T16:45:35Z",
-    "gauntlet_terminal_state": "none",
-    "latest_round_file": "round-2.yaml"
+    "gauntlet_terminal_state": "budget_exhausted",
+    "latest_round_file": "round-3.yaml"
   },
   "latest": {
     "sha256": "4b767c7aaa1426ff342cee28063baee1c114ab6ccbcf9720271161050b828baf",
