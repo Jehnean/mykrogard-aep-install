@@ -111,8 +111,9 @@
     #view3d:active { cursor: grabbing; }
 
     .stage-hint {
-      position: absolute; top: 12px; left: 14px; z-index: 10; pointer-events: none;
+      position: absolute; bottom: 10px; left: 14px; z-index: 10; pointer-events: none;
       font-size: 11px; color: var(--ink-3); user-select: none;
+      background: rgba(12, 16, 23, 0.72); padding: 3px 8px; border-radius: 999px;
     }
     .stage-hint strong { color: var(--ink-2); font-weight: 600; }
 
@@ -299,6 +300,23 @@
     .inv-table th { background: var(--surface-2); color: var(--ink); font-weight: 700; }
     .inv-table tr { cursor: pointer; }
     .inv-table tbody tr:hover td { background: var(--surface-2); }
+
+    /* Pinned Selected-Part Inspector Card at top of Manual Drawer */
+    .part-card {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), var(--surface-2) 65%);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pc-kicker { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); }
+    .pc-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .pc-row { font-size: 11px; line-height: 1.4; color: var(--ink-2); }
+    .pc-row strong { color: var(--ink); font-weight: 600; }
+    .pc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -327,7 +345,7 @@
     <div class="main">
       <div class="stage" id="stage">
         <canvas id="view3d"></canvas>
-        <div class="stage-hint"><strong>Camera stays where you put it</strong> when stepping · Drag to orbit · Scroll to zoom · Click any part</div>
+        <div class="stage-hint"><strong>Camera stays put</strong> · Drag orbit · Scroll zoom · Click any 3D piece for specs</div>
         <div class="hover-tip" id="hoverTip"></div>
         <div class="mode-float" id="modeFloat"></div>
         <div class="meas-pill" id="measPill">
@@ -370,6 +388,7 @@
           <span>Explode</span>
           <input id="slExp" type="range" min="0" max="100" value="0" />
         </label>
+        <button class="btn" id="btnSep" title="Toggle separated interlock view">Separate</button>
         <button class="btn" id="btnReplay">Replay</button>
         <button class="btn" id="btnMeas">Measure</button>
         <div class="seg">
@@ -1102,12 +1121,39 @@
         "pdf": "ds02_clip"
       },
       {
-        "title_en": "Step 4 \u00b7 Close Corner With On-Site Line 3 (ZC219) + Line 5 (OC111)",
-        "title_es": "Paso 4 \u00b7 Cerrar Esquina Con Piezas En Sitio L\u00ednea 3 (ZC219) + L\u00ednea 5 (OC111)",
-        "en": "ON-SITE TODAY (OC111): Press 3/16\"x7/8\" butyl tape along both walls (+1/4\"..+1-1/8\" from corner), screw 2x Line 3 (ZC219) through butyl into girts w/ outer leg pointing TOWARD the corner, slide Line 5 (OC111 4\"x4\") over both Zs & fasten 16x 1/8\" black alum rivets/corner @ 12\" OC (1-5/16\" from apex; or #4 black lap screws if no rivets). Drag Explode to inspect hidden ZC219 screws!",
-        "es": "HOY EN SITIO (OC111): Pegar cinta butilo 3/16\"x7/8\" (+1/4\"..+1-1/8\" de la esquina), atornillar 2x L\u00ednea 3 (ZC219) sobre el butilo hacia los rieles con la pesta\u00f1a apuntando HACIA la esquina, montar L\u00ednea 5 (OC111 4\"x4\") y fijar 16 remaches 1/8\" aluminio negro c/12\" (o tornillos lap #4 negros). Usar 'Explode' para ver los tornillos ocultos de ZC219.",
-        "meas_en": "Exact clearances: ZC219 inner leg +1/4\"..+1-3/4\"; OC111 4\" leg covers to +1-11/16\" on wall (hiding all ZC219 screws); 1\" clear between ZC219 tips inside apex. ZC219 BUDGET: 60 LF on site = 25 LF ridge + 31 LF corners -> cut carefully!",
-        "meas_es": "Medidas exactas: base ZC219 en +1/4\"..+1-3/4\"; cara 4\" de OC111 cubre todos los tornillos de ZC219; 1\" libre en el v\u00e9rtice interno. PRESUPUESTO ZC219: 60 pies totales = 25 cumbrera + 31 esquinas -> \u00a1cortar sin desperdicio!",
+        "title_en": "Step 4 \u00b7 Butyl Tape + Set 2x Line 3 (ZC219) Zee Closures (Outer Leg TO Corner)",
+        "title_es": "Paso 4 \u00b7 Cinta Butilo + Colocar 2x L\u00ednea 3 (ZC219) (Pesta\u00f1a Exterior HACIA Esquina)",
+        "en": "Press continuous 3/16\" x 7/8\" butyl tape along BOTH walls (+1/4\" to +1-1/8\" back from corner). Set 2x Line 3 (ZC219: 1-1/2\" x 1-5/8\" x 1-1/2\") on the butyl so the outer 1-1/2\" leg points TOWARD the corner apex (leaving 1\" clear gap between the two Z-tips). Do NOT put OC111 on yet!",
+        "es": "Pegar cinta continua de butilo 3/16\" x 7/8\" en AMBOS muros (+1/4\" a +1-1/8\" de la esquina). Colocar 2x L\u00ednea 3 (ZC219) sobre el butilo con la pesta\u00f1a exterior de 1-1/2\" apuntando HACIA la esquina (dejando 1\" libre entre puntas). \u00a1A\u00fan NO montar OC111!",
+        "meas_en": "ZC219 inner leg sits at +1/4\" to +1-3/4\" on each wall; 1-5/8\" web projects straight out; outer 1-1/2\" leg points toward apex. BUDGET WATCH: 60 LF on site = 25 LF ridge + 31 LF corners -> cut smart!",
+        "meas_es": "Base interior ZC219 en +1/4\" a +1-3/4\"; alma sale 1-5/8\"; pesta\u00f1a exterior apunta hacia la esquina. PRESUPUESTO: 60 pies totales = 25 cumbrera + 31 esquinas -> \u00a1cortar sin desperdicio!",
+        "pdf": "randi_corner"
+      },
+      {
+        "title_en": "Step 5 \u00b7 Screw BOTH ZC219 Inner Flanges Through Butyl Into Every Girt",
+        "title_es": "Paso 5 \u00b7 Atornillar AMBAS Bases de ZC219 Sobre el Butilo en Cada Riel",
+        "en": "Drive #10-16 x 1\" ZAC pancake screws right down the center of BOTH ZC219 inner flanges (+1\" back from corner) through the butyl tape and panel pan directly into EVERY horizontal metal girt (Z = 3.5\", 25.5\", 47.5\", 69.5\", 91.5\" - 5 screws per side = 10 screws/corner). Compressing the butyl seals every screw hole waterproof!",
+        "es": "Fijar tornillos pancake ZAC #10-16 x 1\" al centro de AMBAS bases interiores de ZC219 (+1\" desde esquina), atravesando butilo y l\u00e1mina directo a CADA riel met\u00e1lico horizontal (5 tornillos por lado = 10 por esquina). El butilo sella cada perforaci\u00f3n.",
+        "meas_en": "Screw centerline: +1.0\" from outer corner plane into all 5 horizontal girts (every 22\" vertically, or 12\" OC per Randi p. 3). Pancake heads ONLY so OC111 slides cleanly over them in Step 6!",
+        "meas_es": "L\u00ednea de tornillos: +1.0\" desde esquina en los 5 rieles horizontales (cada 12\"-22\"). \u00a1SOLO cabeza plana pancake para que OC111 deslice encima en Paso 6!",
+        "pdf": "randi_corner"
+      },
+      {
+        "title_en": "Step 6 \u00b7 Slide Line 5 (OC111 4\"x4\") Cap Over Both ZC219 Legs (Interlock!)",
+        "title_es": "Paso 6 \u00b7 Deslizar L\u00ednea 5 (OC111 4\"x4\") Sobre Ambas Pesta\u00f1as ZC219 (\u00a1Ensamble!)",
+        "en": "Slide Line 5 (OC111: 1/2\" CH x 4\" x 4\" x 1/2\" CH Matte Black) straight over BOTH screwed ZC219 outer legs. Watch how the 4\" legs wrap completely past the ZC219 inner screws (hiding 100% of them!) while the 1/2\" closed hems hug the wall panels. Click \"Separate\" or \"Top\" below to inspect the exact interlock!",
+        "es": "Montar L\u00ednea 5 (OC111 4\"x4\" negro mate) sobre AMBAS pesta\u00f1as exteriores de ZC219. Observar c\u00f3mo las caras de 4\" cubren al 100% los tornillos de ZC219 y los dobleces de 1/2\" asientan limpios contra las l\u00e1minas. Clic en \"Separar\" o \"Top\" abajo para ver el ensamble exacto.",
+        "meas_en": "Interlock geometry: ZC219 outer leg sits snug directly behind OC111 outer face; OC111 4\" leg extends to +1-11/16\" on wall, completely concealing ZC219 inner screws at +1.0\".",
+        "meas_es": "Ensamble exacto: la pesta\u00f1a exterior de ZC219 queda justo detr\u00e1s de la cara de OC111; los 4\" de OC111 cubren todos los tornillos de ZC219 en +1.0\".",
+        "pdf": "randi_corner"
+      },
+      {
+        "title_en": "Step 7 \u00b7 Rivet OC111 Into ZC219 Outer Legs @ 12\" O.C. (Final Lock!)",
+        "title_es": "Paso 7 \u00b7 Remachar OC111 en las Pesta\u00f1as de ZC219 c/12\" (\u00a1Fijaci\u00f3n Final!)",
+        "en": "Drill and pull 1/8\" painted black aluminum pop rivets @ 12\" O.C. along BOTH faces of OC111 (1-5/16\" back from corner apex -> bites dead-center into ZC219 outer 1-1/2\" leg, 8 rivets/side = 16/corner). No rivets on site? Use 1/4\"-14 x 7/8\" Matte Black ZAC lap screws w/ EPDM washer (ASC Fastener #4). Brush off all shavings!",
+        "es": "Taladrar y remachar con remaches 1/8\" aluminio negro cada 12\" en AMBAS caras de OC111 (a 1-5/16\" del borde exterior -> muerde exacto al centro de la pesta\u00f1a de ZC219; 16 remaches/esquina). \u00bfSin remaches? Usar tornillos lap negros 1/4\"-14 x 7/8\" con rondana EPDM (#4). \u00a1Cepillar virutas!",
+        "meas_en": "Rivet line: 1-5/16\" from outer corner apex @ 12\" O.C. (hits ZC219 outer flange cleanly with ZERO penetration into wall panels or girts!). NO stainless rivets on ZINCALUME (TB #17)!",
+        "meas_es": "L\u00ednea de remaches: 1-5/16\" desde el borde exterior cada 12\" (agarra solo ZC219 sin perforar l\u00e1minas ni rieles). \u00a1NO usar remaches inoxidables sobre ZINCALUME (TB #17)!",
         "pdf": "randi_corner"
       }
     ]
@@ -1784,9 +1830,35 @@
       kneecap: 'BLOCKED: Waterfall Kneecap (Never Shipped!)'
     };
 
+    const PART_SPECS = {
+      concrete_wall: { line: 'Existing Wall', st: 'ok', dims: '6" Concrete + Henry STPE WRB + 2" Rockwool Comfortboard 80', how_en: 'Existing substrate. Keep metal trims/fasteners isolated from wet concrete (TB #17).', how_es: 'Muro existente de concreto 6" + barrera WRB + 2" Rockwool.', pdf: 'cds_a6_0' },
+      hitch_girt: { line: 'Existing Framing', st: 'ok', dims: '1" HITCH clips + 3/4" horizontal Longboard metal girts @ Z = 3.5", 25.5", 47.5", 69.5", 91.5"', how_en: 'All wall clips, base drip, and ZC219 corner closures screw directly into these steel girts with #10-16 x 1" ZAC pancake screws.', how_es: 'Todos los clips, DF030 y ZC219 se atornillan directo a estos rieles metálicos con tornillo pancake ZAC #10-16 x 1".', pdf: 'cds_a6_0' },
+      aep_panel: { line: 'AEP Site Delivery', st: 'ok', dims: '18" net coverage Design Span hp 24ga Matte Black (1-3/4" standing seam rib)', how_en: 'Pin TOP girt ONLY on vertical walls (2x ZAC pancake screws). Attach body solely via DS-02 concealed clips on the male rib, then snap next female leg bottom-to-top.', how_es: 'Fijar SOLO riel superior en muros verticales. Sujetar el cuerpo únicamente con clips ocultos DS-02 en la ceja macho y trabar siguiente lámina de abajo hacia arriba.', pdf: 'ds02_clip' },
+      aep_clip: { line: 'AEP Site Delivery', st: 'ok', dims: 'DS-02 18ga G-90 stamped concealed clip (5 clips/seam on walls)', how_en: 'Hook tightly onto male standing seam rib at EVERY horizontal girt row and drive 2x #10-16 x 1" ZAC pancake screws (NEVER hex heads, NEVER stainless).', how_es: 'Enganchar firme en la ceja macho en cada riel horizontal con 2 tornillos pancake ZAC #10-16 x 1" por clip (NUNCA cabeza hexagonal ni acero inox).', pdf: 'ds02_clip' },
+      butyl_tape: { line: 'Sealant / Tape', st: 'ok', dims: '3/16" x 7/8" continuous butyl mastic tape (~32 LF for SW + NW corners)', how_en: 'Press flat on panel pans at +1/4" to +1-1/8" back from corner BEFORE screwing ZC219 down so screws compress butyl waterproof.', how_es: 'Pegar cinta continua de butilo sobre la lámina (+1/4" a +1-1/8" desde esquina) ANTES de atornillar ZC219.', pdf: 'randi_corner' },
+      line3_zc219: { line: 'Inv #4823 Line 3 (6 pcs / 60 LF ON SITE)', st: 'tight', dims: '1-1/2" inner flange x 1-5/8" web x 1-1/2" outer leg (24ga Black)', how_en: 'Point the outer 1-1/2" leg TOWARD the corner apex (1" clear between Z-tips). Screw inner flange through butyl + panel into EVERY horizontal girt with #10-16 x 1" ZAC pancake screws. Cut smart: 25 LF ridge + 31 LF corners = 56/60 LF!', how_es: 'Apuntar la pestaña exterior de 1-1/2" HACIA la esquina (1" libre entre puntas). Atornillar base interior sobre butilo en CADA riel horizontal. Cortar con cuidado: 56 de 60 pies totales.', pdf: 'randi_corner' },
+      line5_oc111: { line: 'Inv #4823 Line 5 (6 pcs / 60 LF ON SITE)', st: 'ok', dims: '1/2" CH x 4" x 4" x 1/2" CH Matte Black Outside Corner (need 2 pcs, 4 spare)', how_en: 'Slide over BOTH screwed ZC219 outer legs (hiding all ZC219 screws underneath) and fasten into ZC219 outer leg with 1/8" painted black aluminum rivets @ 12" O.C., 1-5/16" from apex (or #4 black ZAC lap screws w/ EPDM washer).', how_es: 'Montar sobre ambas pestañas exteriores de ZC219 (ocultando todos sus tornillos) y fijar con remaches 1/8" aluminio negro cada 12" a 1-5/16" del borde (o tornillos lap #4 negros).', pdf: 'randi_corner' },
+      slim_back: { line: 'NOT ON SITE (Custom Order)', st: 'miss', dims: 'Hidden 1-1/2" back nail flanges (0 pcs on site)', how_en: 'Custom brake only. Must be screwed to girts BEFORE hanging corner panels.', how_es: 'No está en sitio. Requiere pedido especial antes de colgar láminas.', pdf: 'randi_corner' },
+      slim_corner: { line: 'NOT ON SITE (Custom Order)', st: 'miss', dims: '2" x 2" Double-J Zero-Rivet Corner (0 pcs on site)', how_en: 'Not in Invoice #4823. Requires ordering 2 custom 10-ft sticks BEFORE starting walls; use On-Site OC111 + ZC219 today instead.', how_es: 'No está en Factura #4823 (0 pzas). Usar hoy OC111 + ZC219 que ya tienen en obra.', pdf: 'randi_corner' },
+      origami_corner: { line: 'NOT ON SITE (10\' Shop Brake)', st: 'miss', dims: 'Shop-bent 90° standing seam corner panel', how_en: 'Requires a 10-ft sheet metal brake; not field-bendable in 24ga steel without oil-canning.', how_es: 'Requiere dobladora de taller de 10 pies; no se puede doblar a mano en obra.', pdf: 'randi_corner' },
+      line2_df030: { line: 'Inv #4823 Line 2 (6 pcs ON SITE)', st: 'ok', dims: '4" back x 1-3/4" shelf x 1/2"@45° drip x 3/8" OH', how_en: 'Screw laser-level to bottom girt @ 12" O.C. (save 2 pcs for W01 & ED02 heads). Keep panels 1/4" above shelf.', how_es: 'Atornillar a nivel láser en riel inferior cada 12" (guardar 2 pzas para cabezales W01 y ED02).', pdf: 'df030_base' },
+      vent_strip: { line: 'Site Stock (CDs A6.0)', st: 'tight', dims: '3" perforated rainscreen bug/vent closure + Delta mesh', how_en: 'Installs FIRST under the 2" Rockwool + 1" girt cavity before DF030 so water drains and insects stay out.', how_es: 'Se instala PRIMERO bajo la cavidad de 3" antes de DF030 para ventilación y malla anti-insectos.', pdf: 'cds_a6_0' },
+      line4_at004: { line: 'Inv #4823 Line 4 (6 pcs ON SITE)', st: 'ok', dims: '1-1/2" x 1-3/4" x 1/2" CH (painted INSIDE only)', how_en: 'Gable lock angle for DS-10 roof rake (concealed under RT175). Do NOT use as outside wall corner (paint is inside only).', how_es: 'Ángulo interior para hastial DS-10 bajo RT175. NO usar en esquina exterior (pintado solo por dentro).', pdf: 'ds10_gable' },
+      line6_rt175: { line: 'Inv #4823 Line 6 (6 pcs ON SITE)', st: 'ok', dims: '4" roof x 4" fascia x 3/4"@45° x 1/2" OH', how_en: 'Hooks bottom hem onto TC209 cleat and rivets into AT004 along West gable roof rake.', how_es: 'Engancha abajo en cleat TC209 y se remacha en AT004 en el hastial Oeste.', pdf: 'ds10_gable' },
+      line7_tc209: { line: 'Inv #4823 Line 7 (6 pcs ON SITE)', st: 'ok', dims: '1-1/2" x 5/8"@45° continuous concealed cleat', how_en: '2 pcs for West gable + 4 spare pcs cover BOTH N & S flush eaves!', how_es: '2 pzas en hastial Oeste + 4 pzas sobrantes cubren ambos aleros N y S.', pdf: 'ds10_gable' },
+      line8_pr138: { line: 'Inv #4823 Line 8 (6 pcs ON SITE)', st: 'ok', dims: '3/4" x 1-1/8" x 1-3/4" x 4" gable panel receiver', how_en: 'Fasten to roof deck with long #14 screws along West gable per DS-10; panel turns up 1-1/2" inside pocket.', how_es: 'Fijar al deck con tornillo largo #14 en hastial Oeste según DS-10.', pdf: 'ds10_gable' },
+      line1_rh162: { line: 'Inv #4823 Line 1 (2 pcs ON SITE)', st: 'ok', dims: '1/2" OH x 6" x 6" x 1/2" OH (109.38° ridge cap)', how_en: 'Laps 6" at center over 12\'-4" ridge and rivets @ 12" O.C. into ZC219 closures per DS-13.', how_es: 'Traslapa 6" al centro de la cumbrera y se remacha cada 12" a ZC219 según DS-13.', pdf: 'ds13_ridge' },
+      eave_e41: { line: 'FAST-TRACK ORDER #1 (0 pcs)', st: 'miss', dims: '8.5/12 (54.7°) Flush Eave Drip (Order 3 pcs x 10\')', how_en: 'Hooks onto spare TC209 cleat at N & S eaves for Plan A clean flush eave (eliminates missing kneecaps).', how_es: 'Engancha en cleat TC209 en aleros N y S para Plan A Alero Limpio (sin rodilleras).', pdf: 'asc_eave' },
+      eave_hem: { line: 'Roof Panel Field Hem (DS-05)', st: 'ok', dims: '1-1/8" field hem hooked over E41 eave drip', how_en: 'Notch ribs back 1-1/8" and fold pan 180° under E41 drip edge per DS-05.', how_es: 'Recortar costillas 1-1/8" y doblar 180° para enganchar en botaguas E41 (DS-05).', pdf: 'ds05_hem' },
+      bearing_plate: { line: 'Roof Hardware (VERIFY SITE)', st: 'tight', dims: 'DS-02 Bearing Plate + #14 x 3-3/4"+ Dekfast screws', how_en: 'Required under every roof DS-02 clip over rigid Rockwool/Securock so screws anchor into 20ga B-deck.', how_es: 'Obligatoria bajo cada clip de techo sobre aislante rígido para fijar al deck cal. 20.', pdf: 'ds02_clip' },
+      w01_frame: { line: 'Installed Window / Door', st: 'ok', dims: 'W01 (4\'x7\' West) / ED02 (6\' South) recessed 3" inside cladding', how_en: 'Panels stop flush at opening edge per CDs A7.0.', how_es: 'Las láminas llegan al ras del vano según Plano A7.0.', pdf: 'cds_a7_0' },
+      w01_jamb_miss: { line: 'FAST-TRACK ORDER #2 (0 pcs)', st: 'miss', dims: '4-1/2" to 5" deep matte black jamb return (Order 4 pcs)', how_en: 'Closes the 3" deep rainscreen reveal around W01 & ED02 jambs.', how_es: 'Cierra el retorno profundo de 3" en jambas de W01 y ED02.', pdf: 'cds_a7_0' },
+      kneecap: { line: 'BLOCKED (Never Shipped)', st: 'miss', dims: 'DSPKNEE Waterfall Rib Covers (~18 needed, 0 on site)', how_en: 'Never arrived from Straight Fab and carries AEP snow/ice caution; use Plan A Flush Eave instead.', how_es: 'Nunca llegaron y tienen advertencia AEP para nieve/hielo; usar Plan A Alero Limpio.', pdf: 'asc_dspknee' }
+    };
+
     const state = {
       stIdx: 1,            // Start on Station 1 (SW/NW Corners) using ON-SITE Inv #4823 parts!
-      stepIdx: 2,          // Step 2: Shows REAL DS-02 18ga concealed clips + ZAC screws!
+      stepIdx: 4,          // Step 4: Shows separated Butyl + ZC219 placement (Step 4->5->6->7 granular closure!)
       cornerMode: 'oc111', // 'oc111' (ON-SITE TODAY!) | 'slim' (Custom Order 2"x2") | 'origami' (Shop Brake)
       roofMode: 'flush',   // 'flush' (Plan A: No Kneecaps!) | 'waterfall' (Blocked)
       lang: 'both',
@@ -1794,6 +1866,7 @@
       explode: 0.0,
       drawerOpen: true,
       hoveredPart: null,
+      selectedPart: null,
       measureOn: false,
       measPts: [],
       hoverSnap: null,
@@ -2245,46 +2318,36 @@
         if (state.cornerMode === 'slim') {
           if (st >= 1) {
             const s1 = slideOf(1, 2.2);
-            // Zero-intersection Double-J geometry (all parts cleanly separated in X/Y AND LAYER_BIAS!):
-            //   Girts:       X/Y in [-3.00, -2.02]
-            //   Back flange: centerline -3.12 (thick 0.08 -> [-3.16, -3.08], LAYER_BIAS slim_back=0.22 behind panels!)
-            //   Panel #1:    centerline -3.38 (thick 0.10 -> [-3.43, -3.33], starts at -2.86, 0.26" clear of pocket stop!)
-            //   Outer 2"x2": centerline -3.76 (thick 0.08 -> [-3.80, -3.72], 2.0" legs to -1.76, LAYER_BIAS slim_corner=0.66!)
             const bx = -3.12 - s1 * 0.4, by = -3.12 - s1 * 0.4;
             const ax = -3.76 - s1 * 0.4, ay = -3.76 - s1 * 0.4;
             // 1. Concealed back nail flanges sitting flat against girts (BEHIND panels via slim_back bias!)
-            addVertSheet(faces, snaps, [[bx + 2.60, by], [bx, by], [bx, by + 2.60]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.08, 1, 2.4);
+            addVertSheet(faces, snaps, [[bx + 2.60, by], [bx, by], [bx, by + 2.60]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.08, 1, 2.0);
             // 2. Pocket-stop return webs bridging back corner to outer cap inner corner without overlapping either sheet!
-            addVertSheet(faces, snaps, [[bx - 0.05, by - 0.04], [ax + 0.06, by - 0.04]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.07, -1, 2.4);
-            addVertSheet(faces, snaps, [[bx - 0.04, by - 0.05], [bx - 0.04, ay + 0.06]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.07, 1, 2.4);
+            addVertSheet(faces, snaps, [[bx - 0.05, by - 0.04], [ax + 0.06, by - 0.04]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.07, -1, 2.0);
+            addVertSheet(faces, snaps, [[bx - 0.04, by - 0.05], [bx - 0.04, ay + 0.06]], -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_back', 0.07, 1, 2.0);
             // 3. Outer visible 2.0" x 2.0" architectural corner cap w/ crisp 1/8" inward hemmed edges (IN FRONT of panels!)
             const slimOuter = [
               [ax + 2.00, ay + 0.14], [ax + 2.00, ay],
               [ax, ay],
               [ax, ay + 2.00], [ax + 0.14, ay + 2.00]
             ];
-            addVertSheet(faces, snaps, slimOuter, -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_corner', 0.08, 1, 2.4);
-            // Clean top & bottom hollow-box end caps strictly inside [ax+0.05..bx-0.05] so ZERO coplanar overlap!
+            addVertSheet(faces, snaps, slimOuter, -H/2, H/2, MAT.SLIM, MAT.PRIMER, 'slim_corner', 0.08, 1, 2.0);
             faces.push({ pts: [pt(ax+0.05, ay+0.05, H/2), pt(bx-0.05, ay+0.05, H/2), pt(bx-0.05, by-0.05, H/2), pt(ax+0.05, by-0.05, H/2)], rgb: MAT.SLIM, partId: 'slim_corner', cutCap: true, cull: false });
             faces.push({ pts: [pt(ax+0.05, by-0.05, -H/2), pt(bx-0.05, by-0.05, -H/2), pt(bx-0.05, ay+0.05, -H/2), pt(ax+0.05, ay+0.05, -H/2)], rgb: MAT.SLIM, partId: 'slim_corner', cutCap: true, cull: false });
-            // Hidden back-flange ZAC screws: visible in Step 1 (before panels slide in!) OR when Explode > 0.08 so they NEVER X-ray bleed through solid panels!
+            // Hidden back-flange ZAC screws: visible in Steps 1-2 (before panels cover them) OR when Explode > 0.08!
             if (st === 1 || ex > 0.08) {
               for (const gz of gZs) {
                 addFastener(faces, bx + 1.85, by - 0.06, gz, [0, 1, 0], 'screw', 1, 'slim_back');
                 addFastener(faces, bx - 0.06, by + 1.85, gz, [1, 0, 0], 'screw', 1, 'slim_back');
               }
             }
-            if (st === 1) labels.push({ p: pt(ax - 0.6, ay - 0.6, H/2 + 1.0), t: 'Custom Slim 2"x2" (NOT ON SITE · Back Flanges Screwed First!)' });
+            if (st === 1) labels.push({ p: pt(ax - 0.6, ay - 0.6, H/2 + 1.0), t: 'Custom Slim 2"x2" (NOT ON SITE · Screwed First!)' });
           }
           if (st >= 2) {
-            // STEP 2: Panel #1 slides cleanly into open 9/16" pockets (1.1" lap behind 2"x2" face, ZERO intersection!) + REAL DS-02 clips!
             const pS = slideOf(2, 2.2);
             const wx = -3.38 - pS * 0.55, sy = -3.38 - pS * 0.55;
-            // West Panel #1: sits cleanly inside pocket [-3.72..-3.16] at wx=-3.38, starts at Y=-2.86 (0.26" clear of pocket stop!)
-            addVertSheet(faces, snaps, [[wx, -2.86], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.4);
-            // South Panel #1: sits cleanly inside pocket [-3.72..-3.16] at sy=-3.38, starts at X=-2.86 (0.26" clear of pocket stop!)
-            addVertSheet(faces, snaps, [[-2.86, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.4);
-            // REAL AEP 18ga Concealed Clips (DS-02) + 2x ZAC Pancake Screws on BOTH Panel #1 Male Ribs!
+            addVertSheet(faces, snaps, [[wx, -2.86], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.0);
+            addVertSheet(faces, snaps, [[-2.86, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.0);
             const cOff = slideOf(2, 2.8);
             for (const gz of gZs) {
               if (st < 3 || ex > 0.08) {
@@ -2292,14 +2355,13 @@
                 addDS02ClipSouth(faces, snaps, -3.38, rPos, gz, 2, cOff);
               }
             }
-            if (st === 2) labels.push({ p: pt(-5.2 - cOff, rPos + 1.0, 5.5), t: 'Panels Tucked Into Slim 2"x2" + DS-02 Clips & ZAC Screws' });
+            if (st === 2) labels.push({ p: pt(-5.2 - cOff, rPos + 1.0, 5.5), t: 'Panels Tucked Into Slim 2"x2" + DS-02 Clips' });
           }
           if (st >= 3) {
-            // STEP 3: Panel #2 on BOTH walls snapping over DS-02 clips (100% concealed!)
             const s3 = slideOf(3, 3.8);
             const wx = -3.38 - s3, sy = -3.38 - s3;
-            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.4);
-            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.4);
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.0);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.0);
             if (st >= 3) labels.push({ p: pt(-4.5, -4.5, H/2 + 1.0), t: 'Alt A Complete: Slim 2"x2" (Custom Order · 0 Rivets)' });
           }
         }
@@ -2314,9 +2376,9 @@
               [wx, sy],
               [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]
             ];
-            addVertSheet(faces, snaps, wrapProf, -H/2, H/2, MAT.ORIGAMI, MAT.PRIMER, 'origami_corner', 0.10, 1, 2.4);
+            addVertSheet(faces, snaps, wrapProf, -H/2, H/2, MAT.ORIGAMI, MAT.PRIMER, 'origami_corner', 0.10, 1, 2.0);
             addFastener(faces, wx - 0.08, 1.5, 5.5, [1, 0, 0], 'screw', 1, 'origami_corner');
-            if (st === 1) labels.push({ p: pt(wx - 0.5, sy - 0.5, H/2 + 1.0), t: 'Shop-Bent 90° Panel (Needs 10\' Brake · Not Field-Bendable)' });
+            if (st === 1) labels.push({ p: pt(wx - 0.5, sy - 0.5, H/2 + 1.0), t: 'Shop-Bent 90° Panel (Needs 10\' Brake)' });
           }
           if (st >= 2) {
             const cOff = slideOf(2, 2.8);
@@ -2331,20 +2393,22 @@
           if (st >= 3) {
             const s3 = slideOf(3, 3.8);
             const wx = -3.26 - s3, sy = -3.26 - s3;
-            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.4);
-            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.4);
-            labels.push({ p: pt(-4.2, -4.2, H/2 + 1.0), t: 'Alt B Complete: Shop-Bent Knife-Edge (Needs 10\' Brake)' });
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.0);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.0);
+            labels.push({ p: pt(-4.2, -4.2, H/2 + 1.0), t: 'Alt B Complete: Shop-Bent Knife-Edge' });
           }
         }
 
-        // === MODE C (DEFAULT TODAY): ON-SITE INV #4823 LINE 5 OC111 (4"x4") + LINE 3 ZC219 + DS-02 CLIPS ===
+        // === MODE C (DEFAULT TODAY): ON-SITE INV #4823 GRANULAR 8-STEP BUILD (0..7)! ===
+        // Step 0: Girts | Step 1: Panel #1 | Step 2: DS-02 Clips | Step 3: Panel #2
+        // Step 4: Butyl + ZC219 (pieces positioned) | Step 5: ZC219 Screws (100% unobstructed!)
+        // Step 6: OC111 Cap slides over ZC219 (interlock!) | Step 7: 1/8" Rivets lock OC111 to ZC219!
         else {
           if (st >= 1) {
             const s1 = slideOf(1, 2.0);
             const wx = -3.26 - s1, sy = -3.26 - s1;
-            addVertSheet(faces, snaps, [[wx, -2.96], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.4);
-            addVertSheet(faces, snaps, [[-2.96, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.4);
-            // Top girt pin screws (1 per wall visible outside OC111 footprint)
+            addVertSheet(faces, snaps, [[wx, -2.96], [wx, rPos], [wx - 1.72, rPos], [wx - 1.72, rPos - 0.30]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.0);
+            addVertSheet(faces, snaps, [[-2.96, sy], [rPos, sy], [rPos, sy - 1.72], [rPos - 0.30, sy - 1.72]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.0);
             addFastener(faces, wx - 0.08, 1.5, 5.5, [1, 0, 0], 'screw', 1, 'aep_panel');
             addFastener(faces, 1.5, sy - 0.08, 5.5, [0, 1, 0], 'screw', 1, 'aep_panel');
           }
@@ -2361,34 +2425,49 @@
           if (st >= 3) {
             const s3 = slideOf(3, 3.8);
             const wx = -3.26 - s3, sy = -3.26 - s3;
-            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.4);
-            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.4);
+            addVertSheet(faces, snaps, [[wx - 1.45, rPos - 0.35], [wx - 1.84, rPos - 0.35], [wx - 1.84, rPos + 0.18], [wx, rPos + 0.18], [wx, 11.5]], -H/2, H/2, MAT.BLACK2, MAT.PRIMER, 'aep_panel', 0.10, 1, 2.0);
+            addVertSheet(faces, snaps, [[rPos - 0.35, sy - 1.45], [rPos - 0.35, sy - 1.84], [rPos + 0.18, sy - 1.84], [rPos + 0.18, sy], [11.5, sy]], -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'aep_panel', 0.10, -1, 2.0);
           }
+          // STEP 4: Butyl Tape + 2x Line 3 (ZC219) Zee Closures positioned (NO OC111 yet -> 100% clear view of Z-legs & butyl!)
           if (st >= 4) {
-            const s4 = slideOf(4, 4.6);
-            // Continuous 3/16"x7/8" butyl tape sitting cleanly outside panel face (-3.31)
-            addBox(faces, snaps, -3.47 - s4*0.3, -2.75, -H/2+0.1, -3.33 - s4*0.3, -1.875, H/2-0.1, MAT.BUTYL, 'butyl_tape', 3.0);
-            addBox(faces, snaps, -2.75, -3.47 - s4*0.3, -H/2+0.1, -1.875, -3.33 - s4*0.3, H/2-0.1, MAT.BUTYL, 'butyl_tape', 3.0);
-            // 2x Line 3 (ZC219) sitting cleanly outside butyl (-3.49..), outer leg pointing toward corner
-            const wx = -3.55 - s4*0.6, sy = -3.55 - s4*0.6;
+            const s4 = slideOf(4, 3.2);
+            const bShift = s4 * 0.45 + ex * 0.9;
+            const zShift = s4 + ex * 2.1;
+            addBox(faces, snaps, -3.47 - bShift, -2.75, -H/2+0.1, -3.33 - bShift, -1.875, H/2-0.1, MAT.BUTYL, 'butyl_tape', 2.4);
+            addBox(faces, snaps, -2.75, -3.47 - bShift, -H/2+0.1, -1.875, -3.33 - bShift, H/2-0.1, MAT.BUTYL, 'butyl_tape', 2.4);
+            const wx = -3.55 - zShift, sy = -3.55 - zShift;
             addVertSheet(faces, snaps, [[wx, -1.25], [wx, -2.75], [wx - 1.625, -2.75], [wx - 1.625, -4.25]], -H/2, H/2, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.10, -1, 1.0);
             addVertSheet(faces, snaps, [[-1.25, sy], [-2.75, sy], [-2.75, sy - 1.625], [-4.25, sy - 1.625]], -H/2, H/2, MAT.ZSTEEL, MAT.PRIMER, 'line3_zc219', 0.10, 1, 1.0);
-            // Concealed ZC219 inner-flange ZAC screws: show ONLY when Exploded (> 0.08) so they NEVER X-ray bleed through closed OC111!
-            if (ex > 0.08) {
-              for (const gz of gZs) {
-                addFastener(faces, wx - 0.08, -2.0, gz, [1, 0, 0], 'screw', 4, 'line3_zc219');
-                addFastener(faces, -2.0, sy - 0.08, gz, [0, 1, 0], 'screw', 4, 'line3_zc219');
-              }
+            if (st === 4) {
+              dims.push({ a: pt(wx - 1.625, -4.25, H/2 + 0.8), b: pt(-4.25, sy - 1.625, H/2 + 0.8), txt: '1" Clear Apex Gap' });
+              labels.push({ p: pt(wx - 1.8, -3.5, H/2 + 1.8), t: 'Step 4: Butyl Tape + 2x Line 3 ZC219 (Outer Leg Points TO Corner!)' });
             }
-            // Line 5 (OC111 4"x4") sitting cleanly outside ZC219 outer face (-5.225 -> inner face -5.325, maxCell=1.0 kills all painter's sort bleed!)
-            const ax = -5.38 - s4, ay = -5.38 - s4;
+            // STEP 5: Drive #10-16 x 1" ZAC Pancake Screws into ZC219 Inner Flanges (100% visible before OC111 goes on, OR when Exploded!)
+            if (st >= 5 && (st < 6 || ex > 0.08)) {
+              for (const gz of gZs) {
+                addFastener(faces, wx - 0.08, -2.0, gz, [1, 0, 0], 'screw', 5, 'line3_zc219');
+                addFastener(faces, -2.0, sy - 0.08, gz, [0, 1, 0], 'screw', 5, 'line3_zc219');
+              }
+              if (st === 5) labels.push({ p: pt(wx - 1.2, -2.0, 5.5 + 1.6), t: 'Step 5: Screw ZC219 Inner Flange Through Butyl Into Every Girt!' });
+            }
+          }
+          // STEP 6: Slide Line 5 (OC111 4"x4") Over BOTH ZC219 Outer Legs (Interlock hides all ZC219 screws!)
+          if (st >= 6) {
+            const s6 = slideOf(6, 4.6) + ex * 4.4;
+            const ax = -5.38 - s6, ay = -5.38 - s6;
             const oc = [[ax+3.5, ay+0.16], [ax+4.0, ay+0.16], [ax+4.0, ay], [ax, ay], [ax, ay+4.0], [ax+0.16, ay+4.0], [ax+0.16, ay+3.5]];
             addVertSheet(faces, snaps, oc, -H/2, H/2, MAT.BLACK, MAT.PRIMER, 'line5_oc111', 0.11, 1, 1.0);
-            for (const rz of [-6.0, 0.0, 6.0]) {
-              addFastener(faces, ax + 1.35, ay - 0.06, rz, [0, 1, 0], 'rivet', 4, 'line5_oc111');
-              addFastener(faces, ax - 0.06, ay + 1.35, rz, [1, 0, 0], 'rivet', 4, 'line5_oc111');
+            if (st === 6) {
+              labels.push({ p: pt(ax - 0.4, ay - 0.4, H/2 + 1.2), t: 'Step 6: Slide L5 OC111 Over Both ZC219 Legs (Click "Separate" or "Top" to see interlock!)' });
             }
-            labels.push({ p: pt(ax - 0.5, ay - 0.5, H/2 + 1.0), t: 'ON-SITE TODAY: L5 OC111 (4"x4") + L3 ZC219 + 1/8" Rivets' });
+            // STEP 7: Lock OC111 Into ZC219 Outer Legs w/ 1/8" Painted Black Alum Rivets @ 12" OC!
+            if (st >= 7) {
+              for (const rz of [-6.0, 0.0, 6.0]) {
+                addFastener(faces, ax + 1.35, ay - 0.06, rz, [0, 1, 0], 'rivet', 7, 'line5_oc111');
+                addFastener(faces, ax - 0.06, ay + 1.35, rz, [1, 0, 0], 'rivet', 7, 'line5_oc111');
+              }
+              labels.push({ p: pt(ax - 0.4, ay - 0.4, H/2 + 1.2), t: 'Step 7 DONE: Rivet OC111 Into ZC219 @ 12" OC (1-5/16" from Apex)' });
+            }
           }
         }
       }
@@ -2821,7 +2900,7 @@
       lastDrawList = drawList;
 
       for (const d of drawList) {
-        const isHov = (state.hoveredPart && d.partId === state.hoveredPart);
+        const isHov = ((state.hoveredPart && d.partId === state.hoveredPart) || (state.selectedPart && d.partId === state.selectedPart));
         let r = Math.min(255, Math.round(d.rgb[0] * d.shade));
         let g = Math.min(255, Math.round(d.rgb[1] * d.shade));
         let b = Math.min(255, Math.round(d.rgb[2] * d.shade));
@@ -3095,7 +3174,29 @@
       }).join('');
 
       const body = document.getElementById('drBody');
+      const selSpec = state.selectedPart ? PART_SPECS[state.selectedPart] : null;
+      const selLabel = state.selectedPart ? PART_LABELS[state.selectedPart] : '';
+      const selCardHtml = (selSpec && selLabel) ? `
+        <div class="part-card" id="selectedPartCard">
+          <div class="pc-head">
+            <div>
+              <div class="pc-kicker">${esOnly ? 'Pieza Seleccionada en 3D' : 'Selected 3D Piece'} · ${selSpec.line}</div>
+              <div class="pc-title">${selLabel}</div>
+            </div>
+            <span class="tag ${selSpec.st}">${tagMap[selSpec.st]}</span>
+          </div>
+          <div class="pc-row"><strong>${esOnly ? 'Medidas:' : 'Dimensions:'}</strong> ${selSpec.dims}</div>
+          <div class="pc-row"><strong>${esOnly ? 'Instalación:' : 'How it installs:'}</strong> ${esOnly ? selSpec.how_es : selSpec.how_en}</div>
+          ${(!esOnly && showES) ? `<div class="pc-row" style="color:var(--ink-3);">${selSpec.how_es}</div>` : ''}
+          <div class="pc-actions">
+            ${selSpec.pdf && PDFS[selSpec.pdf] ? `<button class="btn primary" style="height:24px;font-size:10.5px;padding:0 10px;" data-pdf="${selSpec.pdf}">${esOnly ? 'Ver Plano Oficial AEP' : 'Open Official AEP Drawing'} &nearr;</button>` : ''}
+            <button class="btn" id="btnClearPart" style="height:24px;font-size:10.5px;padding:0 9px;">${esOnly ? 'Cerrar' : 'Clear'}</button>
+          </div>
+        </div>
+      ` : '';
+
       body.innerHTML = `
+        ${selCardHtml}
         <div>
           <div class="sec-h"><span>${esOnly ? '1 · Orientación y Ciencia de Construcción' : '1 · Orientation &amp; Building Science'}</span></div>
           <div class="card">
@@ -3118,6 +3219,12 @@
       `;
 
       document.getElementById('btnOpenInvInline').onclick = () => document.getElementById('invModal').classList.add('open');
+      const btnClearPart = document.getElementById('btnClearPart');
+      if (btnClearPart) btnClearPart.onclick = () => { state.selectedPart = null; renderUI(); draw3D(); };
+      document.getElementById('btnSep').classList.toggle('active', state.explode > 0.1);
+      document.getElementById('btnSep').textContent = state.explode > 0.1
+        ? (esOnly ? 'Armar' : 'Assemble')
+        : (esOnly ? 'Separar' : 'Separate');
       body.querySelectorAll('.step-card').forEach(el => {
         el.onclick = (e) => {
           if (e.target.closest('[data-pdf]')) return;
@@ -3156,6 +3263,7 @@
       state.stIdx = idx;
       state.stepIdx = 0;
       state.explode = 0;
+      state.selectedPart = null;
       document.getElementById('slExp').value = 0;
       state.animT = 0; state.animPlaying = true;
       setView('iso');
@@ -3210,7 +3318,7 @@
       if (hit !== state.hoveredPart) { state.hoveredPart = hit; draw3D(); }
       if (hit && PART_LABELS[hit]) {
         canvas.style.cursor = 'pointer';
-        hoverTip.innerHTML = `<strong>${PART_LABELS[hit]}</strong><span class="ht-sub">Click to open manual</span>`;
+        hoverTip.innerHTML = `<strong>${PART_LABELS[hit]}</strong><span class="ht-sub">Click piece directly to inspect specs in Manual</span>`;
         hoverTip.style.display = 'block';
         hoverTip.style.left = Math.min(rect.width - 310, mx + 14) + 'px';
         hoverTip.style.top  = Math.max(10, my - 34) + 'px';
@@ -3248,7 +3356,18 @@
         return;
       }
       const hit = hitTestPart(mx, my);
-      if (hit) { state.drawerOpen = true; renderUI(); setTimeout(draw3D, 220); }
+      if (hit && PART_LABELS[hit]) {
+        state.selectedPart = hit;
+        state.drawerOpen = true;
+        renderUI();
+        document.getElementById('drBody').scrollTop = 0;
+        draw3D();
+        setTimeout(draw3D, 220);
+      } else if (state.selectedPart) {
+        state.selectedPart = null;
+        renderUI();
+        draw3D();
+      }
     });
     canvas.addEventListener('wheel', e => {
       e.preventDefault(); state.targetCam = null;
@@ -3277,7 +3396,20 @@
     document.getElementById('rulesModal').onclick = e => { if (e.target.id === 'rulesModal') e.target.classList.remove('open'); };
     document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('open'); };
 
-    document.getElementById('slExp').oninput = e => { state.explode = Number(e.target.value) / 100; draw3D(); };
+    document.getElementById('slExp').oninput = e => {
+      state.explode = Number(e.target.value) / 100;
+      document.getElementById('btnSep').classList.toggle('active', state.explode > 0.1);
+      document.getElementById('btnSep').textContent = state.explode > 0.1
+        ? (state.lang === 'es' ? 'Armar' : 'Assemble')
+        : (state.lang === 'es' ? 'Separar' : 'Separate');
+      draw3D();
+    };
+    document.getElementById('btnSep').onclick = () => {
+      state.explode = state.explode > 0.1 ? 0.0 : 0.58;
+      document.getElementById('slExp').value = Math.round(state.explode * 100);
+      renderUI();
+      draw3D();
+    };
     document.getElementById('btnReplay').onclick = () => { state.animT = 0; state.animPlaying = true; draw3D(); };
     document.getElementById('btnMeas').onclick = () => {
       state.measureOn = !state.measureOn;
