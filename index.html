@@ -187,7 +187,7 @@
         </div>
       </div>
       <div class="status-bar">
-        <span id="runPill" class="pill idle"><span class="dot"></span><span id="runPillText">All Runs Idle · Up To Date</span></span>
+        <span id="runPill" class="pill running"><span class="dot"></span><span id="runPillText">Active Agent Run In Progress (Round 2)</span></span>
         <button id="btnCheckNow" class="btn ghost" style="height:30px;padding:0 12px;font-size:12px;">Refresh Status</button>
       </div>
     </header>
@@ -855,7 +855,7 @@
     </section>
 
     <footer>
-      <span id="publishedAt">Portal built: Nov 28, 2026 08:33:22 AM PST</span>
+      <span id="publishedAt">Portal built: Nov 28, 2026 08:35:15 AM PST</span>
       <span>Tip: Share this portal link, or copy the direct /latest/ or /last-finished/ URL above.</span>
     </footer>
   </div>
@@ -888,7 +888,10 @@
         const res = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
-        const isRun = data.conversation && data.conversation.run_state === "RUN_STATE_RUNNING";
+        const isRun = data.conversation && (
+          data.conversation.run_state === "RUN_STATE_RUNNING" ||
+          data.conversation.gauntlet_state === "running"
+        );
         const pill = document.getElementById("runPill");
         const pillText = document.getElementById("runPillText");
         pill.className = "pill " + (isRun ? "running" : "idle");
